@@ -45,7 +45,11 @@
     {
       "source": "/ru/probe/",
       "destination": "/probe/index.html"
-    }
+    },
+    {"source": "/ru/tokens", "destination": "/tokens/index.html"},
+    {"source": "/ru/tokens/", "destination": "/tokens/index.html"},
+    {"source": "/ru/reels", "destination": "/reels/index.html"},
+    {"source": "/ru/reels/", "destination": "/reels/index.html"}
   ],
   "headers": [
     {

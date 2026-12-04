@@ -85,6 +85,7 @@ h1,h2,h3{text-wrap:balance;font-weight:600;letter-spacing:-.025em;margin:0}
 .lang button{font:500 11px/1 var(--mono);background:none;border:0;padding:7px 9px;color:var(--ink-2);cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .lang button:not([aria-pressed="true"]):hover{color:var(--ink);background:var(--paper-2)}
+@media (max-width:1180px){.nav a[href*="/tokens/"],.nav a[href*="/reels/"]{display:none}}
 @media (max-width:760px){.nav a{display:none}}
 
 /* sheet counter */
@@ -259,6 +260,8 @@ footer .end{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:space-be
       <a href="#method" data-i18n="nav.method">Method</a>
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="/tokens/" data-i18n-href="nav.tokens.href" data-i18n="nav.tokens">Claude Code, cheaper</a>
+      <a href="/reels/" data-i18n-href="nav.reels.href" data-i18n="nav.reels">Short videos</a>
       <a href="/probe/" data-i18n-href="nav.probe.href" data-i18n="nav.probe">Line survey</a>
       <a href="/privacyguard/" hreflang="ru" data-i18n="nav.guard">What companies remember (RU)</a>
       <div class="lang" role="group" aria-label="Language">
@@ -599,7 +602,7 @@ footer .end{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:space-be
 
 <footer>
   <blockquote data-i18n="f.q">Mathematics doesn’t exist to satisfy anyone’s wishes. It points to the conclusion that follows.</blockquote>
-  <div class="end mono"><span data-i18n="tb.name">Ivan Alvovsky</span><a href="/probe/" data-i18n-href="nav.probe.href" data-i18n="nav.probe">Line survey</a><a href="/privacyguard/" hreflang="ru" data-i18n="nav.guard">What companies remember (RU)</a><span>2026</span></div>
+  <div class="end mono"><span data-i18n="tb.name">Ivan Alvovsky</span><a href="/tokens/" data-i18n-href="nav.tokens.href" data-i18n="nav.tokens">Claude Code, cheaper</a><a href="/reels/" data-i18n-href="nav.reels.href" data-i18n="nav.reels">Short videos</a><a href="/probe/" data-i18n-href="nav.probe.href" data-i18n="nav.probe">Line survey</a><a href="/privacyguard/" hreflang="ru" data-i18n="nav.guard">What companies remember (RU)</a><span>2026</span></div>
 </footer>
 </main>
 
@@ -609,7 +612,7 @@ footer .end{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:space-be
   root.classList.add('js');
 
   var RU={
-    "nav.cases":"Кейсы","nav.method":"Метод","nav.about":"Обо мне","nav.contact":"Контакт","nav.probe":"Обмер канала","nav.probe.href":"/ru/probe/","nav.guard":"Что помнят компании","ui.sheet":"Лист",
+    "nav.cases":"Кейсы","nav.method":"Метод","nav.about":"Обо мне","nav.contact":"Контакт","nav.probe":"Обмер канала","nav.probe.href":"/ru/probe/","nav.tokens":"Claude Code дешевле","nav.tokens.href":"/ru/tokens/","nav.reels":"Ролики под ключ","nav.reels.href":"/ru/reels/","nav.guard":"Что помнят компании","ui.sheet":"Лист",
     "hero.h1":"Я строю карту.","hero.sub":"Для решений, у которых её ещё нет.",
     "hero.lede":"Собственники, советы директоров и инвесторы приносят мне решения, для которых у них нет инструмента. Я строю недостающее: модель, протокол, рыночные данные, критерии. Потом решают они.",
     "aria.hero":"Разрозненные неизвестные, связанные построечными линиями; одна линия проходит через них к отмеченной точке решения.",
