@@ -18,9 +18,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&family=Martian+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{--paper:#F2F3EF;--paper-2:#E9EBE5;--ink:#16181B;--ink-2:#4B4F56;--line:#AEB2AA;--grid:#E1E3DD;--stamp:#5A2CB0;
   --sans:"Geologica",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Martian Mono",ui-monospace,"SF Mono",Menlo,monospace;
@@ -122,7 +120,7 @@ footer .end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16
   <p class="sub" data-i18n="sub">What your connection actually does, measured from this browser.</p>
   <p class="lede" data-i18n="lede">Which address Russian and foreign sites see, where your DNS queries go, whether WebRTC gives away your real IP, which services answer, and whether the line stalls after 16 KB. Every result comes with its method and its limits.</p>
   <div class="row">
-    <button class="btn" id="run" type="button" data-i18n="b.run">Run again</button>
+    <button class="btn" id="run" type="button" data-i18n="b.run">Run the test</button>
     <button class="btn ghost" id="copy" type="button" disabled data-i18n="b.copy">Copy report</button>
     <span class="mono muted" id="prog" role="status" aria-live="polite"></span>
   </div>
@@ -214,7 +212,7 @@ var RU={
  "h1":"Обмер канала.",
  "sub":"Что на самом деле делает ваше соединение. Замер из этого браузера.",
  "lede":"Какой адрес видят российские и зарубежные сайты, куда уходят DNS-запросы, выдаёт ли WebRTC настоящий IP, какие сервисы отвечают и не замерзает ли соединение после 16 КБ. У каждого результата указаны методика и ограничения.",
- "b.run":"Проверить ещё раз","b.copy":"Скопировать отчёт","b.tcp":"Запустить тест TCP",
+ "b.run":"Запустить проверку","b.copy":"Скопировать отчёт","b.tcp":"Запустить тест TCP",
  "priv":"Всё работает в вашем браузере. Ничего не сохраняется, результаты мне не отправляются. Запросы уходят только к проверочным узлам из таблиц ниже; как любой сайт, они видят ваш IP.",
  "s.ru":"Российские сайты видят","s.int":"Зарубежные сайты видят",
  "k1":"01 · Адреса","h2.ip":"Кто какой адрес видит",
@@ -392,7 +390,7 @@ async function runRTC(){
 var NOAI=['RU','BY','CN','HK','MO','IR','KP','SY','CU'];
 var SV=[
  [['AI','ИИ'],[['Claude','claude.ai',1,1],['ChatGPT','chatgpt.com',1,1],['Gemini','gemini.google.com'],['Grok','grok.com',1],['Perplexity','www.perplexity.ai',1],['Copilot','copilot.microsoft.com',1],['Mistral','chat.mistral.ai',1]]],
- [['Video, social, messengers','Видео, соцсети, мессенджеры'],[['YouTube','www.youtube.com'],[L('YouTube video servers','YouTube, видеосерверы'),'redirector.googlevideo.com'],['Instagram','www.instagram.com'],['Facebook','www.facebook.com'],['X','x.com',1],['LinkedIn','www.linkedin.com',1],['Discord','discord.com'],['Telegram Web','web.telegram.org'],['WhatsApp Web','web.whatsapp.com'],['Signal','signal.org',1]]],
+ [['Video, social, messengers','Видео, соцсети, мессенджеры'],[['YouTube','www.youtube.com'],[L('YouTube video servers','YouTube, видеосерверы'),'redirector.googlevideo.com'],['X','x.com',1],['LinkedIn','www.linkedin.com',1],['Discord','discord.com'],['Telegram Web','web.telegram.org'],['WhatsApp Web','web.whatsapp.com'],['Signal','signal.org',1]]],
  [['Streaming and work','Стриминг и работа'],[['Spotify','open.spotify.com'],['Netflix','www.netflix.com'],['Twitch','www.twitch.tv'],['GitHub','github.com'],['Notion','www.notion.so',1],['Canva','www.canva.com',1],['Medium','medium.com',1],['Patreon','www.patreon.com',1]]],
  [['Russian services','Российские сервисы'],[['Gosuslugi','www.gosuslugi.ru'],['Sber','online.sberbank.ru',0,0,1],['Yandex','ya.ru'],['VK','vk.com']]]
 ];
@@ -495,7 +493,7 @@ $('copy').onclick=function(){
   var t=[L('Line survey','Обмер канала')+', alvovsky.ru/probe, '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC',$('stamp').textContent].concat(REP).join('\n');
   navigator.clipboard.writeText(t).then(function(){$('copy').textContent=L('Copied','Скопировано')},function(){$('copy').textContent=L('Copy failed','Не скопировалось')});
 };
-runAll();
+$('prog').textContent=L('not started: the test nodes below will see your IP','не запущено: проверочные узлы из таблиц увидят ваш IP');
 })();
 </script>
 </body>

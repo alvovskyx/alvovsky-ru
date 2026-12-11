@@ -1,37 +1,37 @@
 {
- "generated": "2026-11-22",
+ "generated": "2026-12-11",
  "started": "2026-10-01",
  "metrics": {
   "contacted": 161,
-  "decided": 144,
-  "deleted": 34,
+  "decided": 156,
+  "deleted": 39,
   "no_data": 64,
-  "lawful": 12,
+  "lawful": 16,
   "disputed": 2,
-  "refused": 4,
-  "silent": 28,
-  "in_progress": 7,
-  "waiting": 10,
-  "result": 98,
-  "strict": 68,
-  "lawful_pct": 8,
+  "refused": 3,
+  "silent": 32,
+  "in_progress": 5,
+  "waiting": 0,
+  "result": 103,
+  "strict": 66,
+  "lawful_pct": 10,
   "disputed_pct": 1,
-  "refused_pct": 3,
-  "silent_pct": 20,
-  "answered": 123,
-  "median_days": 15,
-  "median_n": 99
+  "refused_pct": 2,
+  "silent_pct": 21,
+  "answered": 131,
+  "median_days": 14,
+  "median_n": 108
  },
  "by_type": [
   {
    "type": "Площадки и ATS",
    "contacted": 26,
-   "result": 10,
-   "lawful": 0,
+   "result": 13,
+   "lawful": 3,
    "disputed": 0,
    "refused": 0,
-   "silent": 2,
-   "open": 14,
+   "silent": 6,
+   "open": 4,
    "median_days": 10
   },
   {
@@ -48,10 +48,10 @@
   {
    "type": "Работодатели",
    "contacted": 75,
-   "result": 56,
+   "result": 57,
    "lawful": 4,
    "disputed": 0,
-   "refused": 3,
+   "refused": 2,
    "silent": 12,
    "open": 0,
    "median_days": 14
@@ -59,12 +59,12 @@
   {
    "type": "Брокеры данных",
    "contacted": 13,
-   "result": 5,
+   "result": 6,
    "lawful": 4,
    "disputed": 1,
    "refused": 0,
    "silent": 2,
-   "open": 1,
+   "open": 0,
    "median_days": 5
   },
   {
@@ -82,18 +82,18 @@
    "type": "МФО и витрины займов",
    "contacted": 20,
    "result": 10,
-   "lawful": 3,
+   "lawful": 4,
    "disputed": 0,
    "refused": 1,
    "silent": 4,
-   "open": 2,
-   "median_days": 17
+   "open": 1,
+   "median_days": 15
   }
  ],
  "base": {
-  "registry": 303,
+  "registry": 310,
   "doc_types": 17,
-  "sent": 289,
-  "replies": 282
+  "sent": 311,
+  "replies": 312
  }
 }

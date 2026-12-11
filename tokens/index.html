@@ -18,9 +18,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&family=Martian+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{--paper:#F2F3EF;--paper-2:#E9EBE5;--ink:#16181B;--ink-2:#4B4F56;--line:#AEB2AA;--grid:#E1E3DD;--stamp:#5A2CB0;
   --sans:"Geologica",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Martian Mono",ui-monospace,"SF Mono",Menlo,monospace;
@@ -152,8 +150,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <section id="inside"><p class="kicker" data-i18n="t.k1">01 · Inside</p><h2  data-i18n="t.h2a">What you get</h2>
 <div class="grid3"><div><span class="k" data-i18n="t.i1k">PDF</span><h3  data-i18n="t.i1h">Guide</h3><p  data-i18n="t.i1p">What spends tokens in Claude Code and what to change, step by step.</p></div><div><span class="k" data-i18n="t.i2k">ZIP</span><h3  data-i18n="t.i2h">Ready configs</h3><p  data-i18n="t.i2p">Settings and rules files you copy into your setup.</p></div><div><span class="k" data-i18n="t.i3k">ZIP</span><h3  data-i18n="t.i3h">Hooks and skills</h3><p  data-i18n="t.i3p">Working hooks and skills, with a note on what each one does.</p></div></div></section>
 <section id="for"><p class="kicker" data-i18n="t.k2">02 · For whom</p><h2  data-i18n="t.h2b">Who needs it</h2><p class="lede" data-i18n="t.for">For people who use Claude Code every day and want it to burn fewer tokens on the same tasks. You need a working Claude Code install and basic comfort with the terminal.</p></section>
-<section id="how"><p class="kicker" data-i18n="t.k3">03 · How to get it</p><h2  data-i18n="t.h2c">How it works</h2><ol class="steps"><li  data-i18n="t.s1">Press the button and pay in Telegram through Tribute.</li><li  data-i18n="t.s2">The files arrive in the same chat right after payment.</li><li  data-i18n="t.s3">Follow the guide and copy the configs. The guide says what to check.</li></ol><div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy2">Buy via Tribute</a><span class="stamp s2" aria-hidden="true"><span style="display:inline" data-i18n="t.stamp">Self-employed · receipt</span></span></div></section>
-<section id="faq"><p class="kicker" data-i18n="t.k4">04 · Questions</p><h2  data-i18n="t.h2d">FAQ</h2><div class="faq"><details><summary><span style="display:inline" data-i18n="t.q1">Who am I paying?</span></summary><p  data-i18n="t.a1">An individual: Ivan Alvovsky, registered as self-employed. Payment goes through Tribute in Telegram.</p></details><details><summary><span style="display:inline" data-i18n="t.q2">Will I get a receipt?</span></summary><p  data-i18n="t.a2">Yes. As a self-employed seller I issue a receipt for the self-employed tax regime (NPD) for every payment.</p></details><details><summary><span style="display:inline" data-i18n="t.q3">What if it does not work for me?</span></summary><p  data-i18n="t.a3">Write to i@alvovsky.ru. If the files do not arrive or do not open, I will fix it or refund you.</p></details><details><summary><span style="display:inline" data-i18n="t.q4">Is it a subscription?</span></summary><p  data-i18n="t.a4">No. One payment, and the files are yours.</p></details></div></section>
+<section id="how"><p class="kicker" data-i18n="t.k3">03 · How to get it</p><h2  data-i18n="t.h2c">How it works</h2><ol class="steps"><li  data-i18n="t.s1">Press the button and pay in Telegram through Tribute.</li><li  data-i18n="t.s2">The files arrive in the same chat right after payment.</li><li  data-i18n="t.s3">Follow the guide and copy the configs. The guide says what to check.</li></ol><div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy2">Buy via Tribute</a><span class="stamp s2" aria-hidden="true"></span></div></section>
+<section id="faq"><p class="kicker" data-i18n="t.k4">04 · Questions</p><h2  data-i18n="t.h2d">FAQ</h2><div class="faq"><details><summary><span style="display:inline" data-i18n="t.q3">What if it does not work for me?</span></summary><p  data-i18n="t.a3">Write to i@alvovsky.ru. If the files do not arrive or do not open, I will fix it or refund you.</p></details><details><summary><span style="display:inline" data-i18n="t.q4">Is it a subscription?</span></summary><p  data-i18n="t.a4">No. One payment, and the files are yours.</p></details></div></section>
 <footer>
   <div class="end mono"><a href="/" data-i18n-href="h.home" data-i18n="f.who">Ivan Alvovsky. I build the map.</a><span>2026</span></div>
 </footer>
@@ -192,19 +190,14 @@ var RU={
 "t.s2": "Файлы приходят в тот же чат сразу после оплаты.",
 "t.s3": "Идёте по гайду и копируете конфиги. В гайде указано, что проверить.",
 "t.buy2": "Купить через Tribute",
-"t.stamp": "Самозанятый · чек",
 "t.k4": "04 · Вопросы",
 "t.h2d": "Частые вопросы",
-"t.q1": "Кому я плачу?",
-"t.a1": "Физическому лицу: Иван Альвовский, самозанятый. Оплата идёт через Tribute в Telegram.",
-"t.q2": "Придёт ли чек?",
-"t.a2": "Да. Как самозанятый я оформляю чек налога на профессиональный доход (НПД) на каждый платёж.",
 "t.q3": "А если не подойдёт?",
 "t.a3": "Напишите на i@alvovsky.ru. Если файлы не пришли или не открываются, я исправлю или верну деньги.",
 "t.q4": "Это подписка?",
 "t.a4": "Нет. Один платёж, файлы остаются у вас."
 };
-RU["h.home"]="/ru/";RU["h.back"]="На главную";RU["f.who"]="Иван Альвовский. Я строю карту.";RU["f.other"]="Ролики под ключ";RU["f.other.href"]="/ru/reels/";
+RU["h.home"]="/ru/";RU["h.back"]="На главную";RU["f.who"]="Иван Альвовский. Я строю карту.";
 var mailBase=CONTACT+"?subject="+encodeURIComponent(lang==='ru'?"Пакет экономии токенов":"Token-saving pack");
 
 function wireCta(){
