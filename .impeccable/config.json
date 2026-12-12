@@ -1,0 +1,80 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "src/privacyguard.html"
+        ],
+        "createdAt": "2026-12-12T16:01:01.965Z",
+        "reason": "claude: hatched segment .s4 encodes the 4th outcome in a monochrome bar chart, data encoding not decoration"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "privacyguard/index.html"
+        ],
+        "createdAt": "2026-12-12T16:01:02.103Z",
+        "reason": "claude: built copy of src/privacyguard.html, same hatched data segment"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "probe/index.html"
+        ],
+        "createdAt": "2026-12-12T16:01:11.175Z",
+        "reason": "claude: static check resolves dark-theme tokens (#f2f2f2, #8c8c8c) against #fff; real pairs are on #000 (6.9:1+) and light theme swaps to #111/#6b6b6b (5.3:1)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "probe/index.html"
+        ],
+        "createdAt": "2026-12-12T16:01:11.306Z",
+        "reason": "claude: hairline top/bottom rules (Birman-style dividers), not boxed containers; flush text is intended"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "privacyguard/index.html"
+        ],
+        "createdAt": "2026-12-12T16:01:11.462Z",
+        "reason": "claude: static check resolves dark-theme tokens (#f2f2f2, #8c8c8c) against #fff; real pairs are on #000 (6.9:1+) and light theme swaps to #111/#6b6b6b (5.3:1)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "privacyguard/index.html"
+        ],
+        "createdAt": "2026-12-12T16:01:11.614Z",
+        "reason": "claude: hairline top/bottom rules (Birman-style dividers), not boxed containers; flush text is intended"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "src/privacyguard.html"
+        ],
+        "createdAt": "2026-12-12T16:01:11.768Z",
+        "reason": "claude: static check resolves dark-theme tokens (#f2f2f2, #8c8c8c) against #fff; real pairs are on #000 (6.9:1+) and light theme swaps to #111/#6b6b6b (5.3:1)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "src/privacyguard.html"
+        ],
+        "createdAt": "2026-12-12T16:01:11.906Z",
+        "reason": "claude: hairline top/bottom rules (Birman-style dividers), not boxed containers; flush text is intended"
+      }
+    ]
+  }
+}
