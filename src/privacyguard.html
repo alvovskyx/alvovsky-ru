@@ -14,12 +14,12 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script>try{if(localStorage.getItem('alv-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
   <link rel="stylesheet" href="/fonts/fonts.css">
-  <link rel="stylesheet" href="/assets/site.css?v=1">
+  <link rel="stylesheet" href="/assets/site.css?v=2">
   <style>
     section{padding:28px 0 44px;border-top:1px solid var(--line)}
     section.hero{display:block;overflow:visible;padding:clamp(24px,3vw,48px) 0 clamp(32px,4vw,56px);border-top:0}
-    .kicker,.eyebrow,.stepnum,.phase,.audience .label,.thesis .tag,.local-badge{font:300 11.5px/1.6 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
-    .eyebrow{display:block;margin-bottom:10px}
+    .kicker,.eyebrow,.stepnum,.phase,.audience .label,.thesis .tag,.local-badge{font:300 12px/1.6 var(--mono);color:var(--mute)}
+    .eyebrow{display:block;margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em}
     .section-head{max-width:46em;margin-bottom:26px}
     .section-head h2,.case-copy h2,.privacy-copy h2,.contact h2{font-weight:300;font-size:clamp(22px,2.1vw,30px);line-height:1.2;letter-spacing:-.01em;margin:6px 0 12px}
     .section-head p{color:var(--mute);margin:0;max-width:44em}
@@ -33,7 +33,7 @@
     .btn-secondary,.mail-btn{display:inline-flex;align-items:center;gap:10px;padding:10px 17px;border:1px solid var(--mute);border-radius:999px;color:var(--ink);font-weight:600}
     .btn-secondary:hover,.mail-btn:hover{border-color:var(--ink);text-decoration:none}
     .visual,.privacy-visual{border:1px solid var(--line);padding:20px}
-    .v-top,.visual-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font:300 11px/1.5 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+    .v-top,.visual-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font:300 12px/1.5 var(--mono);color:var(--mute)}
     .visual-foot{margin-top:16px;text-transform:none}
     .live{display:flex;align-items:center;gap:7px;color:var(--ink)}.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
     .case-title{font-size:20px;font-weight:600;margin:22px 0 4px}.case-sub{font-size:13px;color:var(--mute)}
@@ -41,10 +41,10 @@
     .metric{padding:10px 12px 10px 0}.metric+.metric{padding-left:12px;border-left:1px solid var(--line)}
     .metric strong,.stat strong,.number strong{display:block;font:300 clamp(24px,2.4vw,34px)/1.1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
     .metric span,.stat span,.number span{display:block;font-size:12.5px;line-height:1.35;color:var(--mute);margin-top:4px}
-    .flowline{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+    .flowline{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
     .flowicon{font:300 15px var(--mono);color:var(--mute);text-align:center}
     .flowname{font-size:14px;font-weight:600}.flowdesc{font-size:12.5px;color:var(--mute)}
-    .status{font:300 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border:1px solid var(--line);color:var(--mute);min-width:8.5em;text-align:center;white-space:nowrap}
+    .status{font:300 12px/1 var(--mono);padding:6px 8px;border:1px solid var(--line);color:var(--mute);min-width:8.5em;text-align:center;white-space:nowrap}
     .status.wait{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
     .case-grid,.privacy-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:4vw;align-items:start}
     .case-copy p,.privacy-copy p{max-width:40em;margin:0 0 12px}
@@ -71,7 +71,7 @@
     .local-title{font-size:20px;font-weight:600;margin:14px 0}
     .local-stack{border-top:1px solid var(--ink)}
     .stack-item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-    .stack-item span:last-child{font:300 11px/1.9 var(--mono);color:var(--mute);white-space:nowrap}
+    .stack-item span:last-child{font:300 12px/1.9 var(--mono);color:var(--mute);white-space:nowrap}
     .cloud{margin-top:14px;padding:12px 14px;border:1px dashed var(--mute);color:var(--mute);font-size:13.5px}
     .cloud b{color:var(--ink)}
     .privacy-points{display:grid;gap:12px;margin-top:20px}
@@ -160,7 +160,7 @@
 
     <section id="personal-case" class="contrast">
       <div class="wrap">
-        <div class="section-head"><div class="kicker">Сценарий Personal: поиск работы</div><h2>Вам отказали один раз. База помнит это каждый раз.</h2></div>
+        <div class="section-head"><h2>Вам отказали один раз. База помнит это каждый раз.</h2></div>
         <div class="case-grid">
           <div class="case-copy">
             <p>Вы откликались, ходили на собеседование, вас не взяли. Запись об этом остаётся в карточке кандидата и лежит рядом с вашим новым резюме.</p>
@@ -189,7 +189,7 @@
 
     <section>
       <div class="wrap">
-        <div class="section-head"><div class="kicker">Другой подход</div><h2>Не просто отправить запрос. Вести весь процесс.</h2><p>Отправка только начало. Важны правильный адресат, подтверждение отправки, содержание ответа, основания хранения и следующий корректный шаг.</p></div>
+        <div class="section-head"><h2>Не просто отправить запрос. Вести весь процесс.</h2><p>Отправка только начало. Важны правильный адресат, подтверждение отправки, содержание ответа, основания хранения и следующий корректный шаг.</p></div>
         <div class="thesis-grid">
           <article class="thesis bad"><div class="tag">Обычный сценарий</div><h3>Письмо отправлено. Что дальше?</h3><p>Разрозненные письма, таблицы и напоминания. Сложно понять, кому уже писали, кто ответил, какие сроки прошли и где лежат доказательства.</p></article>
           <article class="thesis"><div class="tag">Подход PrivacyFixer</div><h3>Единая история каждого запроса</h3><p>Организации, документы, отправка, ответы, сроки, решения и материалы для следующих шагов связаны в одном локальном деле.</p></article>
@@ -199,21 +199,21 @@
 
     <section id="cycle" class="contrast">
       <div class="wrap">
-        <div class="section-head"><div class="kicker">Рабочий цикл</div><h2>От поиска адресата до следующего обоснованного шага</h2><p>PrivacyFixer соединяет исследование организаций, юридические шаблоны и контроль исполнения в повторяемый процесс.</p></div>
+        <div class="section-head"><h2>От поиска адресата до следующего обоснованного шага</h2><p>PrivacyFixer соединяет исследование организаций, юридические шаблоны и контроль исполнения в повторяемый процесс.</p></div>
         <div class="steps">
-          <article class="step"><div class="stepnum">01 / ПОИСК</div><h3>Собрать круг организаций</h3><p>Реестр помогает находить организации, проверять реквизиты и находить новые связи в полученных ответах.</p><div class="tiny">Реестр не охватывает всех, кто может хранить данные.</div></article>
-          <article class="step"><div class="stepnum">02 / ПРОВЕРКА</div><h3>Уточнить адресата</h3><p>Сверить домен, юридическое лицо и канал обращения. Неоднозначные случаи дальше сами не проходят.</p></article>
-          <article class="step"><div class="stepnum">03 / ДОКУМЕНТЫ</div><h3>Подготовить запрос</h3><p>Документы собираются из реквизитов по выбранному сценарию по шаблонам. Языковая модель не сочиняет юридические требования.</p></article>
-          <article class="step"><div class="stepnum">04 / ПЕРЕПИСКА</div><h3>Сохранить отправку и ответ</h3><p>Письма, вложения и подтверждения привязываются к конкретной организации и запросу.</p></article>
-          <article class="step"><div class="stepnum">05 / КОНТРОЛЬ</div><h3>Следить за сроками и ответами</h3><p>Программа разбирает ответы, считает контрольные даты и отмечает случаи, где нужно решение человека.</p></article>
-          <article class="step"><div class="stepnum">06 / ЭСКАЛАЦИЯ</div><h3>Подготовить материалы</h3><p>Если основания есть, программа соберёт пакет доказательств для жалобы в Роскомнадзор или для юриста. Подаёт человек.</p></article>
+          <article class="step"><div class="stepnum">01</div><h3>Собрать круг организаций</h3><p>Реестр помогает находить организации, проверять реквизиты и находить новые связи в полученных ответах.</p><div class="tiny">Реестр не охватывает всех, кто может хранить данные.</div></article>
+          <article class="step"><div class="stepnum">02</div><h3>Уточнить адресата</h3><p>Сверить домен, юридическое лицо и канал обращения. Неоднозначные случаи дальше сами не проходят.</p></article>
+          <article class="step"><div class="stepnum">03</div><h3>Подготовить запрос</h3><p>Документы собираются из реквизитов по выбранному сценарию по шаблонам. Языковая модель не сочиняет юридические требования.</p></article>
+          <article class="step"><div class="stepnum">04</div><h3>Сохранить отправку и ответ</h3><p>Письма, вложения и подтверждения привязываются к конкретной организации и запросу.</p></article>
+          <article class="step"><div class="stepnum">05</div><h3>Следить за сроками и ответами</h3><p>Программа разбирает ответы, считает контрольные даты и отмечает случаи, где нужно решение человека.</p></article>
+          <article class="step"><div class="stepnum">06</div><h3>Подготовить материалы</h3><p>Если основания есть, программа соберёт пакет доказательств для жалобы в Роскомнадзор или для юриста. Подаёт человек.</p></article>
         </div>
       </div>
     </section>
 
     <section id="audience">
       <div class="wrap">
-        <div class="section-head"><div class="kicker">Два сценария, одно ядро</div><h2>Для личных задач и профессиональной практики</h2><p>Разный масштаб и интерфейс. Общие реестр, правила, шаблоны и контроль сроков.</p></div>
+        <div class="section-head"><h2>Для личных задач и профессиональной практики</h2><p>Разный масштаб и интерфейс. Общие реестр, правила, шаблоны и контроль сроков.</p></div>
         <div class="audiences">
           <article class="audience" id="personal">
             <div class="label">PrivacyFixer Personal</div><h3>Когда хотите разобраться со своими данными</h3>
@@ -245,7 +245,7 @@
           <div class="cloud"><b>Облачный справочный слой</b><br>Каталог организаций, публичные реквизиты, версии шаблонов и обновления. Содержимое личных дел туда по умолчанию не загружается.</div>
         </div>
         <div class="privacy-copy">
-          <div class="kicker">Архитектура приватности</div><h2>Контроль над данными начинается с архитектуры</h2>
+          <h2>Контроль над данными начинается с архитектуры</h2>
           <p>PrivacyFixer проектируется как локальная программа со справочным API. Переписку и документы не нужно передавать стороннему сервису.</p>
           <div class="privacy-points">
             <div class="privacy-point"><span class="check">✓</span><div><b>Дела хранятся у вас</b><small>Реквизиты, исходящие документы, ответы и доказательства не уходят на сервер PrivacyFixer автоматически.</small></div></div>
@@ -259,7 +259,7 @@
 
     <section id="numbers">
       <div class="wrap">
-        <div class="section-head"><div class="kicker">Основа продукта</div><h2>Не обещания, а работающий конвейер</h2><p>Конвейер работает с {{started_ru}} на данных одного пользователя. Это внутренняя статистика эксплуатации, а не независимая оценка эффективности.</p></div>
+        <div class="section-head"><h2>Не обещания, а работающий конвейер</h2><p>Конвейер работает с {{started_ru}} на данных одного пользователя. Это внутренняя статистика эксплуатации, а не независимая оценка эффективности.</p></div>
         <div class="numbers">
           <div class="number"><strong>{{base.registry}}</strong><span>организаций в реестре</span></div>
           <div class="number"><strong>{{base.doc_types}}</strong><span>типов документов</span></div>
@@ -296,7 +296,7 @@
 
     <section class="contrast">
       <div class="wrap">
-        <div class="section-head"><div class="kicker">Линейка продукта</div><h2>Одно ядро, три продукта</h2><p>Personal и Professional выходят первыми. Registry / API откроем, когда стабилизируются каталог и интерфейс.</p></div>
+        <div class="section-head"><h2>Одно ядро, три продукта</h2><p>Personal и Professional выходят первыми. Registry / API откроем, когда стабилизируются каталог и интерфейс.</p></div>
         <div class="model-grid">
           <article class="model"><div class="phase">Первый запуск</div><h3>Personal</h3><p>Для одного человека и одного личного дела. Ведёте запросы сами, без ручной сборки процесса из писем и таблиц.</p><div class="price">Оплата: лицензия на период или на дело, цена после пилота.</div></article>
           <article class="model"><div class="phase">Для специалистов</div><h3>Professional</h3><p>Для юриста или команды: несколько дел, интеграции и обновляемый справочник.</p><div class="price">Оплата: годовая лицензия и подписка на обновления реестра.</div></article>
@@ -307,7 +307,7 @@
 
     <section>
       <div class="wrap">
-        <div class="section-head"><div class="kicker">Честные границы</div><h2>Что PrivacyFixer делает и чего не обещает</h2><p>Доверие важнее громкого обещания. Программа помогает вести юридически значимые действия, но не заменяет решение организации, юриста или госоргана.</p></div>
+        <div class="section-head"><h2>Что PrivacyFixer делает и чего не обещает</h2><p>Доверие важнее громкого обещания. Программа помогает вести юридически значимые действия, но не заменяет решение организации, юриста или госоргана.</p></div>
         <div class="limits">
           <article class="limit"><h3>Не все данные можно удалить</h3><p>Организации бывают обязаны хранить сведения по закону или по договору. Банки, например, хранят данные годами.</p></article>
           <article class="limit"><h3>Реестр не охватывает весь интернет</h3><p>Он растёт, но у него есть пределы. Часть организаций принимает запросы только вручную.</p></article>
@@ -322,7 +322,7 @@
 
     <section id="faq" class="contrast">
       <div class="wrap">
-        <div class="section-head"><div class="kicker">Вопросы и ответы</div><h2>Перед тем как начать</h2></div>
+        <div class="section-head"><h2>Перед тем как начать</h2></div>
         <div class="faq">
           <details><summary>PrivacyFixer всё сделает за меня?</summary><p>Нет. Это программа: она помогает вести процесс, готовит документы, сохраняет переписку и следит за сроками. Подписываете и отправляете вы сами или под вашим контролем.</p></details>
           <details><summary>Нужно загружать паспорт и переписку в облако PrivacyFixer?</summary><p>Нет. Личные дела хранятся и обрабатываются на вашем устройстве. До выпуска проверим это техническим аудитом.</p></details>
@@ -336,7 +336,7 @@
     <section id="access">
       <div class="wrap">
         <div class="contact">
-          <div><div class="kicker">Ранний доступ</div><h2>Проверьте, подходит ли PrivacyFixer под вашу задачу</h2><p>Напишите на i@alvovsky.ru. Для Personal проверим сценарий самостоятельной работы, для Professional обсудим число дел, рабочую среду и требования к хранению.</p></div>
+          <div><h2>Проверьте, подходит ли PrivacyFixer под вашу задачу</h2><p>Напишите на i@alvovsky.ru. Для Personal проверим сценарий самостоятельной работы, для Professional обсудим число дел, рабочую среду и требования к хранению.</p></div>
           <div class="contact-card"><strong>Запросить ранний доступ</strong><p>Выберите направление, это поможет сразу перейти к предметному разговору.</p><a class="btn btn-primary" href="mailto:i@alvovsky.ru?subject=PrivacyFixer%20Personal%3A%20%D1%80%D0%B0%D0%BD%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF">Запросить Personal <span>↗</span></a><a class="btn-secondary" href="mailto:i@alvovsky.ru?subject=PrivacyFixer%20Professional">Обсудить Professional <span>↗</span></a></div>
         </div>
       </div>
