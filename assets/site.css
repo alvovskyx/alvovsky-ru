@@ -28,7 +28,8 @@ nav.top .links a,nav.top .end>*{white-space:nowrap;flex:none}
 nav.top .links a[aria-current]{color:var(--ink);text-decoration:underline 2px var(--acc);text-underline-offset:.45em}
 /* tap area >=40px without moving the layout */
 nav.top .links a,nav.top .end>a,nav.top button{padding-block:10px;margin-block:-10px}
-nav.top .end>a{padding-inline:6px;margin-inline:-6px}
+nav.top .end>a,nav.top .end .lang a{padding-inline:6px;margin-inline:-6px}
+nav.top .end .lang a:not([hidden]){display:inline-block;padding-block:10px;margin-block:-10px}
 .skip{position:absolute;left:-9999px;top:8px;z-index:10;background:var(--acc);color:var(--on-acc);padding:10px 14px;font-weight:600}
 .skip:focus{left:16px}
 nav.top .end{display:flex;gap:16px;align-items:baseline;font-size:13px}

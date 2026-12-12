@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>try{if(localStorage.getItem('alv-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <style>
 .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:26px}
 .price .amt{font-weight:300;font-size:clamp(34px,4vw,56px);letter-spacing:-.02em;line-height:1}
@@ -28,7 +28,8 @@
 .cta-note{font:300 12px/1.5 var(--mono);color:var(--mute)}
 .inside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4vw}
 .inside>div{border-top:1px solid var(--ink);padding-top:12px}
-.inside .k{font:300 11px var(--mono);color:var(--acc)}
+.inside .k{font:300 12px var(--mono);color:var(--acc)}
+:root[data-theme=light] .k{color:var(--ink)}
 .inside h3{font-size:17px;margin:6px 0}
 .inside p{color:var(--mute);margin:0}
 ol.list{margin:0;padding:0;list-style:none;counter-reset:s;max-width:44em}
@@ -45,12 +46,14 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <div class="wrap">
  <nav class="top">
   <a class="me" href="/" data-i18n-href="h.home" data-i18n="h.me">Ivan Alvovsky</a>
   <div class="links"><a href="/#work" data-i18n-href="h.work" data-i18n="h.workt">Work</a><a href="/#tools" data-i18n-href="h.tools" data-i18n="h.toolst">Tools</a><a href="/tokens/" aria-current="page" data-i18n-href="h.self">TokenFixer</a><a href="/#contact" data-i18n-href="h.contact" data-i18n="h.contactt">Contact</a></div>
   <div class="end"><button id="theme" type="button" data-dark="Dark" data-light="Light">Light</button><span class="lang"><a href="/ru/tokens/" data-l="ru">RU</a><a href="/tokens/" data-l="en">EN</a></span></div>
  </nav>
+<main id="main">
 
  <header class="phead">
   <p class="kick">TokenFixer</p>
@@ -81,6 +84,7 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
   <div><h2 data-i18n="t.h2d">FAQ</h2><div class="faq"><details><summary><span data-i18n="t.q3">What if it does not work for me?</span></summary><p data-i18n="t.a3">Write to i@alvovsky.ru. If the files do not arrive or do not open, I will fix it or refund you.</p></details><details><summary><span data-i18n="t.q4">Is it a subscription?</span></summary><p data-i18n="t.a4">No. One payment, and the files are yours.</p></details></div></div>
  </section>
 
+</main>
  <footer class="bot">
   <span data-i18n="f.who">Ivan Alvovsky, 2026</span><span class="sp"></span>
   <a href="/privacyguard/">PrivacyFixer</a><a href="/probe/" data-i18n-href="h.probe" data-i18n="h.probet">Line test</a><a href="https://www.linkedin.com/in/ialvovsky">LinkedIn</a><a href="mailto:i@alvovsky.ru">i@alvovsky.ru</a>
@@ -127,7 +131,7 @@ var RU={
 "t.q4": "Это подписка?",
 "t.a4": "Нет. Один платёж, файлы остаются у вас."
 };
-RU["h.home"]="/ru/";RU["h.me"]="Иван Альвовский";RU["h.work"]="/ru/#work";RU["h.workt"]="Работы";RU["h.tools"]="/ru/#tools";RU["h.toolst"]="Инструменты";RU["h.self"]="/ru/tokens/";RU["h.contact"]="/ru/#contact";RU["h.contactt"]="Контакт";RU["h.probe"]="/ru/probe/";RU["h.probet"]="Тестирование соединения";RU["f.who"]="Иван Альвовский, 2026";
+RU["h.home"]="/ru/";RU["h.me"]="Иван Альвовский";RU["skip"]="К содержимому";RU["h.work"]="/ru/#work";RU["h.workt"]="Работы";RU["h.tools"]="/ru/#tools";RU["h.toolst"]="Инструменты";RU["h.self"]="/ru/tokens/";RU["h.contact"]="/ru/#contact";RU["h.contactt"]="Контакт";RU["h.probe"]="/ru/probe/";RU["h.probet"]="Тестирование соединения";RU["f.who"]="Иван Альвовский, 2026";
 var mailBase=CONTACT+"?subject="+encodeURIComponent(lang==='ru'?"Пакет экономии токенов":"Token-saving pack");
 
 function wireCta(){

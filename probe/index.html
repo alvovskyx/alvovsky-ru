@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>try{if(localStorage.getItem('alv-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <style>
 .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:24px}
 button.btn{font:600 16px/1 var(--sans);border:1px solid var(--acc);min-height:44px;cursor:pointer}
@@ -31,7 +31,7 @@ button.btn:disabled{opacity:.4;cursor:default;filter:none}
 .tblock{margin-top:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink)}
 .tblock>div{padding:12px 14px 13px 0;min-width:0}
 .tblock>div+div{padding-left:14px;border-left:1px solid var(--line)}
-.tblock .k{display:block;font:300 11px/1.3 var(--mono);color:var(--mute);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.tblock .k{display:block;font:300 12px/1.3 var(--mono);color:var(--mute);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
 .tblock .v{font-size:15px;line-height:1.35;overflow-wrap:anywhere}
 @media(max-width:1000px){.tblock{grid-template-columns:1fr 1fr}.tblock>div,.tblock>div+div{padding:12px 14px 13px 0;border-left:0;border-top:1px solid var(--line)}.tblock>div:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}.tblock>div:first-child,.tblock>div:nth-child(2){border-top:0}.tblock>div:last-child{grid-column:1/-1}}
 .verdict{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--ink);padding:16px 0 20px;min-height:110px}
@@ -41,22 +41,22 @@ button.btn:disabled{opacity:.4;cursor:default;filter:none}
 .stamp{position:absolute;right:clamp(8px,3%,28px);bottom:clamp(12px,14%,28px);font:400 12px/1.15 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);border:2px solid var(--acc);outline:1px solid var(--acc);outline-offset:3px;padding:8px 12px;background:var(--bg);transform:rotate(-6deg);max-width:46%;text-align:center}
 :root[data-theme=light] .stamp{color:#000;background:var(--acc);border-color:#000;outline-color:#000}
 .stamp:empty{display:none}
-.sec .method{color:var(--mute);max-width:68ch}
+.sec .method{color:var(--mute);max-width:58ch}
 .sec .concl{margin:18px 0 0;max-width:68ch;font-size:1.06em;font-weight:500}
 .concl:empty{display:none}
 .tw{margin-top:18px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
-th{font:400 11px/1.3 var(--mono);color:var(--mute);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+th{font:400 12px/1.3 var(--mono);color:var(--mute);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
 td{padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
 tbody tr:first-child td{border-top:0}
-tr.g td{font:400 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);background:var(--bg2);border-top:1px solid var(--line);padding:9px 12px 9px 8px}
+tr.g td{font:400 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);background:var(--bg2);border-top:1px solid var(--line);padding:9px 12px 9px 8px}
 td.n{font-family:var(--mono);font-weight:300;font-size:12.5px;font-variant-numeric:tabular-nums}
-.tag{display:inline-block;min-width:9.5em;text-align:center;font:400 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border:1px solid var(--ink);white-space:nowrap}
+.tag{display:inline-block;min-width:9.5em;text-align:center;font:400 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border:1px solid var(--ink);white-space:nowrap}
 .tag.ok{border-color:var(--line);color:var(--mute)}
 .tag.bad{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .tag.warn{border-style:dashed}
 .tag.wait{border-color:var(--line);color:var(--ul)}
-.sm{display:block;font:300 11px/1.4 var(--mono);color:var(--mute);margin-top:3px}
+.sm{display:block;font:300 12px/1.4 var(--mono);color:var(--mute);margin-top:3px}
 ul.src{margin:0;padding:0;list-style:none;max-width:72ch}
 ul.src li{padding:12px 0;border-top:1px solid var(--line)}
 ul.src li:first-child{border-top:0;padding-top:0}
@@ -69,12 +69,13 @@ ul.src b{font-weight:600}
  tr.g{padding:0}tr.g td{border-top:1px solid var(--line)}
  td{border:0;padding:2px 0}
  td:first-child{font-weight:600}
- td[data-l]::before{content:attr(data-l);display:block;font:300 11px/1.4 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+ td[data-l]::before{content:attr(data-l);display:block;font:300 12px/1.4 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
  .stamp{position:static;display:inline-block;margin-top:16px;max-width:100%}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#top" data-i18n="skip">Skip to content</a>
 <div class="wrap">
  <nav class="top">
   <a class="me" href="/" data-i18n-href="h.home" data-i18n="h.me">Ivan Alvovsky</a>
@@ -104,7 +105,7 @@ ul.src b{font-weight:600}
   <div class="verdict"><ul id="findings"></ul><div class="stamp" id="stamp"></div></div>
  </header>
  <section class="sec" id="ip">
-  <div class="label"><b data-i18n="k1">01 · Addresses</b></div>
+  <div class="label"><b data-i18n="k1">Addresses</b></div>
   <div>
   <h2 data-i18n="h2.ip">Who sees which address</h2>
   <p class="method" data-i18n="m.ip">One checker inside Russia (my function in Yandex Cloud, region ru-central1: returns only your IP, keeps no logs) and five outside. If the Russian and foreign sides see different addresses, your traffic is split: that is how a split tunnel works. Network and country come from GeoJS, with ipinfo.io as a fallback.</p>
@@ -116,7 +117,7 @@ ul.src b{font-weight:600}
  </section>
 
  <section class="sec" id="dns">
-  <div class="label"><b data-i18n="k2">02 · DNS</b></div>
+  <div class="label"><b data-i18n="k2">DNS</b></div>
   <div>
   <h2 data-i18n="h2.dns">Where your DNS queries go</h2>
   <p class="method" data-i18n="m.dns">The browser opens three one-time random subdomains of edns.ip-api.com. Its authoritative server records which resolver asked for each name and reports it back. If the resolver is in Russia while your foreign exit is not, your ISP or that resolver sees every domain you open, VPN or not. Limit: this shows the resolver for these test names; clients with per-domain DNS rules may resolve other names elsewhere.</p>
@@ -128,7 +129,7 @@ ul.src b{font-weight:600}
  </section>
 
  <section class="sec" id="webrtc">
-  <div class="label"><b data-i18n="k3">03 · WebRTC</b></div>
+  <div class="label"><b data-i18n="k3">WebRTC</b></div>
   <div>
   <h2 data-i18n="h2.rtc">What WebRTC gives away</h2>
   <p class="method" data-i18n="m.rtc">The page opens a WebRTC connection to nobody and asks public STUN servers (Google, Cloudflare) for its address over UDP, exactly what any site can do silently. A public (srflx) address different from your VPN exit is a leak: the site learns your real IP. Local addresses are usually hidden by the browser behind random .local names.</p>
@@ -140,7 +141,7 @@ ul.src b{font-weight:600}
  </section>
 
  <section class="sec" id="services">
-  <div class="label"><b data-i18n="k4">04 · Services</b></div>
+  <div class="label"><b data-i18n="k4">Services</b></div>
   <div>
   <h2 data-i18n="h2.svc">Which services answer</h2>
   <p class="method" data-i18n="m.svc">For each service the browser opens HTTPS to its main domain. Where the service sits behind Cloudflare, its /cdn-cgi/trace shows the address and country that service sees, so per-domain routing becomes visible. Elsewhere the browser gets only an opaque answer: it can tell "responds", "refused" (reset, TLS or DNS failure) and "no answer" (blackholed or frozen), but it cannot see an HTTP 403 geo-block page.</p>
@@ -152,7 +153,7 @@ ul.src b{font-weight:600}
  </section>
 
  <section class="sec" id="tcp">
-  <div class="label"><b data-i18n="k5">05 · TCP 16-20</b></div>
+  <div class="label"><b data-i18n="k5">TCP 16-20</b></div>
   <div>
   <h2 data-i18n="h2.tcp">Does the line freeze after 16 KB</h2>
   <p class="method" data-i18n="m.tcp">A known behaviour of TSPU filtering on Russian networks: connections to some foreign hosting networks are not blocked outright but stall once about 16-20 KB have passed. The test first checks that a node answers, then sends 64 KB in one POST; if the small request passes and the large one stalls, the freeze is detected. A second method sends about 64 KB as a series of long URLs. Method and node list: hyperion-cs/dpi-checkers (Apache 2.0). The test measures the route your browser actually uses: with a full tunnel it checks the VPN path, not your ISP.</p>
@@ -165,7 +166,7 @@ ul.src b{font-weight:600}
  </section>
 
  <section class="sec" id="about">
-  <div class="label"><b data-i18n="k6">06 · Method</b></div>
+  <div class="label"><b data-i18n="k6">Method</b></div>
   <div>
   <h2 data-i18n="h2.ab">Method, privacy, sources</h2>
   <ul class="src">
@@ -197,23 +198,23 @@ var RU={
  "b.run":"Запустить проверку","b.copy":"Скопировать отчёт","b.tcp":"Запустить тест TCP",
  "priv":"Всё работает в вашем браузере. Ничего не сохраняется, результаты мне не отправляются. Запросы уходят только к проверочным узлам из таблиц ниже; как любой сайт, они видят ваш IP.",
  "s.ru":"Российские сайты видят","s.int":"Зарубежные сайты видят",
- "k1":"01 · Адреса","h2.ip":"Кто какой адрес видит",
+ "skip":"К содержимому","k1":"Адреса","h2.ip":"Кто какой адрес видит",
  "m.ip":"Один проверочный узел в России (моя функция в Yandex Cloud, регион ru-central1: возвращает только ваш IP и не ведёт журнал) и пять за рубежом. Если российская и зарубежная стороны видят разные адреса, трафик разделён: так работает раздельное туннелирование. Сеть и страна по данным GeoJS, запасной источник ipinfo.io.",
  "c.checker":"Узел","c.side":"Сторона","c.net":"Сеть · страна",
- "k2":"02 · DNS","h2.dns":"Куда уходят DNS-запросы",
+ "k2":"DNS","h2.dns":"Куда уходят DNS-запросы",
  "m.dns":"Браузер открывает три одноразовых случайных поддомена edns.ip-api.com. Его авторитативный сервер записывает, какой резолвер спросил имя, и возвращает ответ. Если резолвер в России, а зарубежный выход нет, провайдер или этот резолвер видит каждый домен, который вы открываете, с VPN или без. Ограничение: видно резолвер для этих тестовых имён; клиенты с правилами DNS по доменам могут разрешать другие имена иначе.",
  "c.try":"Запрос","c.res":"Резолвер",
- "k3":"03 · WebRTC","h2.rtc":"Что выдаёт WebRTC",
+ "k3":"WebRTC","h2.rtc":"Что выдаёт WebRTC",
  "m.rtc":"Страница открывает WebRTC-соединение без собеседника и спрашивает у публичных STUN-серверов (Google, Cloudflare) свой адрес по UDP, ровно так, как это может незаметно сделать любой сайт. Публичный адрес (srflx), отличный от выхода VPN, это утечка: сайт узнаёт ваш настоящий IP. Локальные адреса браузер обычно прячет за случайными именами .local.",
  "c.cand":"Кандидат","c.addr":"Адрес","c.proto":"Протокол",
- "k4":"04 · Сервисы","h2.svc":"Какие сервисы отвечают",
+ "k4":"Сервисы","h2.svc":"Какие сервисы отвечают",
  "m.svc":"К каждому сервису браузер открывает HTTPS на основной домен. Если сервис стоит за Cloudflare, его /cdn-cgi/trace показывает адрес и страну, которые видит именно этот сервис, поэтому маршрутизация по доменам становится видна. В остальных случаях браузер получает непрозрачный ответ: он отличает «отвечает», «отказ» (сброс, сбой TLS или DNS) и «нет ответа» (чёрная дыра или заморозка), но не видит страницу HTTP 403 с гео-блоком.",
  "c.svc":"Сервис","c.st":"Статус","c.seen":"Видит вас как",
- "k5":"05 · TCP 16-20","h2.tcp":"Замерзает ли соединение после 16 КБ",
+ "k5":"TCP 16-20","h2.tcp":"Замерзает ли соединение после 16 КБ",
  "m.tcp":"Известное поведение фильтрации ТСПУ в российских сетях: соединения с частью зарубежных хостингов не блокируются сразу, а замирают, когда прошло около 16-20 КБ. Тест сначала проверяет, что узел отвечает, затем отправляет 64 КБ одним POST; если маленький запрос прошёл, а большой завис, заморозка обнаружена. Второй метод отправляет около 64 КБ серией длинных адресов. Методика и список узлов: hyperion-cs/dpi-checkers (Apache 2.0). Тест измеряет маршрут, которым реально ходит ваш браузер: при полном туннеле проверяется путь через VPN, а не провайдер.",
  "tcp.note":"36 узлов, отправка около 2,5 МБ, до 40 секунд",
  "c.node":"Узел","c.prov":"Провайдер · хост","c.alive":"Отвечает","c.frz":"Заморозка",
- "k6":"06 · Методика","h2.ab":"Методика, приватность, источники",
+ "k6":"Методика","h2.ab":"Методика, приватность, источники",
  "a.priv":"<b>Приватность.</b> Все проверки идут в вашем браузере. На странице нет аналитики, cookies и своего сервера, кроме российского узла. Результаты остаются на вашем экране, пока вы их не скопируете.",
  "a.ru":"<b>Российский узел.</b> Функция Yandex Cloud из десяти строк: отвечает IP, с которого пришёл запрос. Журналирование для неё выключено.",
  "a.src":"<b>Источники.</b> IP: Cloudflare trace, ipify, GeoJS, ipinfo.io. DNS: EDNS от ip-api.com. WebRTC: STUN Google и Cloudflare. TCP 16-20: методика и список узлов из <a href=\"https://github.com/hyperion-cs/dpi-checkers\">hyperion-cs/dpi-checkers</a> по лицензии Apache 2.0, адаптировано.",
