@@ -16,7 +16,7 @@ Russian: Иван Альвовский: стратегия, инвестиции
 - [Сайт, русский](https://alvovsky.ru/ru/)
 - [Claude Code, cheaper: token-saving pack](https://alvovsky.ru/tokens/): PDF guide and ready configs, hooks, skills for Claude Code ([RU](https://alvovsky.ru/ru/tokens/))
 - [Line survey](https://alvovsky.ru/probe/): browser diagnostics of your connection: visible IP, DNS and WebRTC leaks, reachability of 30 services ([RU](https://alvovsky.ru/ru/probe/))
-- [PrivacyGuard](https://alvovsky.ru/privacyguard/): 152-FZ personal data requests: who holds your data, request drafting, deadline tracking. Pilot, Russian only
+- [PrivacyFixer](https://alvovsky.ru/privacyguard/): 152-FZ personal data requests: who holds your data, request drafting, deadline tracking. Pilot, Russian only
 - [LinkedIn](https://www.linkedin.com/in/ialvovsky)
 - [ORCID](https://orcid.org/0000-0001-9391-3404)
 - [Google Scholar](https://scholar.google.com/citations?user=ArrKQoQAAAAJ)

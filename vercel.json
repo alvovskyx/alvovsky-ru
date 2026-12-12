@@ -12,6 +12,11 @@
       "permanent": true
     },
     {
+      "source": "/privacyfixer{/}?",
+      "destination": "/privacyguard/",
+      "permanent": true
+    },
+    {
       "source": "/guardian",
       "destination": "/privacyguard/",
       "permanent": true
