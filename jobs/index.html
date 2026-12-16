@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JobFixer: from vacancy to cover letter</title>
+<meta name="description" content="A job-search pipeline for Claude Code: hh.ru search, screening, vacancy analysis, cover letters with a blind reviewer and a fact check. 7,000 RUB, one payment.">
+<link rel="canonical" href="https://alvovsky.ru/jobs/">
+<link rel="alternate" hreflang="en" href="https://alvovsky.ru/jobs/">
+<link rel="alternate" hreflang="ru" href="https://alvovsky.ru/ru/jobs/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JobFixer: from vacancy to cover letter">
+<meta property="og:description" content="A job-search pipeline for Claude Code: hh.ru search, screening, vacancy analysis, cover letters with a blind reviewer and a fact check. 7,000 RUB, one payment.">
+<meta property="og:url" content="https://alvovsky.ru/jobs/">
+<meta property="og:image" content="https://alvovsky.ru/og-image.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{if(localStorage.getItem('alv-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preload" href="/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<style>
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:26px}
+.price .amt{font-weight:300;font-size:clamp(34px,4vw,56px);letter-spacing:-.02em;line-height:1}
+.price .note{font:300 12px/1.5 var(--mono);color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+.cta-note{font:300 12px/1.5 var(--mono);color:var(--mute)}
+.inside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4vw}
+.inside>div{border-top:1px solid var(--ink);padding-top:12px}
+.inside .k{font:300 12px var(--mono);color:var(--acc)}
+:root[data-theme=light] .k{color:var(--ink)}
+.inside h3{font-size:17px;margin:6px 0}
+.inside p{color:var(--mute);margin:0}
+ol.list{margin:0;padding:0;list-style:none;counter-reset:s;max-width:44em}
+ol.list li{padding:10px 0 10px 40px;border-top:1px solid var(--line);position:relative;counter-increment:s}
+ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:13px;font:300 11px var(--mono);color:var(--mute)}
+.faq{max-width:44em}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font:300 16px var(--mono);color:var(--mute)}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{margin:0 0 14px;color:var(--mute)}
+@media(max-width:860px){.inside{grid-template-columns:1fr;gap:18px}}
+h1,h2{text-wrap:balance}p,li,h3{text-wrap:pretty}
+.limits{max-width:44em;margin:0;padding:0;list-style:none}
+.limits li{padding:10px 0;border-top:1px solid var(--line);color:var(--mute)}
+.limits b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<div class="wrap">
+ <nav class="top">
+  <a class="me" href="/" data-i18n-href="h.home" data-i18n="h.me">Ivan Alvovsky</a>
+  <div class="links"><a href="/#work" data-i18n-href="h.work" data-i18n="h.workt">Work</a><a href="/#tools" data-i18n-href="h.tools" data-i18n="h.toolst">Tools</a><a href="/jobs/" aria-current="page" data-i18n-href="h.self">JobFixer</a><a href="/#contact" data-i18n-href="h.contact" data-i18n="h.contactt">Contact</a></div>
+  <div class="end"><button id="theme" type="button" data-dark="Dark" data-light="Light">Light</button><span class="lang"><a href="/ru/jobs/" data-l="ru">RU</a><a href="/jobs/" data-l="en">EN</a></span></div>
+ </nav>
+<main id="main">
+
+ <header class="phead">
+  <p class="kick">JobFixer</p>
+  <h1 data-i18n="t.h1">From vacancy to cover&nbsp;letter.</h1>
+  <p data-i18n="t.sub">A job-search pipeline for Claude Code: it finds vacancies on hh.ru, drops the ones that do not fit, reads each remaining one against your CV and writes a letter that a separate reviewer then&nbsp;checks.</p>
+  <p data-i18n="t.lede">You read the analysis and send the letter. The rest runs on your own&nbsp;machine.</p>
+  <div class="price"><span class="amt">7&nbsp;000 ₽</span><span class="note" data-i18n="t.note">One payment, no subscription.</span></div>
+  <div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy">Buy via Tribute</a><span class="cta-note soon" data-i18n="t.soon">On sale soon. The button opens an email to me.</span></div>
+ </header>
+
+ <section class="sec" id="inside">
+  <div class="label"><b data-i18n="t.k1">Inside</b></div>
+  <div>
+   <h2 data-i18n="t.h2a">What you get</h2>
+   <div class="inside"><div><span class="k">PDF</span><h3 data-i18n="t.i1h">Guide</h3><p data-i18n="t.i1p">How the pipeline works and how to set it up for your own CV and search&nbsp;terms.</p></div><div><span class="k">ZIP</span><h3 data-i18n="t.i2h">Pipeline</h3><p data-i18n="t.i2p">Scripts and Claude Code skills: search, screening, vacancy analysis,&nbsp;letter.</p></div><div><span class="k">ZIP</span><h3 data-i18n="t.i3h">Checks and tracker</h3><p data-i18n="t.i3p">A blind reviewer, a check of every number against your CV and a local board of your&nbsp;applications.</p></div></div>
+  </div>
+ </section>
+ <section class="sec" id="steps">
+  <div class="label"><b data-i18n="t.k5">Pipeline</b></div>
+  <div><h2 data-i18n="t.h2e">What happens to each vacancy</h2><ol class="list">
+   <li data-i18n="t.p1">Search on hh.ru by job title, with a dictionary of terms and duplicates&nbsp;removed.</li>
+   <li data-i18n="t.p2">A free model screens out vacancies that are plainly off your profile, before any paid&nbsp;call.</li>
+   <li data-i18n="t.p3">Claude reads the full vacancy against your CV: barriers, the employer&rsquo;s main objection, a verdict from &laquo;fits&raquo; to &laquo;not&nbsp;worth&nbsp;it&raquo;.</li>
+   <li data-i18n="t.p4">A letter that answers that objection. A separate reviewer reads it without seeing how it was written, and a script checks that every number and claim is in your&nbsp;CV.</li>
+   <li data-i18n="t.p5">If the reviewer finds problems, one automatic correction pass. The letter and the notes land on the board, from &laquo;found&raquo; to&nbsp;&laquo;offer&raquo;.</li>
+  </ol></div>
+ </section>
+ <section class="sec" id="limits">
+  <div class="label"><b data-i18n="t.k6">Limits</b></div>
+  <div><h2 data-i18n="t.h2f">What it does not do</h2><ul class="limits">
+   <li data-i18n="t.l1"><b>It does not apply for you.</b> hh.ru has no official API for applicants to respond to vacancies, so you send each letter&nbsp;yourself.</li>
+   <li data-i18n="t.l2"><b>It does not write to recruiters.</b> Follow-ups and replies stay with&nbsp;you.</li>
+   <li data-i18n="t.l3"><b>It does not promise interviews.</b> It saves the hours spent on reading vacancies and drafting letters; the market decides the&nbsp;rest.</li>
+  </ul></div>
+ </section>
+ <section class="sec" id="for">
+  <div class="label"><b data-i18n="t.k2">For whom</b></div>
+  <div><h2 data-i18n="t.h2b">Who needs it</h2><p data-i18n="t.for">For people looking for work on hh.ru who already use Claude Code. Letters are generated on your Claude Code subscription, so you also need Python&nbsp;3 and basic comfort with the&nbsp;terminal.</p></div>
+ </section>
+ <section class="sec" id="how">
+  <div class="label"><b data-i18n="t.k3">How to get it</b></div>
+  <div><h2 data-i18n="t.h2c">How it works</h2><ol class="list"><li data-i18n="t.s1">Press the button and pay in Telegram through&nbsp;Tribute.</li><li data-i18n="t.s2">The files arrive in the same chat right after&nbsp;payment.</li><li data-i18n="t.s3">Follow the guide: put in your CV and search terms, run the first&nbsp;batch.</li></ol><div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy2">Buy via Tribute</a></div></div>
+ </section>
+ <section class="sec" id="faq">
+  <div class="label"><b data-i18n="t.k4">Questions</b></div>
+  <div><h2 data-i18n="t.h2d">FAQ</h2><div class="faq"><details><summary><span data-i18n="t.q1">Where does my data go?</span></summary><p data-i18n="t.a1">Your CV, vacancies and letters are stored on your machine. Texts go only to Claude on your subscription and, for screening, to a free model on OpenRouter. Screening can be turned&nbsp;off.</p></details><details><summary><span data-i18n="t.q3">What if it does not work for me?</span></summary><p data-i18n="t.a3">Write to i@alvovsky.ru. If the files do not arrive or do not open, I will fix it or refund&nbsp;you.</p></details><details><summary><span data-i18n="t.q4">Is it a subscription?</span></summary><p data-i18n="t.a4">No. One payment, and the files are&nbsp;yours.</p></details></div></div>
+ </section>
+
+</main>
+ <footer class="bot">
+  <span data-i18n="f.who">Ivan Alvovsky, 2026</span><span class="sp"></span>
+  <a href="/tokens/" data-i18n-href="h.tok">TokenFixer</a><a href="/privacyguard/">PrivacyFixer</a><a href="/probe/" data-i18n-href="h.probe" data-i18n="h.probet">Line test</a><a href="https://www.linkedin.com/in/ialvovsky">LinkedIn</a><a href="mailto:i@alvovsky.ru">i@alvovsky.ru</a>
+ </footer>
+</div>
+<script>
+(function(){
+'use strict';
+var TRIBUTE_URL = "";
+var CONTACT = "mailto:i@alvovsky.ru";
+var d=document;
+var lang=(/^\/ru\//.test(location.pathname)||/[?&]lang=ru/.test(location.search))?'ru':'en';
+var RU={
+"t.h1": "От вакансии до сопроводительного&nbsp;письма.",
+"t.sub": "Конвейер поиска работы для Claude Code: находит вакансии на&nbsp;hh.ru, отсеивает неподходящие, разбирает каждую оставшуюся по&nbsp;вашему резюме и&nbsp;пишет письмо, которое затем проверяет отдельный&nbsp;ревьюер.",
+"t.lede": "Вы читаете разбор и&nbsp;отправляете письмо. Остальное работает на&nbsp;вашем&nbsp;компьютере.",
+"t.note": "Один платёж, без подписки.",
+"t.buy": "Купить через Tribute",
+"t.soon": "Скоро в&nbsp;продаже. Кнопка открывает письмо&nbsp;мне.",
+"t.k1": "Что внутри",
+"t.h2a": "Что вы получаете",
+"t.i1h": "Гайд",
+"t.i1p": "Как устроен конвейер и&nbsp;как настроить его под своё резюме и&nbsp;поисковые&nbsp;запросы.",
+"t.i2h": "Конвейер",
+"t.i2p": "Скрипты и&nbsp;скиллы Claude Code: поиск, отсев, разбор вакансии,&nbsp;письмо.",
+"t.i3h": "Проверки и&nbsp;трекер",
+"t.i3p": "Слепой ревьюер, сверка каждой цифры с&nbsp;резюме и&nbsp;локальная доска&nbsp;откликов.",
+"t.k5": "Конвейер",
+"t.h2e": "Что происходит с&nbsp;каждой&nbsp;вакансией",
+"t.p1": "Поиск на&nbsp;hh.ru по&nbsp;названию должности, со&nbsp;словарём терминов и&nbsp;без&nbsp;дублей.",
+"t.p2": "Бесплатная модель отбрасывает явно чужие вакансии до&nbsp;первого платного&nbsp;вызова.",
+"t.p3": "Claude читает полный текст вакансии рядом с&nbsp;резюме: барьеры, главное возражение работодателя, вердикт от&nbsp;«подходит» до&nbsp;«не&nbsp;стоит».",
+"t.p4": "Письмо, которое отвечает на&nbsp;это возражение. Отдельный ревьюер читает его, не&nbsp;зная, как оно писалось, а&nbsp;скрипт сверяет каждую цифру и&nbsp;каждое утверждение с&nbsp;резюме.",
+"t.p5": "Если ревьюер нашёл замечания, один проход автоматической правки. Письмо и&nbsp;замечания попадают на&nbsp;доску со&nbsp;стадиями от&nbsp;«найдено» до&nbsp;«оффер».",
+"t.k6": "Границы",
+"t.h2f": "Чего конвейер не&nbsp;делает",
+"t.l1": "<b>Не&nbsp;откликается за&nbsp;вас.</b> У&nbsp;hh.ru нет официального API откликов для соискателя, поэтому письмо вы отправляете&nbsp;сами.",
+"t.l2": "<b>Не&nbsp;переписывается с&nbsp;рекрутерами.</b> Ответы и&nbsp;напоминания остаются за&nbsp;вами.",
+"t.l3": "<b>Не&nbsp;обещает собеседований.</b> Он экономит часы на&nbsp;чтении вакансий и&nbsp;черновиках писем, остальное решает&nbsp;рынок.",
+"t.k2": "Кому",
+"t.h2b": "Кому нужно",
+"t.for": "Тем, кто ищет работу на&nbsp;hh.ru и&nbsp;уже работает в&nbsp;Claude Code. Письма генерируются на&nbsp;вашей подписке Claude Code, ещё нужны Python&nbsp;3 и&nbsp;базовое владение&nbsp;терминалом.",
+"t.k3": "Как получить",
+"t.h2c": "Как это работает",
+"t.s1": "Нажимаете кнопку и&nbsp;платите в&nbsp;Telegram через&nbsp;Tribute.",
+"t.s2": "Файлы приходят в&nbsp;тот же чат сразу после&nbsp;оплаты.",
+"t.s3": "Идёте по&nbsp;гайду: вносите резюме и&nbsp;запросы, запускаете первый&nbsp;прогон.",
+"t.buy2": "Купить через Tribute",
+"t.k4": "Вопросы",
+"t.h2d": "Частые вопросы",
+"t.q1": "Куда уходят мои данные?",
+"t.a1": "Резюме, вакансии и&nbsp;письма хранятся у&nbsp;вас на&nbsp;компьютере. Тексты уходят только в&nbsp;Claude по&nbsp;вашей подписке и, для отсева, в&nbsp;бесплатную модель OpenRouter. Отсев можно&nbsp;отключить.",
+"t.q3": "А если не&nbsp;подойдёт?",
+"t.a3": "Напишите на&nbsp;i@alvovsky.ru. Если файлы не&nbsp;пришли или не&nbsp;открываются, я&nbsp;исправлю или верну&nbsp;деньги.",
+"t.q4": "Это подписка?",
+"t.a4": "Нет. Один платёж, файлы остаются у&nbsp;вас."
+};
+RU["h.home"]="/ru/";RU["h.me"]="Иван Альвовский";RU["skip"]="К содержимому";RU["h.work"]="/ru/#work";RU["h.workt"]="Работы";RU["h.tools"]="/ru/#tools";RU["h.toolst"]="Инструменты";RU["h.self"]="/ru/jobs/";RU["h.contact"]="/ru/#contact";RU["h.contactt"]="Контакт";RU["h.probe"]="/ru/probe/";RU["h.probet"]="Тестирование соединения";RU["h.tok"]="/ru/tokens/";RU["f.who"]="Иван Альвовский, 2026";
+var mailBase=CONTACT+"?subject="+encodeURIComponent("JobFixer");
+
+function wireCta(){
+  var live=!!TRIBUTE_URL;
+  [].forEach.call(d.querySelectorAll('.cta'),function(a){
+    if(live){a.setAttribute('href',TRIBUTE_URL);a.setAttribute('rel','noopener');a.setAttribute('target','_blank')}
+    else{a.setAttribute('href',mailBase);if(a.className.indexOf('buy')>-1)a.textContent=lang==='ru'?'Скоро в продаже':'On sale soon'}
+  });
+  [].forEach.call(d.querySelectorAll('.soon'),function(n){n.hidden=live});
+}
+
+[].forEach.call(d.querySelectorAll('.lang a'),function(a){a.hidden=a.dataset.l===lang});
+var tb=d.getElementById('theme');if(lang==='ru'){tb.dataset.dark='Тёмная';tb.dataset.light='Светлая'}
+if(lang==='ru'){
+  [].forEach.call(d.querySelectorAll('[data-i18n]'),function(n){var k=n.getAttribute('data-i18n');if(RU[k]!=null)n.innerHTML=RU[k]});
+  [].forEach.call(d.querySelectorAll('[data-i18n-href]'),function(n){var k=n.getAttribute('data-i18n-href');if(RU[k])n.setAttribute('href',RU[k])});
+  d.documentElement.lang='ru';d.title="JobFixer: от вакансии до сопроводительного письма";
+}
+wireCta();
+})();
+</script>
+<script src="/assets/site.js?v=1" defer></script>
+</body>
+</html>

@@ -52,7 +52,9 @@
       "destination": "/probe/index.html"
     },
     {"source": "/ru/tokens", "destination": "/tokens/index.html"},
-    {"source": "/ru/tokens/", "destination": "/tokens/index.html"}
+    {"source": "/ru/tokens/", "destination": "/tokens/index.html"},
+    {"source": "/ru/jobs", "destination": "/jobs/index.html"},
+    {"source": "/ru/jobs/", "destination": "/jobs/index.html"}
   ],
   "headers": [
     {
