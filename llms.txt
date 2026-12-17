@@ -14,10 +14,10 @@ Russian: Иван Альвовский: стратегия, инвестиции
 ## Pages
 - [Site, English](https://alvovsky.ru/)
 - [Сайт, русский](https://alvovsky.ru/ru/)
-- [Claude Code, cheaper: token-saving pack](https://alvovsky.ru/tokens/): PDF guide and ready configs, hooks, skills for Claude Code ([RU](https://alvovsky.ru/ru/tokens/))
-- [JobFixer: job-search pipeline](https://alvovsky.ru/jobs/): hh.ru search, screening, vacancy analysis, cover letters with a blind reviewer and fact check, for Claude Code ([RU](https://alvovsky.ru/ru/jobs/))
+- [Claude Code, cheaper: token-saving pack](https://alvovsky.ru/tokenfixer/): PDF guide and ready configs, hooks, skills for Claude Code ([RU](https://alvovsky.ru/ru/tokenfixer/))
+- [JobFixer: job-search pipeline](https://alvovsky.ru/jobfixer/): hh.ru search, screening, vacancy analysis, cover letters with a blind reviewer and fact check, for Claude Code ([RU](https://alvovsky.ru/ru/jobfixer/))
 - [Line survey](https://alvovsky.ru/probe/): browser diagnostics of your connection: visible IP, DNS and WebRTC leaks, reachability of 30 services ([RU](https://alvovsky.ru/ru/probe/))
-- [PrivacyFixer](https://alvovsky.ru/privacyguard/): 152-FZ personal data requests: who holds your data, request drafting, deadline tracking. Pilot, Russian only
+- [PrivacyFixer](https://alvovsky.ru/privacyfixer/): 152-FZ personal data requests: who holds your data, request drafting, deadline tracking. Pilot, Russian only
 - [LinkedIn](https://www.linkedin.com/in/ialvovsky)
 - [ORCID](https://orcid.org/0000-0001-9391-3404)
 - [Google Scholar](https://scholar.google.com/citations?user=ArrKQoQAAAAJ)

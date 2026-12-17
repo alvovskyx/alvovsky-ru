@@ -12,33 +12,78 @@
       "permanent": true
     },
     {
-      "source": "/privacyfixer{/}?",
-      "destination": "/privacyguard/",
+      "source": "/tokens{/}?",
+      "destination": "/tokenfixer/",
+      "permanent": true
+    },
+    {
+      "source": "/tokens/:path*",
+      "destination": "/tokenfixer/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/ru/tokens{/}?",
+      "destination": "/ru/tokenfixer/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/tokens/:path*",
+      "destination": "/ru/tokenfixer/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/jobs{/}?",
+      "destination": "/jobfixer/",
+      "permanent": true
+    },
+    {
+      "source": "/jobs/:path*",
+      "destination": "/jobfixer/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/ru/jobs{/}?",
+      "destination": "/ru/jobfixer/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/jobs/:path*",
+      "destination": "/ru/jobfixer/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/privacyguard{/}?",
+      "destination": "/privacyfixer/",
+      "permanent": true
+    },
+    {
+      "source": "/privacyguard/:path*",
+      "destination": "/privacyfixer/:path*",
       "permanent": true
     },
     {
       "source": "/guardian",
-      "destination": "/privacyguard/",
+      "destination": "/privacyfixer/",
       "permanent": true
     },
     {
       "source": "/guardian/",
-      "destination": "/privacyguard/",
+      "destination": "/privacyfixer/",
       "permanent": true
     },
     {
       "source": "/guardian/:path*",
-      "destination": "/privacyguard/",
+      "destination": "/privacyfixer/",
       "permanent": true
     },
     {
       "source": "/razbor/",
-      "destination": "/privacyguard/",
+      "destination": "/privacyfixer/",
       "permanent": false
     },
     {
       "source": "/razbor/:path*",
-      "destination": "/privacyguard/",
+      "destination": "/privacyfixer/",
       "permanent": false
     }
   ],
@@ -51,10 +96,22 @@
       "source": "/ru/probe/",
       "destination": "/probe/index.html"
     },
-    {"source": "/ru/tokens", "destination": "/tokens/index.html"},
-    {"source": "/ru/tokens/", "destination": "/tokens/index.html"},
-    {"source": "/ru/jobs", "destination": "/jobs/index.html"},
-    {"source": "/ru/jobs/", "destination": "/jobs/index.html"}
+    {
+      "source": "/ru/tokenfixer",
+      "destination": "/tokenfixer/index.html"
+    },
+    {
+      "source": "/ru/tokenfixer/",
+      "destination": "/tokenfixer/index.html"
+    },
+    {
+      "source": "/ru/jobfixer",
+      "destination": "/jobfixer/index.html"
+    },
+    {
+      "source": "/ru/jobfixer/",
+      "destination": "/jobfixer/index.html"
+    }
   ],
   "headers": [
     {

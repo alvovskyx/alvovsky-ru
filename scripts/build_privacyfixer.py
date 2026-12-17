@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Сборка privacyguard/index.html из src/privacyguard.html и privacyguard/public.json.
+"""Сборка privacyfixer/index.html из src/privacyfixer.html и privacyfixer/public.json.
 
-Использование: python3 scripts/build_privacyguard.py [путь/к/public.json]
-Если путь передан, файл сначала копируется в privacyguard/public.json.
+Использование: python3 scripts/build_privacyfixer.py [путь/к/public.json]
+Если путь передан, файл сначала копируется в privacyfixer/public.json.
 """
 import json
 import re
@@ -11,9 +11,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "src" / "privacyguard.html"
-DATA = ROOT / "privacyguard" / "public.json"
-OUT = ROOT / "privacyguard" / "index.html"
+SRC = ROOT / "src" / "privacyfixer.html"
+DATA = ROOT / "privacyfixer" / "public.json"
+OUT = ROOT / "privacyfixer" / "index.html"
 
 TOKEN_RE = re.compile(r"\{\{([A-Za-z0-9_.]+)((?:\|[^|{}]+)*)\}\}")
 
