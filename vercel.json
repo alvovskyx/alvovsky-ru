@@ -77,6 +77,11 @@
       "permanent": true
     },
     {
+      "source": "/r/:code([A-Za-z0-9_-]{1,64}){/}?",
+      "destination": "https://t.me/alvovsky_bot?start=:code",
+      "permanent": false
+    },
+    {
       "source": "/razbor/",
       "destination": "/privacyfixer/",
       "permanent": false
