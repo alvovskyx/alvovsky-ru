@@ -28,6 +28,7 @@
 .price .note{font:300 12px/1.5 var(--mono);color:var(--mute)}
 .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
 .cta-note{font:300 12px/1.5 var(--mono);color:var(--mute)}
+.cta-alt{font:300 12px/1.5 var(--mono);color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 .inside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4vw}
 .inside>div{border-top:1px solid var(--ink);padding-top:12px}
 .inside .k{font:300 12px var(--mono);color:var(--acc)}
@@ -63,7 +64,7 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
   <p data-i18n="t.sub">A token-saving pack: a PDF guide and a zip of ready configs, hooks and skills.</p>
   <p data-i18n="t.lede">Fewer tokens for the same work. Set up once, then forget about it.</p>
   <div class="price"><span class="amt">7&nbsp;000 ₽</span><span class="note" data-i18n="t.note">One payment, no subscription.</span></div>
-  <div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy">Buy via Tribute</a><span class="cta-note soon" data-i18n="t.soon">On sale soon. The button opens an email to me.</span></div>
+  <div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy">Pay by card</a><a class="cta-alt" href="#" data-i18n="t.alt">Crypto or Telegram Stars</a><span class="cta-note soon" data-i18n="t.soon">On sale soon. The button opens an email to me.</span></div>
  </header>
 
  <section class="sec" id="inside">
@@ -79,7 +80,7 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
  </section>
  <section class="sec" id="how">
   <div class="label"><b data-i18n="t.k3">How to get it</b></div>
-  <div><h2 data-i18n="t.h2c">How it works</h2><ol class="list"><li data-i18n="t.s1">Press the button and pay in Telegram through Tribute.</li><li data-i18n="t.s2">The files arrive in the same chat right after payment.</li><li data-i18n="t.s3">Follow the guide and copy the configs. The guide says what to check.</li></ol><div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy2">Buy via Tribute</a></div></div>
+  <div><h2 data-i18n="t.h2c">How it works</h2><ol class="list"><li data-i18n="t.s1">Pay by card on the Tribute page, or with crypto (USDT, TON, BTC) or Telegram Stars in my Telegram bot.</li><li data-i18n="t.s2">The guide and the link to the files arrive right after payment.</li><li data-i18n="t.s3">Follow the guide and copy the configs. The guide says what to check.</li></ol><div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy2">Pay by card</a><a class="cta-alt" href="#" data-i18n="t.alt">Crypto or Telegram Stars</a></div></div>
  </section>
  <section class="sec" id="faq">
   <div class="label"><b data-i18n="t.k4">Questions</b></div>
@@ -95,7 +96,8 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
 <script>
 (function(){
 'use strict';
-var TRIBUTE_URL = "https://t.me/tribute/app?startapp=pOqw";
+var TRIBUTE_URL = "https://web.tribute.tg/p/Oqw"; // карта/СБП в рублях
+var BOT_URL = "https://t.me/alvovsky_bot?start=tokenfixer"; // крипта и звёзды
 var CONTACT = "mailto:i@alvovsky.ru";
 var d=document;
 var lang=(/^\/ru\//.test(location.pathname)||/[?&]lang=ru/.test(location.search))?'ru':'en';
@@ -104,7 +106,8 @@ var RU={
 "t.sub": "Пакет экономии токенов: PDF-гайд и zip с готовыми конфигами, хуками и&nbsp;скиллами.",
 "t.lede": "Меньше токенов на ту же работу. Настраивается один раз, дальше работает само.",
 "t.note": "Один платёж, без подписки.",
-"t.buy": "Купить через Tribute",
+"t.buy": "Картой или СБП",
+"t.alt": "Криптой или звёздами Telegram",
 "t.soon": "Скоро в продаже. Кнопка открывает письмо мне.",
 "t.k1": "Что внутри",
 "t.h2a": "Что вы получаете",
@@ -122,10 +125,10 @@ var RU={
 "t.for": "Тем, кто работает в Claude Code каждый день и хочет, чтобы на те же задачи уходило меньше токенов. Нужна рабочая установка Claude Code и базовое владение терминалом.",
 "t.k3": "Как получить",
 "t.h2c": "Как это работает",
-"t.s1": "Нажимаете кнопку и платите в Telegram через Tribute.",
-"t.s2": "Файлы приходят в тот же чат сразу после оплаты.",
+"t.s1": "Платите картой или СБП на странице Tribute, либо криптой (USDT, TON, BTC) или звёздами в моём Telegram-боте.",
+"t.s2": "Гайд и ссылка на файлы приходят сразу после оплаты.",
 "t.s3": "Идёте по гайду и копируете конфиги. В гайде указано, что проверить.",
-"t.buy2": "Купить через Tribute",
+"t.buy2": "Картой или СБП",
 "t.k4": "Вопросы",
 "t.h2d": "Частые вопросы",
 "t.q3": "А если не подойдёт?",
@@ -143,6 +146,7 @@ function wireCta(){
     else{a.setAttribute('href',mailBase);if(a.className.indexOf('buy')>-1)a.textContent=lang==='ru'?'Скоро в продаже':'On sale soon'}
   });
   [].forEach.call(d.querySelectorAll('.soon'),function(n){n.hidden=live});
+  [].forEach.call(d.querySelectorAll('.cta-alt'),function(a){a.hidden=!live;a.setAttribute('href',BOT_URL);a.setAttribute('rel','noopener');a.setAttribute('target','_blank')});
 }
 
 [].forEach.call(d.querySelectorAll('.lang a'),function(a){a.hidden=a.dataset.l===lang});
