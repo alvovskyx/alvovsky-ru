@@ -111,6 +111,22 @@
     {
       "source": "/ru/jobfixer/",
       "destination": "/jobfixer/index.html"
+    },
+    {
+      "source": "/ru/mediafixer",
+      "destination": "/mediafixer/index.html"
+    },
+    {
+      "source": "/ru/mediafixer/",
+      "destination": "/mediafixer/index.html"
+    },
+    {
+      "source": "/ru/ytfixer",
+      "destination": "/ytfixer/index.html"
+    },
+    {
+      "source": "/ru/ytfixer/",
+      "destination": "/ytfixer/index.html"
     }
   ],
   "headers": [

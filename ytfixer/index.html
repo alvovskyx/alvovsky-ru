@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YTFixer: a YouTube channel pipeline</title>
+<meta name="description" content="A YouTube channel pipeline: script, voice, music, render and scheduled upload. You approve each video in Telegram. Tested on two channels that got monetization. 7,000 RUB.">
+<link rel="canonical" href="https://alvovsky.ru/ytfixer/">
+<link rel="alternate" hreflang="en" href="https://alvovsky.ru/ytfixer/">
+<link rel="alternate" hreflang="ru" href="https://alvovsky.ru/ru/ytfixer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YTFixer: a YouTube channel pipeline">
+<meta property="og:description" content="A YouTube channel pipeline: script, voice, music, render and scheduled upload. You approve each video in Telegram. Tested on two channels that got monetization. 7,000 RUB.">
+<meta property="og:url" content="https://alvovsky.ru/ytfixer/">
+<meta property="og:image" content="https://alvovsky.ru/og-image.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{if(localStorage.getItem('alv-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preload" href="/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<style>
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:26px}
+.price .amt{font-weight:300;font-size:clamp(34px,4vw,56px);letter-spacing:-.02em;line-height:1}
+.price .note{font:300 12px/1.5 var(--mono);color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+.cta-note{font:300 12px/1.5 var(--mono);color:var(--mute)}
+.inside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4vw}
+.inside>div{border-top:1px solid var(--ink);padding-top:12px}
+.inside .k{font:300 12px var(--mono);color:var(--acc)}
+:root[data-theme=light] .k{color:var(--ink)}
+.inside h3{font-size:17px;margin:6px 0}
+.inside p{color:var(--mute);margin:0}
+ol.list{margin:0;padding:0;list-style:none;counter-reset:s;max-width:44em}
+ol.list li{padding:10px 0 10px 40px;border-top:1px solid var(--line);position:relative;counter-increment:s}
+ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:13px;font:300 11px var(--mono);color:var(--mute)}
+.faq{max-width:44em}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font:300 16px var(--mono);color:var(--mute)}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{margin:0 0 14px;color:var(--mute)}
+@media(max-width:860px){.inside{grid-template-columns:1fr;gap:18px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<div class="wrap">
+ <nav class="top">
+  <a class="me" href="/" data-i18n-href="h.home" data-i18n="h.me">Ivan Alvovsky</a>
+  <div class="links"><a href="/#work" data-i18n-href="h.work" data-i18n="h.workt">Work</a><a href="/#tools" data-i18n-href="h.tools" data-i18n="h.toolst">Tools</a><a href="/ytfixer/" aria-current="page" data-i18n-href="h.self">YTFixer</a><a href="/#contact" data-i18n-href="h.contact" data-i18n="h.contactt">Contact</a></div>
+  <div class="end"><button id="theme" type="button" data-dark="Dark" data-light="Light">Light</button><span class="lang"><a href="/ru/ytfixer/" data-l="ru">RU</a><a href="/ytfixer/" data-l="en">EN</a></span></div>
+ </nav>
+<main id="main">
+
+ <header class="phead">
+  <p class="kick">YTFixer</p>
+  <h1 data-i18n="t.h1">A YouTube channel&nbsp;pipeline.</h1>
+  <p data-i18n="t.sub">From idea to upload: script, voice, music, edit, schedule. You approve each video with one tap in&nbsp;Telegram.</p>
+  <p data-i18n="t.lede">Built and tested on our own channels: two of them got&nbsp;monetization.</p>
+  <div class="price"><span class="amt">7&nbsp;000 ₽</span><span class="note" data-i18n="t.note">One payment, no&nbsp;subscription.</span></div>
+  <div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy">Buy via&nbsp;Tribute</a><span class="cta-note soon" data-i18n="t.soon">On sale soon. The button opens an email to&nbsp;me.</span></div>
+ </header>
+
+ <section class="sec" id="inside">
+  <div class="label"><b data-i18n="t.k1">Inside</b></div>
+  <div>
+   <h2 data-i18n="t.h2a">What you&nbsp;get</h2>
+   <div class="inside"><div><span class="k" data-i18n="t.i1k">CODE</span><h3 data-i18n="t.i1h">Video pipeline</h3><p data-i18n="t.i1p">Fact-checked script, voice-over, music free of copyright claims, editing and&nbsp;thumbnails.</p></div><div><span class="k" data-i18n="t.i2k">BOT</span><h3 data-i18n="t.i2h">Approval and&nbsp;stats</h3><p data-i18n="t.i2p">A Telegram bot sends each finished video for a yes or no and posts the channel numbers&nbsp;daily.</p></div><div><span class="k" data-i18n="t.i3k">PDF</span><h3 data-i18n="t.i3h">Channel guide</h3><p data-i18n="t.i3p">Niche, channel setup, playlists, scheduled upload and a YouTube policy&nbsp;checklist.</p></div></div>
+  </div>
+ </section>
+ <section class="sec" id="more">
+  <div class="label"><b data-i18n="t.k5">Before you&nbsp;buy</b></div>
+  <div><h2 data-i18n="t.h2e">What to know&nbsp;first</h2><p data-i18n="t.src">YouTube does not monetize a stream of identical template videos, so the pipeline is built around one recognisable format and a manual yes for every video. No one can promise income: monetization is decided by YouTube&nbsp;review.</p></div>
+ </section>
+ <section class="sec" id="for">
+  <div class="label"><b data-i18n="t.k2">For whom</b></div>
+  <div><h2 data-i18n="t.h2b">Who needs&nbsp;it</h2><p data-i18n="t.for">For people who want to run a channel on a schedule without editing every video by hand. You need a computer, a Google account for the channel, free service keys and basic comfort with the&nbsp;terminal.</p></div>
+ </section>
+ <section class="sec" id="how">
+  <div class="label"><b data-i18n="t.k3">How to get&nbsp;it</b></div>
+  <div><h2 data-i18n="t.h2c">How it&nbsp;works</h2><ol class="list"><li data-i18n="t.s1">Press the button and pay in Telegram through&nbsp;Tribute.</li><li data-i18n="t.s2">The kit arrives in Telegram right after&nbsp;payment.</li><li data-i18n="t.s3">Set up the channel with the guide and approve the first video in the&nbsp;bot.</li></ol><div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy2">Buy via&nbsp;Tribute</a></div></div>
+ </section>
+ <section class="sec" id="faq">
+  <div class="label"><b data-i18n="t.k4">Questions</b></div>
+  <div><h2 data-i18n="t.h2d">FAQ</h2><div class="faq"><details><summary><span data-i18n="t.q1">Does monetization work from&nbsp;Russia?</span></summary><p data-i18n="t.a1">AdSense has not paid out to accounts in Russia since 2022. Check YouTube's terms for your country before&nbsp;buying.</p></details><details><summary><span data-i18n="t.q2">How many videos a&nbsp;day?</span></summary><p data-i18n="t.a2">The free YouTube API quota allows about six uploads a day. That is enough for one&nbsp;channel.</p></details><details><summary><span data-i18n="t.q3">What if it does not work for&nbsp;me?</span></summary><p data-i18n="t.a3">Write to i@alvovsky.ru. If the pipeline does not work after following the guide, I will help you set it up or refund&nbsp;you.</p></details><details><summary><span data-i18n="t.q4">Is it a&nbsp;subscription?</span></summary><p data-i18n="t.a4">No. One payment, and the pipeline is&nbsp;yours.</p></details></div></div>
+ </section>
+
+</main>
+ <footer class="bot">
+  <span data-i18n="f.who">Ivan Alvovsky, 2026</span><span class="sp"></span>
+  <a href="/tokenfixer/" data-i18n-href="h.tok">TokenFixer</a><a href="/jobfixer/" data-i18n-href="h.job">JobFixer</a><a href="/mediafixer/" data-i18n-href="h.med">MediaFixer</a><a href="/ytfixer/" data-i18n-href="h.yt">YTFixer</a><a href="/privacyfixer/">PrivacyFixer</a><a href="/probe/" data-i18n-href="h.probe" data-i18n="h.probet">Line test</a><a href="https://www.linkedin.com/in/ialvovsky">LinkedIn</a><a href="mailto:i@alvovsky.ru">i@alvovsky.ru</a>
+ </footer>
+</div>
+<script>
+(function(){
+'use strict';
+var TRIBUTE_URL = "";
+var CONTACT = "mailto:i@alvovsky.ru";
+var d=document;
+var lang=(/^\/ru\//.test(location.pathname)||/[?&]lang=ru/.test(location.search))?'ru':'en';
+var RU={
+"t.h1": "Конвейер YouTube-канала.",
+"t.sub": "От&nbsp;идеи до&nbsp;загрузки: сценарий, голос, музыка, монтаж, расписание. Каждый ролик вы утверждаете одной кнопкой&nbsp;в&nbsp;Telegram.",
+"t.lede": "Собран и&nbsp;проверен на&nbsp;своих каналах: два из&nbsp;них прошли&nbsp;монетизацию.",
+"t.note": "Один платёж,&nbsp;без&nbsp;подписки.",
+"t.buy": "Купить через&nbsp;Tribute",
+"t.soon": "Скоро в&nbsp;продаже. Кнопка открывает письмо&nbsp;мне.",
+"t.k1": "Что&nbsp;внутри",
+"t.h2a": "Что&nbsp;вы получаете",
+"t.i1k": "КОД",
+"t.i1h": "Конвейер роликов",
+"t.i1p": "Сценарий с&nbsp;проверкой фактов, озвучка, музыка без&nbsp;авторских претензий, монтаж&nbsp;и&nbsp;обложки.",
+"t.i2k": "БОТ",
+"t.i2h": "Утверждение и&nbsp;сводка",
+"t.i2p": "Бот в&nbsp;Telegram присылает готовый ролик на&nbsp;«да» или&nbsp;«нет» и&nbsp;раз в&nbsp;день пишет цифры&nbsp;канала.",
+"t.i3k": "PDF",
+"t.i3h": "Гайд по&nbsp;каналу",
+"t.i3p": "Ниша, настройка канала, плейлисты, загрузка по&nbsp;расписанию и&nbsp;чек-лист правил&nbsp;YouTube.",
+"t.k5": "Важно",
+"t.h2e": "Что&nbsp;стоит знать&nbsp;заранее",
+"t.src": "YouTube не&nbsp;монетизирует поток одинаковых шаблонных роликов, поэтому конвейер собран под один узнаваемый формат и&nbsp;ручное утверждение каждого ролика. Дохода никто не&nbsp;гарантирует: монетизацию решает проверка&nbsp;YouTube.",
+"t.k2": "Кому",
+"t.h2b": "Кому нужно",
+"t.for": "Тем, кто хочет вести канал регулярно и&nbsp;не&nbsp;монтировать каждый ролик руками. Нужны компьютер, Google-аккаунт для&nbsp;канала, бесплатные ключи сервисов и&nbsp;базовое владение&nbsp;терминалом.",
+"t.k3": "Как&nbsp;получить",
+"t.h2c": "Как&nbsp;это работает",
+"t.s1": "Нажимаете кнопку и&nbsp;платите в&nbsp;Telegram через&nbsp;Tribute.",
+"t.s2": "Комплект приходит в&nbsp;Telegram сразу после&nbsp;оплаты.",
+"t.s3": "Настраиваете канал по&nbsp;гайду и&nbsp;утверждаете первый ролик&nbsp;в&nbsp;боте.",
+"t.buy2": "Купить через&nbsp;Tribute",
+"t.k4": "Вопросы",
+"t.h2d": "Частые вопросы",
+"t.q1": "Монетизация работает&nbsp;из&nbsp;России?",
+"t.a1": "AdSense не&nbsp;выплачивает деньги на&nbsp;аккаунты в&nbsp;России с&nbsp;2022 года. Проверьте условия YouTube для&nbsp;своей страны&nbsp;до&nbsp;покупки.",
+"t.q2": "Сколько роликов&nbsp;в&nbsp;день?",
+"t.a2": "Бесплатная квота YouTube API позволяет около шести загрузок в&nbsp;сутки. Для&nbsp;одного канала этого&nbsp;хватает.",
+"t.q3": "А&nbsp;если не&nbsp;подойдёт?",
+"t.a3": "Напишите на&nbsp;i@alvovsky.ru. Если конвейер не&nbsp;заработал по&nbsp;гайду, помогу настроить или&nbsp;верну&nbsp;деньги.",
+"t.q4": "Это подписка?",
+"t.a4": "Нет. Один платёж, конвейер остаётся&nbsp;у&nbsp;вас.",
+"h.home": "/ru/",
+"h.me": "Иван Альвовский",
+"skip": "К содержимому",
+"h.work": "/ru/#work",
+"h.workt": "Работы",
+"h.tools": "/ru/#tools",
+"h.toolst": "Инструменты",
+"h.self": "/ru/ytfixer/",
+"h.contact": "/ru/#contact",
+"h.contactt": "Контакт",
+"h.probe": "/ru/probe/",
+"h.probet": "Тестирование соединения",
+"f.who": "Иван Альвовский, 2026",
+"h.tok": "/ru/tokenfixer/",
+"h.job": "/ru/jobfixer/",
+"h.med": "/ru/mediafixer/",
+"h.yt": "/ru/ytfixer/"
+};
+var mailBase=CONTACT+"?subject="+encodeURIComponent(lang==='ru'?"Конвейер YouTube-канала":"YouTube channel pipeline");
+
+function wireCta(){
+  var live=!!TRIBUTE_URL;
+  [].forEach.call(d.querySelectorAll('.cta'),function(a){
+    if(live){a.setAttribute('href',TRIBUTE_URL);a.setAttribute('rel','noopener');a.setAttribute('target','_blank')}
+    else{a.setAttribute('href',mailBase);if(a.className.indexOf('buy')>-1)a.textContent=lang==='ru'?'Скоро в продаже':'On sale soon'}
+  });
+  [].forEach.call(d.querySelectorAll('.soon'),function(n){n.hidden=live});
+}
+
+[].forEach.call(d.querySelectorAll('.lang a'),function(a){a.hidden=a.dataset.l===lang});
+var tb=d.getElementById('theme');if(lang==='ru'){tb.dataset.dark='Тёмная';tb.dataset.light='Светлая'}
+if(lang==='ru'){
+  [].forEach.call(d.querySelectorAll('[data-i18n]'),function(n){var k=n.getAttribute('data-i18n');if(RU[k]!=null)n.innerHTML=RU[k]});
+  [].forEach.call(d.querySelectorAll('[data-i18n-href]'),function(n){var k=n.getAttribute('data-i18n-href');if(RU[k])n.setAttribute('href',RU[k])});
+  d.documentElement.lang='ru';d.title="YTFixer: конвейер YouTube-канала";
+}
+wireCta();
+})();
+</script>
+<script src="/assets/site.js?v=1" defer></script>
+</body>
+</html>
