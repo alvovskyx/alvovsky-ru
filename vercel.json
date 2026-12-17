@@ -132,6 +132,14 @@
     {
       "source": "/ru/ytfixer/",
       "destination": "/ytfixer/index.html"
+    },
+    {
+      "source": "/ru/analystfixer",
+      "destination": "/analystfixer/index.html"
+    },
+    {
+      "source": "/ru/analystfixer/",
+      "destination": "/analystfixer/index.html"
     }
   ],
   "headers": [

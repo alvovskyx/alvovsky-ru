@@ -15,6 +15,7 @@ Russian: Иван Альвовский: стратегия, инвестиции
 - [Site, English](https://alvovsky.ru/)
 - [Сайт, русский](https://alvovsky.ru/ru/)
 - [Claude Code, cheaper: token-saving pack](https://alvovsky.ru/tokenfixer/): PDF guide and ready configs, hooks, skills for Claude Code ([RU](https://alvovsky.ru/ru/tokenfixer/))
+- [AnalystFixer: AI agent for analysts](https://alvovsky.ru/analystfixer/): five scenarios for Claude Code, OpenCode or Codex (reconcile, consolidate, clean export, model audit, plan vs actual), Python scripts do the math, 690 RUB ([RU](https://alvovsky.ru/ru/analystfixer/))
 - [JobFixer: job-search pipeline](https://alvovsky.ru/jobfixer/): hh.ru search, screening, vacancy analysis, cover letters with a blind reviewer and fact check, for Claude Code ([RU](https://alvovsky.ru/ru/jobfixer/))
 - [MediaFixer: your own media bot](https://alvovsky.ru/mediafixer/): Telegram bot kit: download from YouTube, Instagram, X, TikTok and ~1,800 sites, transcript, summary, Russian voice-over ([RU](https://alvovsky.ru/ru/mediafixer/))
 - [YTFixer: YouTube channel pipeline](https://alvovsky.ru/ytfixer/): script, voice, music, render, scheduled upload, approval in Telegram ([RU](https://alvovsky.ru/ru/ytfixer/))

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnalystFixer: an AI agent for analysts</title>
+<meta name="description" content="Five ready scenarios for Claude Code, OpenCode or Codex: reconciliation, consolidation, export cleanup, model audit, plan vs actual. Python scripts do the math, not the model. 690 RUB, one payment.">
+<link rel="canonical" href="https://alvovsky.ru/analystfixer/">
+<link rel="alternate" hreflang="en" href="https://alvovsky.ru/analystfixer/">
+<link rel="alternate" hreflang="ru" href="https://alvovsky.ru/ru/analystfixer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AnalystFixer: an AI agent for analysts">
+<meta property="og:description" content="Five ready scenarios for Claude Code, OpenCode or Codex: reconciliation, consolidation, export cleanup, model audit, plan vs actual. Python scripts do the math, not the model. 690 RUB, one payment.">
+<meta property="og:url" content="https://alvovsky.ru/analystfixer/">
+<meta property="og:image" content="https://alvovsky.ru/og-image.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{if(localStorage.getItem('alv-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preload" href="/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<style>
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:26px}
+.price .amt{font-weight:300;font-size:clamp(34px,4vw,56px);letter-spacing:-.02em;line-height:1}
+.price .note{font:300 12px/1.5 var(--mono);color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+.cta-note{font:300 12px/1.5 var(--mono);color:var(--mute)}
+.cta-alt{font:300 12px/1.5 var(--mono);color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.inside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4vw}
+.inside>div{border-top:1px solid var(--ink);padding-top:12px}
+.inside .k{font:300 12px var(--mono);color:var(--acc)}
+:root[data-theme=light] .k{color:var(--ink)}
+.inside h3{font-size:17px;margin:6px 0}
+.inside p{color:var(--mute);margin:0}
+ol.list{margin:0;padding:0;list-style:none;counter-reset:s;max-width:44em}
+ol.list li{padding:10px 0 10px 40px;border-top:1px solid var(--line);position:relative;counter-increment:s}
+ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:13px;font:300 11px var(--mono);color:var(--mute)}
+.faq{max-width:44em}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font:300 16px var(--mono);color:var(--mute)}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{margin:0 0 14px;color:var(--mute)}
+@media(max-width:860px){.inside{grid-template-columns:1fr;gap:18px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<div class="wrap">
+ <nav class="top">
+  <a class="me" href="/" data-i18n-href="h.home" data-i18n="h.me">Ivan Alvovsky</a>
+  <div class="links"><a href="/#work" data-i18n-href="h.work" data-i18n="h.workt">Work</a><a href="/#tools" data-i18n-href="h.tools" data-i18n="h.toolst">Tools</a><a href="/analystfixer/" aria-current="page" data-i18n-href="h.self">AnalystFixer</a><a href="/#contact" data-i18n-href="h.contact" data-i18n="h.contactt">Contact</a></div>
+  <div class="end"><button id="theme" type="button" data-dark="Dark" data-light="Light">Light</button><span class="lang"><a href="/ru/analystfixer/" data-l="ru">RU</a><a href="/analystfixer/" data-l="en">EN</a></span></div>
+ </nav>
+<main id="main">
+
+ <header class="phead">
+  <p class="kick">AnalystFixer</p>
+  <h1 data-i18n="t.h1">An AI agent for&nbsp;analysts.</h1>
+  <p data-i18n="t.sub">Reconciling exports, consolidating files, cleanup, model audit and plan vs actual. You describe the task in words, the agent runs a ready&nbsp;script.</p>
+  <p data-i18n="t.lede">Python does the math, not the model: totals are checked, every figure points to a cell, source files stay&nbsp;untouched.</p>
+  <div class="price"><span class="amt">690&nbsp;₽</span><span class="note" data-i18n="t.note">One payment, no&nbsp;subscription.</span></div>
+  <div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy">Pay by&nbsp;card</a><a class="cta-alt" href="#" data-i18n="t.alt">Crypto or Telegram&nbsp;Stars</a><span class="cta-note soon" data-i18n="t.soon">On sale soon. The button opens an email to&nbsp;me.</span></div>
+ </header>
+
+ <section class="sec" id="inside">
+  <div class="label"><b data-i18n="t.k1">Inside</b></div>
+  <div>
+   <h2 data-i18n="t.h2a">What you&nbsp;get</h2>
+   <div class="inside"><div><span class="k" data-i18n="t.i1k">SKILLS</span><h3 data-i18n="t.i1h">Five scenarios</h3><p data-i18n="t.i1p">Reconcile two exports, consolidate a dozen files into one table, clean an export, audit a financial model (hardcoded numbers instead of formulas, missing rows), plan vs actual with reasons for&nbsp;variances.</p></div><div><span class="k" data-i18n="t.i2k">CODE</span><h3 data-i18n="t.i2h">Scripts and agent&nbsp;rules</h3><p data-i18n="t.i2p">Python scripts with pandas and openpyxl, no network. CLAUDE.md and AGENTS.md: the agent computes with code, cites cells and writes results to a separate folder. A test checks the&nbsp;install.</p></div><div><span class="k" data-i18n="t.i3k">PDF</span><h3 data-i18n="t.i3h">Cheat sheet</h3><p data-i18n="t.i3p">5 pages: a 10-minute install on Mac or Windows, the scenarios with sample tasks, how to check the result, what to do if it&nbsp;fails.</p></div></div>
+  </div>
+ </section>
+ <section class="sec" id="more">
+  <div class="label"><b data-i18n="t.k5">Tested</b></div>
+  <div><h2 data-i18n="t.h2e">How it was&nbsp;tested</h2><p data-i18n="t.src">A test ships with the pack: on your computer the last line should read ALL OK. In a live run even the smallest model, Claude Haiku, found all three planted mismatches with the reconcile scenario, and the totals&nbsp;matched.</p></div>
+ </section>
+ <section class="sec" id="for">
+  <div class="label"><b data-i18n="t.k2">For whom</b></div>
+  <div><h2 data-i18n="t.h2b">Who needs&nbsp;it</h2><p data-i18n="t.for">For analysts, finance and accounting people who reconcile and consolidate Excel tables every month. You need Python 3.10 or newer, an AI agent (Claude Code, OpenCode, Codex or another) and 10&nbsp;minutes. Terminal skills at the paste-a-command&nbsp;level.</p></div>
+ </section>
+ <section class="sec" id="how">
+  <div class="label"><b data-i18n="t.k3">How to get&nbsp;it</b></div>
+  <div><h2 data-i18n="t.h2c">How it&nbsp;works</h2><ol class="list"><li data-i18n="t.s1">Pay by card on the Tribute page, or with crypto (USDT, TON, BTC) or Telegram Stars in my Telegram&nbsp;bot.</li><li data-i18n="t.s2">Right after payment you get the PDF cheat sheet with a link; the bot sends the archive when you open&nbsp;it.</li><li data-i18n="t.s3">Unpack it into a work folder, run the test and give the agent a task: “reconcile bank.xlsx and ledger.xlsx by document&nbsp;number”.</li></ol><div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy2">Pay by&nbsp;card</a><a class="cta-alt" href="#" data-i18n="t.alt">Crypto or Telegram&nbsp;Stars</a></div></div>
+ </section>
+ <section class="sec" id="faq">
+  <div class="label"><b data-i18n="t.k4">Questions</b></div>
+  <div><h2 data-i18n="t.h2d">FAQ</h2><div class="faq"><details><summary><span data-i18n="t.q1">Do I need Claude&nbsp;Code?</span></summary><p data-i18n="t.a1">No. OpenCode, Codex and other agents read AGENTS.md. The scripts also run without an agent, from the&nbsp;terminal.</p></details><details><summary><span data-i18n="t.q2">Where does my data&nbsp;go?</span></summary><p data-i18n="t.a2">The scripts run on your computer and send nothing over the network. The agent sends what it reads to its model, so anonymise data under NDA or use a local&nbsp;model.</p></details><details><summary><span data-i18n="t.q3">What if it does not work for&nbsp;me?</span></summary><p data-i18n="t.a3">Write to i@alvovsky.ru. If the pack does not work after following the cheat sheet, I will help you set it up or refund&nbsp;you.</p></details><details><summary><span data-i18n="t.q4">Is it a&nbsp;subscription?</span></summary><p data-i18n="t.a4">No. One payment, and the pack is&nbsp;yours.</p></details></div></div>
+ </section>
+
+</main>
+ <footer class="bot">
+  <span data-i18n="f.who">Ivan Alvovsky, 2026</span><span class="sp"></span>
+  <a href="/analystfixer/" data-i18n-href="h.af">AnalystFixer</a><a href="/tokenfixer/" data-i18n-href="h.tok">TokenFixer</a><a href="/jobfixer/" data-i18n-href="h.job">JobFixer</a><a href="/mediafixer/" data-i18n-href="h.med">MediaFixer</a><a href="/ytfixer/" data-i18n-href="h.yt">YTFixer</a><a href="/privacyfixer/">PrivacyFixer</a><a href="/probe/" data-i18n-href="h.probe" data-i18n="h.probet">Line test</a><a href="https://www.linkedin.com/in/ialvovsky">LinkedIn</a><a href="mailto:i@alvovsky.ru">i@alvovsky.ru</a>
+ </footer>
+</div>
+<script>
+(function(){
+'use strict';
+var TRIBUTE_URL = "https://web.tribute.tg/p/OsZ";
+var BOT_URL = "https://t.me/alvovsky_bot?start=analystfixer";
+var CONTACT = "mailto:i@alvovsky.ru";
+var d=document;
+var lang=(/^\/ru\//.test(location.pathname)||/[?&]lang=ru/.test(location.search))?'ru':'en';
+var RU={
+"t.h1": "ИИ-агент для&nbsp;аналитика.",
+"t.sub": "Сверка выгрузок, свод файлов, чистка, аудит финмодели и&nbsp;план-факт. Вы пишете задачу словами, агент запускает готовый&nbsp;скрипт.",
+"t.lede": "Считает Python, а&nbsp;не&nbsp;модель: итоги проверяются, каждая цифра ссылается на&nbsp;ячейку, исходные файлы&nbsp;не&nbsp;меняются.",
+"t.note": "Один платёж,&nbsp;без&nbsp;подписки.",
+"t.buy": "Оплатить картой&nbsp;или&nbsp;СБП",
+"t.alt": "Криптой или&nbsp;звёздами&nbsp;Telegram",
+"t.soon": "Скоро в&nbsp;продаже. Кнопка открывает письмо&nbsp;мне.",
+"t.k1": "Что&nbsp;внутри",
+"t.h2a": "Что&nbsp;вы получаете",
+"t.i1k": "СКИЛЛЫ",
+"t.i1h": "Пять сценариев",
+"t.i1p": "Сверка двух выгрузок, свод десятка файлов в&nbsp;одну таблицу, чистка выгрузки, аудит финмодели (вбитые числа вместо формул, выпавшие строки), план-факт с&nbsp;причинами&nbsp;отклонений.",
+"t.i2k": "КОД",
+"t.i2h": "Скрипты и&nbsp;правила&nbsp;агента",
+"t.i2p": "Скрипты на&nbsp;Python с&nbsp;pandas и&nbsp;openpyxl, без&nbsp;сети. CLAUDE.md и&nbsp;AGENTS.md: агент считает кодом, ссылается на&nbsp;ячейки, результат кладёт в&nbsp;отдельную папку. Тест проверяет&nbsp;установку.",
+"t.i3k": "PDF",
+"t.i3h": "Шпаргалка",
+"t.i3p": "5 страниц: установка за&nbsp;10&nbsp;минут на&nbsp;Mac или&nbsp;Windows, сценарии с&nbsp;примерами задач, как&nbsp;проверять результат, что&nbsp;делать, если&nbsp;не&nbsp;работает.",
+"t.k5": "Проверено",
+"t.h2e": "Как&nbsp;проверяли",
+"t.src": "Тест в&nbsp;комплекте: на&nbsp;вашем компьютере последняя строка должна быть ALL OK. На&nbsp;живом прогоне даже младшая модель Claude Haiku со&nbsp;сценарием сверки нашла все три подложенных расхождения, и&nbsp;итоги&nbsp;сошлись.",
+"t.k2": "Кому",
+"t.h2b": "Кому нужно",
+"t.for": "Аналитикам, финансистам, бухгалтерам и&nbsp;контролёрам, которые каждый месяц сверяют и&nbsp;сводят таблицы в&nbsp;Excel. Нужны Python 3.10 или&nbsp;новее, ИИ-агент (Claude Code, OpenCode, Codex или&nbsp;другой) и&nbsp;10&nbsp;минут. Терминал на&nbsp;уровне «вставить&nbsp;команду».",
+"t.k3": "Как&nbsp;получить",
+"t.h2c": "Как&nbsp;это работает",
+"t.s1": "Платите картой или&nbsp;СБП на&nbsp;странице Tribute, либо криптой (USDT, TON, BTC) или&nbsp;звёздами в&nbsp;моём&nbsp;Telegram-боте.",
+"t.s2": "Сразу после оплаты приходит PDF-шпаргалка, в&nbsp;ней ссылка, по&nbsp;которой бот присылает&nbsp;архив.",
+"t.s3": "Распаковываете архив в&nbsp;рабочую папку, запускаете тест и&nbsp;пишете агенту задачу: «сверь bank.xlsx и&nbsp;uchet.xlsx по&nbsp;номеру&nbsp;документа».",
+"t.buy2": "Оплатить картой&nbsp;или&nbsp;СБП",
+"t.k4": "Вопросы",
+"t.h2d": "Частые вопросы",
+"t.q1": "Обязательно Claude&nbsp;Code?",
+"t.a1": "Нет. OpenCode, Codex и&nbsp;другие агенты читают AGENTS.md. Скрипты работают и&nbsp;без&nbsp;агента,&nbsp;из&nbsp;терминала.",
+"t.q2": "Куда уходят мои&nbsp;данные?",
+"t.a2": "Скрипты считают на&nbsp;вашем компьютере и&nbsp;ничего не&nbsp;отправляют в&nbsp;сеть. Агент отправляет своей модели то, что&nbsp;прочитал, поэтому данные под NDA обезличивайте или&nbsp;работайте с&nbsp;локальной&nbsp;моделью.",
+"t.q3": "А&nbsp;если не&nbsp;подойдёт?",
+"t.a3": "Напишите на&nbsp;i@alvovsky.ru. Если пакет не&nbsp;заработал по&nbsp;шпаргалке, помогу поставить или&nbsp;верну&nbsp;деньги.",
+"t.q4": "Это подписка?",
+"t.a4": "Нет. Один платёж, пакет остаётся&nbsp;у&nbsp;вас.",
+"h.home": "/ru/",
+"h.me": "Иван Альвовский",
+"skip": "К содержимому",
+"h.work": "/ru/#work",
+"h.workt": "Работы",
+"h.tools": "/ru/#tools",
+"h.toolst": "Инструменты",
+"h.self": "/ru/analystfixer/",
+"h.contact": "/ru/#contact",
+"h.contactt": "Контакт",
+"h.probe": "/ru/probe/",
+"h.probet": "Тестирование соединения",
+"f.who": "Иван Альвовский, 2026",
+"h.af": "/ru/analystfixer/",
+"h.tok": "/ru/tokenfixer/",
+"h.job": "/ru/jobfixer/",
+"h.med": "/ru/mediafixer/",
+"h.yt": "/ru/ytfixer/"
+};
+var mailBase=CONTACT+"?subject="+encodeURIComponent(lang==='ru'?"AnalystFixer":"AnalystFixer");
+
+function wireCta(){
+  var live=!!TRIBUTE_URL;
+  [].forEach.call(d.querySelectorAll('.cta'),function(a){
+    if(live){a.setAttribute('href',TRIBUTE_URL);a.setAttribute('rel','noopener');a.setAttribute('target','_blank')}
+    else{a.setAttribute('href',mailBase);if(a.className.indexOf('buy')>-1)a.textContent=lang==='ru'?'Скоро в продаже':'On sale soon'}
+  });
+  [].forEach.call(d.querySelectorAll('.soon'),function(n){n.hidden=live});
+  [].forEach.call(d.querySelectorAll('.cta-alt'),function(a){a.hidden=!live;a.setAttribute('href',BOT_URL);a.setAttribute('rel','noopener');a.setAttribute('target','_blank')});
+}
+
+[].forEach.call(d.querySelectorAll('.lang a'),function(a){a.hidden=a.dataset.l===lang});
+var tb=d.getElementById('theme');if(lang==='ru'){tb.dataset.dark='Тёмная';tb.dataset.light='Светлая'}
+if(lang==='ru'){
+  [].forEach.call(d.querySelectorAll('[data-i18n]'),function(n){var k=n.getAttribute('data-i18n');if(RU[k]!=null)n.innerHTML=RU[k]});
+  [].forEach.call(d.querySelectorAll('[data-i18n-href]'),function(n){var k=n.getAttribute('data-i18n-href');if(RU[k])n.setAttribute('href',RU[k])});
+  d.documentElement.lang='ru';d.title="AnalystFixer: ИИ-агент для аналитика";
+}
+wireCta();
+})();
+</script>
+<script src="/assets/site.js?v=1" defer></script>
+</body>
+</html>
