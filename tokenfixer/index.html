@@ -87,12 +87,12 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
   <div class="label"><b data-i18n="t.k1">Inside</b></div>
   <div>
    <h2 data-i18n="t.h2a">What you get</h2>
-   <div class="inside"><div><span class="k" data-i18n="t.i1k">PDF</span><h3 data-i18n="t.i1h">Guide</h3><p data-i18n="t.i1p">14 pages: what spends tokens, four levers in order, and a list of what did not&nbsp;work.</p></div><div><span class="k" data-i18n="t.i2k">ZIP</span><h3 data-i18n="t.i2h">Settings and measuring</h3><p data-i18n="t.i2p">A CLAUDE.md template, settings.json fragments and a script that counts spend at each model's own price. No keys, no&nbsp;network.</p></div><div><span class="k" data-i18n="t.i3k">ZIP</span><h3 data-i18n="t.i3h">Hooks and skills</h3><p data-i18n="t.i3p">A reminder to end a long session with a draft for the next one, context size in the status line, file search on a cheaper&nbsp;model.</p></div></div>
+   <div class="inside"><div><span class="k" data-i18n="t.i1k">PDF</span><h3 data-i18n="t.i1h">Guide</h3><p data-i18n="t.i1p">14 pages: what spends tokens, four levers in order, and a list of tricks not worth your&nbsp;time.</p></div><div><span class="k" data-i18n="t.i2k">ZIP</span><h3 data-i18n="t.i2h">Settings and measuring</h3><p data-i18n="t.i2p">A CLAUDE.md template, settings.json fragments and a script that counts spend at each model's own price. No keys, no&nbsp;network.</p></div><div><span class="k" data-i18n="t.i3k">ZIP</span><h3 data-i18n="t.i3h">Hooks and skills</h3><p data-i18n="t.i3p">A reminder to end a long session with a draft for the next one, context size in the status line, file search on a cheaper&nbsp;model.</p></div></div>
   </div>
  </section>
  <section class="sec" id="measured">
   <div class="label"><b data-i18n="t.k6">Measured</b></div>
-  <div><h2 data-i18n="t.h2e">What it did for&nbsp;me</h2><ol class="list"><li data-i18n="t.m1"><b>One turn:</b> $0.120, now&nbsp;$0.065</li><li data-i18n="t.m2"><b>Context per turn:</b> 255k tokens, now&nbsp;113k</li><li data-i18n="t.m3"><b>Start of a new session:</b> 104k tokens, now&nbsp;58k</li></ol><p class="mute" style="margin-top:14px;max-width:44em" data-i18n="t.src">13,407 turns before and 19,936 after, 28 September to 24 December 2026, the week of the switch left out. Dollars are the API equivalent at one fixed rate, so cheaper models do not flatter the result. This is one person's data. The script in the pack will count yours, before and&nbsp;after.</p></div>
+  <div><h2 data-i18n="t.h2e">What it did for&nbsp;me</h2><ol class="list"><li data-i18n="t.m1"><b>One turn:</b> $0.120, now&nbsp;$0.065</li><li data-i18n="t.m2"><b>Context per turn:</b> 255k tokens, now&nbsp;113k</li><li data-i18n="t.m3"><b>Start of a new session:</b> 104k tokens, now&nbsp;58k</li></ol><p class="mute" style="margin-top:14px;max-width:44em" data-i18n="t.src">13,407 turns before and 19,936 after, 28 September to 24 December 2026, the week of the switch left out. Dollars are the API equivalent at one fixed rate, so cheaper models do not flatter the result. Measured on my own work. The script in the pack will count yours, before and&nbsp;after.</p></div>
  </section>
  <section class="sec" id="for">
   <div class="label"><b data-i18n="t.k2">For whom</b></div>
@@ -104,7 +104,7 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
  </section>
  <section class="sec" id="faq">
   <div class="label"><b data-i18n="t.k4">Questions</b></div>
-  <div><h2 data-i18n="t.h2d">FAQ</h2><div class="faq"><details><summary><span data-i18n="t.q5">How do I know before buying that it will help&nbsp;me?</span></summary><p data-i18n="t.a5">Open a new session and type /context. If more than 40k tokens are taken, there is something to cut. If it is less and your sessions are short, the gain will be small and you can skip the&nbsp;pack.</p></details><details><summary><span data-i18n="t.q3">What if it does not work for me?</span></summary><p data-i18n="t.a3">Write to i@alvovsky.ru. If the files do not arrive or do not open, I will fix it or refund you.</p></details><details><summary><span data-i18n="t.q4">Is it a subscription?</span></summary><p data-i18n="t.a4">No. One payment, and the files are yours.</p></details></div></div>
+  <div><h2 data-i18n="t.h2d">FAQ</h2><div class="faq"><details><summary><span data-i18n="t.q5">How do I know before buying that it will help&nbsp;me?</span></summary><p data-i18n="t.a5">Open a new session and type /context. If more than 40k tokens are taken, there is something to cut. If it is less and your sessions are short, your setup is already lean and the gain will be&nbsp;small.</p></details><details><summary><span data-i18n="t.q3">What if it does not work for me?</span></summary><p data-i18n="t.a3">Write to i@alvovsky.ru. If the files do not arrive or do not open, I will fix it or refund you.</p></details><details><summary><span data-i18n="t.q4">Is it a subscription?</span></summary><p data-i18n="t.a4">No. One payment, and the files are yours.</p></details></div></div>
  </section>
 
 </main>
@@ -122,9 +122,9 @@ var CONTACT = "mailto:i@alvovsky.ru";
 var d=document;
 var lang=(/^\/ru\//.test(location.pathname)||/[?&]lang=ru/.test(location.search))?'ru':'en';
 var RU={
-"t.a5": "Откройте новую сессию и&nbsp;введите /context. Если занято больше 40k токенов, лишнее есть и&nbsp;срезать его можно. Если меньше и&nbsp;сессии у&nbsp;вас короткие, выигрыш будет небольшим, пакет можно&nbsp;не&nbsp;покупать.",
+"t.a5": "Откройте новую сессию и&nbsp;введите /context. Если занято больше 40k токенов, лишнее есть и&nbsp;срезать его можно. Если меньше и&nbsp;сессии у&nbsp;вас короткие, расход уже близок к&nbsp;экономному и&nbsp;выигрыш будет&nbsp;небольшим.",
 "t.q5": "Как понять до&nbsp;покупки, что мне&nbsp;поможет?",
-"t.src": "13&nbsp;407 ходов до&nbsp;и&nbsp;19&nbsp;936 после, с&nbsp;28 сентября по&nbsp;24 декабря 2026, переходная неделя исключена. Доллары = эквивалент API по&nbsp;одному тарифу, чтобы удешевление моделей не&nbsp;попало в&nbsp;результат. Это данные одного человека. Вашу цифру до&nbsp;и&nbsp;после посчитает скрипт&nbsp;из&nbsp;пакета.",
+"t.src": "13&nbsp;407 ходов до&nbsp;и&nbsp;19&nbsp;936 после, с&nbsp;28 сентября по&nbsp;24 декабря 2026, переходная неделя исключена. Доллары = эквивалент API по&nbsp;одному тарифу, чтобы удешевление моделей не&nbsp;попало в&nbsp;результат. Замер на моей собственной работе. Вашу цифру до&nbsp;и&nbsp;после посчитает скрипт&nbsp;из&nbsp;пакета.",
 "t.m3": "<b>Старт новой сессии:</b> 104k токенов, стало&nbsp;58k",
 "t.m2": "<b>Контекст хода:</b> 255k токенов, стало&nbsp;113k",
 "t.m1": "<b>Один ход:</b> $0,120, стало&nbsp;$0,065",
@@ -141,7 +141,7 @@ var RU={
 "t.h2a": "Что вы получаете",
 "t.i1k": "PDF",
 "t.i1h": "Гайд",
-"t.i1p": "14 страниц: что тратит токены, четыре рычага по&nbsp;порядку и&nbsp;список того, что&nbsp;не&nbsp;сработало.",
+"t.i1p": "14 страниц: что&nbsp;тратит токены, четыре рычага по&nbsp;порядку и&nbsp;список приёмов, на&nbsp;которые не&nbsp;стоит тратить&nbsp;время.",
 "t.i2k": "ZIP",
 "t.i2h": "Настройки и&nbsp;замер",
 "t.i2p": "Шаблон CLAUDE.md, фрагменты settings.json и&nbsp;скрипт, который считает расход по&nbsp;цене каждой модели. Без ключей&nbsp;и&nbsp;сети.",

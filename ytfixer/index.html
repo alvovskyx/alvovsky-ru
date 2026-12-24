@@ -92,7 +92,7 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
  </section>
  <section class="sec" id="more">
   <div class="label"><b data-i18n="t.k5">Before you&nbsp;buy</b></div>
-  <div><h2 data-i18n="t.h2e">What to know&nbsp;first</h2><p data-i18n="t.src">The kit takes over production: you no longer write, voice, edit or describe by hand. The topic, the fact check and the decision to publish stay with you, and that matters: YouTube does not admit identical template videos to monetization. The kit promises no income: that is up to the topic, the viewers and YouTube's&nbsp;review.</p></div>
+  <div><h2 data-i18n="t.h2e">What to know&nbsp;first</h2><p data-i18n="t.src">The pipeline takes over production: script, voice-over, edit and description. The topic, the fact check and the decision to publish stay with you. That is what YouTube looks for: it admits channels with their own subject and something useful in every video to monetization, not a stream of identical&nbsp;templates.</p></div>
  </section>
  <section class="sec" id="for">
   <div class="label"><b data-i18n="t.k2">For whom</b></div>
@@ -104,7 +104,7 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
  </section>
  <section class="sec" id="faq">
   <div class="label"><b data-i18n="t.k4">Questions</b></div>
-  <div><h2 data-i18n="t.h2d">FAQ</h2><div class="faq"><details><summary><span data-i18n="t.q0">Do your own channels earn on YouTube&nbsp;yet?</span></summary><p data-i18n="t.a0">Not yet, they are still working towards the Partner Program threshold. So what I sell is not income but a working video production line, and you can test it on your own topic the first&nbsp;evening.</p></details><details><summary><span data-i18n="t.q1">Does monetization work from&nbsp;Russia?</span></summary><p data-i18n="t.a1">The pipeline itself works. But AdSense has not paid accounts in Russia since 2022: payouts need a country and a payment profile YouTube accepts. Check this before buying if you count on&nbsp;ads.</p></details><details><summary><span data-i18n="t.q2">How many videos a&nbsp;day?</span></summary><p data-i18n="t.a2">The free YouTube API quota allows about six uploads a day once Google has reviewed your project. Until then you upload in Studio in a&nbsp;minute: the bot sends a ready title, description and&nbsp;tags.</p></details><details><summary><span data-i18n="t.q3">What if it does not work for&nbsp;me?</span></summary><p data-i18n="t.a3">Write to i@alvovsky.ru. If the pipeline does not work after following the guide, I will help you set it up or refund&nbsp;you.</p></details><details><summary><span data-i18n="t.q4">Is it a&nbsp;subscription?</span></summary><p data-i18n="t.a4">No. One payment, and the pipeline is&nbsp;yours.</p></details></div></div>
+  <div><h2 data-i18n="t.h2d">FAQ</h2><div class="faq"><details><summary><span data-i18n="t.q0">What does monetization depend&nbsp;on?</span></summary><p data-i18n="t.a0">First of all on you: the topic, how regularly you publish and how useful the videos are. The pipeline takes production off your hands so your time goes there. YouTube makes the final decision, and /stats in the bot shows how far you are from the Partner Program&nbsp;thresholds.</p></details><details><summary><span data-i18n="t.q1">Does monetization work from&nbsp;Russia?</span></summary><p data-i18n="t.a1">The pipeline, the bot and the stats work. Ad payouts need a country and a payment profile YouTube accepts: AdSense has not paid accounts in Russia since 2022. If you count on ads, sort out the profile before&nbsp;buying.</p></details><details><summary><span data-i18n="t.q2">How many videos a&nbsp;day?</span></summary><p data-i18n="t.a2">The free YouTube API quota allows about six uploads a day once Google has reviewed your project. Until then you upload in Studio in a&nbsp;minute: the bot sends a ready title, description and&nbsp;tags.</p></details><details><summary><span data-i18n="t.q3">What if it does not work for&nbsp;me?</span></summary><p data-i18n="t.a3">Write to i@alvovsky.ru. If the pipeline does not work after following the guide, I will help you set it up or refund&nbsp;you.</p></details><details><summary><span data-i18n="t.q4">Is it a&nbsp;subscription?</span></summary><p data-i18n="t.a4">No. One payment, and the pipeline is&nbsp;yours.</p></details></div></div>
  </section>
 
 </main>
@@ -123,8 +123,8 @@ var d=document;
 var lang=(/^\/ru\//.test(location.pathname)||/[?&]lang=ru/.test(location.search))?'ru':'en';
 var RU={
 "t.alt": "Звёздами или внутри Telegram",
-"t.a0": "Пока нет, они набирают порог партнёрской программы. Поэтому я&nbsp;продаю не&nbsp;доход, а&nbsp;готовое производство роликов: его можно проверить в&nbsp;первый же&nbsp;вечер, на&nbsp;своей&nbsp;теме.",
-"t.q0": "Ваши каналы уже зарабатывают&nbsp;на&nbsp;YouTube?",
+"t.a0": "В&nbsp;первую очередь от&nbsp;вас: от&nbsp;темы, регулярности и&nbsp;пользы роликов для&nbsp;зрителя. Конвейер снимает производство, чтобы ваше время уходило на&nbsp;это. Итоговое решение о&nbsp;монетизации принимает YouTube, а&nbsp;/stats в&nbsp;боте показывает, сколько осталось до&nbsp;порогов партнёрской&nbsp;программы.",
+"t.q0": "От&nbsp;чего зависит монетизация&nbsp;канала?",
 "t.h1": "Конвейер YouTube-канала.",
 "t.sub": "Пишете боту тему, через 2-4 минуты получаете готовый ролик: сценарий, голос, музыка, монтаж, обложка, название&nbsp;и&nbsp;описание.",
 "t.lede": "Каждый ролик ждёт вашего «да»: без него на&nbsp;канал ничего&nbsp;не&nbsp;уходит.",
@@ -144,7 +144,7 @@ var RU={
 "t.i3p": "Ниша, настройка канала, загрузка по&nbsp;расписанию, правила YouTube и&nbsp;чек-лист перед&nbsp;публикацией.",
 "t.k5": "Важно",
 "t.h2e": "Что&nbsp;стоит знать&nbsp;заранее",
-"t.src": "Пакет снимает производство: сценарий, озвучку, монтаж и&nbsp;описание вы&nbsp;больше не&nbsp;делаете руками. Тему, проверку фактов и&nbsp;решение «публиковать» он&nbsp;оставляет вам, и&nbsp;это важно: одинаковые шаблонные ролики YouTube к&nbsp;монетизации не&nbsp;допускает. Доход пакет не&nbsp;обещает, его решают тема, зрители и&nbsp;проверка&nbsp;YouTube.",
+"t.src": "Конвейер берёт на&nbsp;себя производство: сценарий, озвучку, монтаж и&nbsp;описание. За&nbsp;вами тема, проверка фактов и&nbsp;решение «публиковать». Именно этого ждёт YouTube: к&nbsp;монетизации он&nbsp;допускает каналы со&nbsp;своей темой и&nbsp;пользой в&nbsp;каждом ролике, а&nbsp;не&nbsp;поток одинаковых&nbsp;шаблонов.",
 "t.k2": "Кому",
 "t.h2b": "Кому нужно",
 "t.for": "Тем, кто хочет вести канал регулярно и&nbsp;не&nbsp;монтировать каждый ролик руками. Нужны Mac, который включён, пока работает бот, Google-аккаунт для канала, бесплатные ключи сервисов и&nbsp;умение вставить команду в&nbsp;терминал. В&nbsp;России для Gemini нужен VPN на&nbsp;этом&nbsp;Mac.",
@@ -157,7 +157,7 @@ var RU={
 "t.k4": "Вопросы",
 "t.h2d": "Частые вопросы",
 "t.q1": "Монетизация работает&nbsp;из&nbsp;России?",
-"t.a1": "Сам конвейер работает. Но&nbsp;AdSense с&nbsp;2022 года не&nbsp;платит аккаунтам в&nbsp;России: для выплат нужны страна и&nbsp;платёжный профиль, которые YouTube принимает. Проверьте это до&nbsp;покупки, если рассчитываете&nbsp;на&nbsp;рекламу.",
+"t.a1": "Конвейер, бот и&nbsp;статистика работают. Для выплат за&nbsp;рекламу нужны страна и&nbsp;платёжный профиль, которые принимает YouTube: аккаунтам в&nbsp;России AdSense не&nbsp;платит с&nbsp;2022 года. Если рассчитываете на&nbsp;рекламу, решите вопрос с&nbsp;профилем до&nbsp;покупки.",
 "t.q2": "Сколько роликов&nbsp;в&nbsp;день?",
 "t.a2": "Бесплатная квота YouTube API позволяет около шести загрузок в&nbsp;сутки после проверки проекта в&nbsp;Google. До&nbsp;неё ролик загружается в&nbsp;Studio за&nbsp;минуту: бот присылает готовые название, описание и&nbsp;теги.",
 "t.q3": "А&nbsp;если не&nbsp;подойдёт?",
