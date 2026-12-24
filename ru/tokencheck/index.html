@@ -135,6 +135,7 @@
     <li><a href="files/statusline.py" download>statusline.py</a>: размер контекста и расход недели в строке статуса</li>
     <li><a href="files/tokens_week.py" download>tokens_week.py</a> и <a href="files/xray.py" download>xray.py</a>: тот же замер в терминале, без браузера</li>
    </ul>
+   <p>Исходники страницы и всех файлов: <a href="https://github.com/ialvovsky/claude-code-tokencheck">github.com/ialvovsky/claude-code-tokencheck</a>.</p>
    <details class="how" style="margin:14px 0"><summary>Как подключить хук и строку статуса</summary>
     <p>Положите <code>handoff.py</code> в <code>~/.claude/hooks/</code>, <code>statusline.py</code> в <code>~/.claude/</code> и добавьте в <code>~/.claude/settings.json</code>, не стирая того, что там уже есть:</p>
     <pre class="mono" style="overflow-x:auto;color:var(--ink)">"hooks": {"UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python3 ~/.claude/hooks/handoff.py"}]}]},
