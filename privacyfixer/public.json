@@ -1,38 +1,38 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-24",
  "started": "2026-10-01",
  "metrics": {
   "contacted": 161,
-  "decided": 156,
-  "deleted": 39,
+  "decided": 157,
+  "deleted": 40,
   "no_data": 64,
   "lawful": 16,
   "disputed": 2,
   "refused": 3,
   "silent": 32,
-  "in_progress": 5,
+  "in_progress": 4,
   "waiting": 0,
-  "result": 103,
+  "result": 104,
   "strict": 66,
   "lawful_pct": 10,
   "disputed_pct": 1,
   "refused_pct": 2,
   "silent_pct": 21,
-  "answered": 131,
-  "median_days": 14,
-  "median_n": 108
+  "answered": 132,
+  "median_days": 15,
+  "median_n": 110
  },
  "by_type": [
   {
    "type": "Площадки и ATS",
    "contacted": 26,
-   "result": 13,
+   "result": 14,
    "lawful": 3,
    "disputed": 0,
    "refused": 0,
    "silent": 6,
-   "open": 4,
-   "median_days": 10
+   "open": 3,
+   "median_days": 13
   },
   {
    "type": "Названные в ответах",
@@ -93,7 +93,7 @@
  "base": {
   "registry": 310,
   "doc_types": 17,
-  "sent": 311,
-  "replies": 312
+  "sent": 312,
+  "replies": 328
  }
 }

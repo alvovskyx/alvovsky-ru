@@ -35,6 +35,7 @@
 :root[data-theme=light] .k{color:var(--ink)}
 .inside h3{font-size:17px;margin:6px 0}
 .inside p{color:var(--mute);margin:0}
+h2+ol.list.list,h2+.limits{margin-top:14px}
 ol.list{margin:0;padding:0;list-style:none;counter-reset:s;max-width:44em}
 ol.list li{padding:10px 0 10px 40px;border-top:1px solid var(--line);position:relative;counter-increment:s}
 ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:13px;font:300 11px var(--mono);color:var(--mute)}
@@ -76,8 +77,8 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
  <header class="phead">
   <p class="kick">TokenFixer</p>
   <h1 data-i18n="t.h1">Claude Code, cheaper.</h1>
-  <p data-i18n="t.sub">A token-saving pack: a PDF guide and a zip of ready configs, hooks and skills.</p>
-  <p data-i18n="t.lede">Fewer tokens for the same work. Set up once, then forget about it.</p>
+  <p data-i18n="t.sub">One turn of my Claude Code now costs 46% less at the same rates. The pack holds everything that did it: the guide, settings, hooks, skills and the measuring&nbsp;script.</p>
+  <p data-i18n="t.lede">Measure your own sessions, change one thing, measure again. You see what changed for&nbsp;you.</p>
   <div class="price"><span class="amt">7&nbsp;000 ₽</span><span class="note" data-i18n="t.note">One payment, no subscription.</span></div>
   <div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy">Pay by card</a><a class="cta-alt" href="#" data-i18n="t.alt">Crypto or Telegram Stars</a><span class="cta-note soon" data-i18n="t.soon">On sale soon. The button opens an email to me.</span></div>
  </header>
@@ -86,20 +87,24 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
   <div class="label"><b data-i18n="t.k1">Inside</b></div>
   <div>
    <h2 data-i18n="t.h2a">What you get</h2>
-   <div class="inside"><div><span class="k" data-i18n="t.i1k">PDF</span><h3 data-i18n="t.i1h">Guide</h3><p data-i18n="t.i1p">What spends tokens in Claude Code and what to change, step by step.</p></div><div><span class="k" data-i18n="t.i2k">ZIP</span><h3 data-i18n="t.i2h">Ready configs</h3><p data-i18n="t.i2p">Settings and rules files you copy into your setup.</p></div><div><span class="k" data-i18n="t.i3k">ZIP</span><h3 data-i18n="t.i3h">Hooks and skills</h3><p data-i18n="t.i3p">Working hooks and skills, with a note on what each one does.</p></div></div>
+   <div class="inside"><div><span class="k" data-i18n="t.i1k">PDF</span><h3 data-i18n="t.i1h">Guide</h3><p data-i18n="t.i1p">14 pages: what spends tokens, four levers in order, and a list of what did not&nbsp;work.</p></div><div><span class="k" data-i18n="t.i2k">ZIP</span><h3 data-i18n="t.i2h">Settings and measuring</h3><p data-i18n="t.i2p">A CLAUDE.md template, settings.json fragments and a script that counts spend at each model's own price. No keys, no&nbsp;network.</p></div><div><span class="k" data-i18n="t.i3k">ZIP</span><h3 data-i18n="t.i3h">Hooks and skills</h3><p data-i18n="t.i3p">A reminder to end a long session with a draft for the next one, context size in the status line, file search on a cheaper&nbsp;model.</p></div></div>
   </div>
+ </section>
+ <section class="sec" id="measured">
+  <div class="label"><b data-i18n="t.k6">Measured</b></div>
+  <div><h2 data-i18n="t.h2e">What it did for&nbsp;me</h2><ol class="list"><li data-i18n="t.m1"><b>One turn:</b> $0.120, now&nbsp;$0.065</li><li data-i18n="t.m2"><b>Context per turn:</b> 255k tokens, now&nbsp;113k</li><li data-i18n="t.m3"><b>Start of a new session:</b> 104k tokens, now&nbsp;58k</li></ol><p class="mute" style="margin-top:14px;max-width:44em" data-i18n="t.src">13,407 turns before and 19,936 after, 28 September to 24 December 2026, the week of the switch left out. Dollars are the API equivalent at one fixed rate, so cheaper models do not flatter the result. This is one person's data. The script in the pack will count yours, before and&nbsp;after.</p></div>
  </section>
  <section class="sec" id="for">
   <div class="label"><b data-i18n="t.k2">For whom</b></div>
-  <div><h2 data-i18n="t.h2b">Who needs it</h2><p data-i18n="t.for">For people who use Claude Code every day and want it to burn fewer tokens on the same tasks. You need a working Claude Code install and basic comfort with the&nbsp;terminal.</p></div>
+  <div><h2 data-i18n="t.h2b">Who needs it</h2><p data-i18n="t.for">For people who use Claude Code every day and run into the limit. You need Claude Code, Python 3, macOS, Linux or WSL, and to be able to paste a command into the&nbsp;terminal.</p></div>
  </section>
  <section class="sec" id="how">
   <div class="label"><b data-i18n="t.k3">How to get it</b></div>
-  <div><h2 data-i18n="t.h2c">How it works</h2><ol class="list"><li data-i18n="t.s1">Pay by card on the Tribute page, or with crypto (USDT, TON, BTC) or Telegram Stars in my Telegram bot.</li><li data-i18n="t.s2">The guide and the link to the files arrive right after payment.</li><li data-i18n="t.s3">Follow the guide and copy the configs. The guide says what to check.</li></ol><div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy2">Pay by card</a><a class="cta-alt" href="#" data-i18n="t.alt">Crypto or Telegram Stars</a></div></div>
+  <div><h2 data-i18n="t.h2c">How it works</h2><ol class="list"><li data-i18n="t.s1">Pay by card on the Tribute page, or with crypto (USDT, TON, BTC) or Telegram Stars in my Telegram bot.</li><li data-i18n="t.s2">The guide and the link to the files arrive right after payment.</li><li data-i18n="t.s3">Install in 10 minutes, run the measurement and start with the lever that gives you the&nbsp;most.</li></ol><div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy2">Pay by card</a><a class="cta-alt" href="#" data-i18n="t.alt">Crypto or Telegram Stars</a></div></div>
  </section>
  <section class="sec" id="faq">
   <div class="label"><b data-i18n="t.k4">Questions</b></div>
-  <div><h2 data-i18n="t.h2d">FAQ</h2><div class="faq"><details><summary><span data-i18n="t.q3">What if it does not work for me?</span></summary><p data-i18n="t.a3">Write to i@alvovsky.ru. If the files do not arrive or do not open, I will fix it or refund you.</p></details><details><summary><span data-i18n="t.q4">Is it a subscription?</span></summary><p data-i18n="t.a4">No. One payment, and the files are yours.</p></details></div></div>
+  <div><h2 data-i18n="t.h2d">FAQ</h2><div class="faq"><details><summary><span data-i18n="t.q5">How do I know before buying that it will help&nbsp;me?</span></summary><p data-i18n="t.a5">Open a new session and type /context. If more than 40k tokens are taken, there is something to cut. If it is less and your sessions are short, the gain will be small and you can skip the&nbsp;pack.</p></details><details><summary><span data-i18n="t.q3">What if it does not work for me?</span></summary><p data-i18n="t.a3">Write to i@alvovsky.ru. If the files do not arrive or do not open, I will fix it or refund you.</p></details><details><summary><span data-i18n="t.q4">Is it a subscription?</span></summary><p data-i18n="t.a4">No. One payment, and the files are yours.</p></details></div></div>
  </section>
 
 </main>
@@ -111,15 +116,23 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
 <script>
 (function(){
 'use strict';
-var TRIBUTE_URL = "https://web.tribute.tg/p/Oqw"; // карта/СБП в рублях
+var TRIBUTE_URL = "https://web.tribute.tg/p/PzL"; // карта/СБП в рублях
 var BOT_URL = "https://t.me/alvovsky_bot?start=tokenfixer"; // крипта и звёзды
 var CONTACT = "mailto:i@alvovsky.ru";
 var d=document;
 var lang=(/^\/ru\//.test(location.pathname)||/[?&]lang=ru/.test(location.search))?'ru':'en';
 var RU={
+"t.a5": "Откройте новую сессию и&nbsp;введите /context. Если занято больше 40k токенов, лишнее есть и&nbsp;срезать его можно. Если меньше и&nbsp;сессии у&nbsp;вас короткие, выигрыш будет небольшим, пакет можно&nbsp;не&nbsp;покупать.",
+"t.q5": "Как понять до&nbsp;покупки, что мне&nbsp;поможет?",
+"t.src": "13&nbsp;407 ходов до&nbsp;и&nbsp;19&nbsp;936 после, с&nbsp;28 сентября по&nbsp;24 декабря 2026, переходная неделя исключена. Доллары = эквивалент API по&nbsp;одному тарифу, чтобы удешевление моделей не&nbsp;попало в&nbsp;результат. Это данные одного человека. Вашу цифру до&nbsp;и&nbsp;после посчитает скрипт&nbsp;из&nbsp;пакета.",
+"t.m3": "<b>Старт новой сессии:</b> 104k токенов, стало&nbsp;58k",
+"t.m2": "<b>Контекст хода:</b> 255k токенов, стало&nbsp;113k",
+"t.m1": "<b>Один ход:</b> $0,120, стало&nbsp;$0,065",
+"t.h2e": "Что получилось у&nbsp;меня",
+"t.k6": "Замер",
 "t.h1": "Claude Code дешевле.",
-"t.sub": "Пакет экономии токенов: PDF-гайд и zip с готовыми конфигами, хуками и&nbsp;скиллами.",
-"t.lede": "Меньше токенов на ту же работу. Настраивается один раз, дальше работает само.",
+"t.sub": "Мой ход в&nbsp;Claude Code стал дешевле на&nbsp;46% при том же&nbsp;тарифе. В&nbsp;пакете всё, чем это сделано: гайд, настройки, хуки, скиллы и&nbsp;скрипт&nbsp;замера.",
+"t.lede": "Замер на&nbsp;ваших сессиях, правка, повторный замер. Видно, что изменилось именно&nbsp;у&nbsp;вас.",
 "t.note": "Один платёж, без подписки.",
 "t.buy": "Картой или СБП",
 "t.alt": "Криптой или звёздами Telegram",
@@ -128,21 +141,21 @@ var RU={
 "t.h2a": "Что вы получаете",
 "t.i1k": "PDF",
 "t.i1h": "Гайд",
-"t.i1p": "Что в Claude Code тратит токены и что поменять, шаг за шагом.",
+"t.i1p": "14 страниц: что тратит токены, четыре рычага по&nbsp;порядку и&nbsp;список того, что&nbsp;не&nbsp;сработало.",
 "t.i2k": "ZIP",
-"t.i2h": "Готовые конфиги",
-"t.i2p": "Файлы настроек и правил, которые копируются в вашу установку.",
+"t.i2h": "Настройки и&nbsp;замер",
+"t.i2p": "Шаблон CLAUDE.md, фрагменты settings.json и&nbsp;скрипт, который считает расход по&nbsp;цене каждой модели. Без ключей&nbsp;и&nbsp;сети.",
 "t.i3k": "ZIP",
 "t.i3h": "Хуки и скиллы",
-"t.i3p": "Рабочие хуки и скиллы с пояснением, что каждый делает.",
+"t.i3p": "Напоминание закончить длинную сессию с&nbsp;готовой заготовкой для следующей, размер контекста в&nbsp;строке статуса, поиск по&nbsp;файлам на&nbsp;дешёвой&nbsp;модели.",
 "t.k2": "Кому",
 "t.h2b": "Кому нужно",
-"t.for": "Тем, кто работает в Claude Code каждый день и хочет, чтобы на те же задачи уходило меньше токенов. Нужна рабочая установка Claude Code и базовое владение терминалом.",
+"t.for": "Тем, кто работает в&nbsp;Claude Code каждый день и&nbsp;упирается в&nbsp;лимит. Нужны установленный Claude Code, Python 3, macOS, Linux или WSL и&nbsp;умение вставить команду&nbsp;в&nbsp;терминал.",
 "t.k3": "Как получить",
 "t.h2c": "Как это работает",
 "t.s1": "Платите картой или СБП на странице Tribute, либо криптой (USDT, TON, BTC) или звёздами в моём Telegram-боте.",
 "t.s2": "Гайд и ссылка на файлы приходят сразу после оплаты.",
-"t.s3": "Идёте по гайду и копируете конфиги. В гайде указано, что проверить.",
+"t.s3": "Ставите за&nbsp;10 минут, запускаете замер и&nbsp;начинаете с&nbsp;рычага, который у&nbsp;вас даст больше&nbsp;всего.",
 "t.buy2": "Картой или СБП",
 "t.k4": "Вопросы",
 "t.h2d": "Частые вопросы",

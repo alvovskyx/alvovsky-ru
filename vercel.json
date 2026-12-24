@@ -90,6 +90,11 @@
       "source": "/razbor/:path*",
       "destination": "/privacyfixer/",
       "permanent": false
+    },
+    {
+      "source": "/ru/privacyfixer{/}?",
+      "destination": "/privacyfixer/",
+      "permanent": true
     }
   ],
   "rewrites": [

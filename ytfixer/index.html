@@ -27,6 +27,7 @@
 .price .amt{font-weight:300;font-size:clamp(34px,4vw,56px);letter-spacing:-.02em;line-height:1}
 .price .note{font:300 12px/1.5 var(--mono);color:var(--mute)}
 .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+.cta-alt{font:300 12px/1.5 var(--mono);color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 .cta-note{font:300 12px/1.5 var(--mono);color:var(--mute)}
 .inside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4vw}
 .inside>div{border-top:1px solid var(--ink);padding-top:12px}
@@ -34,6 +35,7 @@
 :root[data-theme=light] .k{color:var(--ink)}
 .inside h3{font-size:17px;margin:6px 0}
 .inside p{color:var(--mute);margin:0}
+h2+ol.list.list,h2+.limits{margin-top:14px}
 ol.list{margin:0;padding:0;list-style:none;counter-reset:s;max-width:44em}
 ol.list li{padding:10px 0 10px 40px;border-top:1px solid var(--line);position:relative;counter-increment:s}
 ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:13px;font:300 11px var(--mono);color:var(--mute)}
@@ -75,34 +77,34 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
  <header class="phead">
   <p class="kick">YTFixer</p>
   <h1 data-i18n="t.h1">A YouTube channel&nbsp;pipeline.</h1>
-  <p data-i18n="t.sub">From idea to upload: script, voice, music, edit, schedule. You approve each video with one tap in&nbsp;Telegram.</p>
+  <p data-i18n="t.sub">Send the bot a topic and in 2-4 minutes you get a finished video: script, voice, music, edit, thumbnail, title and&nbsp;description.</p>
   <p data-i18n="t.lede">Every video waits for your yes: nothing goes to the channel without&nbsp;it.</p>
   <div class="price"><span class="amt">7&nbsp;000 ₽</span><span class="note" data-i18n="t.note">One payment, no&nbsp;subscription.</span></div>
-  <div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy">Buy via&nbsp;Tribute</a><span class="cta-note soon" data-i18n="t.soon">On sale soon. The button opens an email to&nbsp;me.</span></div>
+  <div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy">Pay by card</a><a class="cta-alt" href="#" data-i18n="t.alt">With Stars or inside&nbsp;Telegram</a><span class="cta-note soon" data-i18n="t.soon">On sale soon. The button opens an email to&nbsp;me.</span></div>
  </header>
 
  <section class="sec" id="inside">
   <div class="label"><b data-i18n="t.k1">Inside</b></div>
   <div>
    <h2 data-i18n="t.h2a">What you&nbsp;get</h2>
-   <div class="inside"><div><span class="k" data-i18n="t.i1k">CODE</span><h3 data-i18n="t.i1h">Video pipeline</h3><p data-i18n="t.i1p">Fact-checked script, voice-over, music free of copyright claims, editing and&nbsp;thumbnails.</p></div><div><span class="k" data-i18n="t.i2k">BOT</span><h3 data-i18n="t.i2h">Approval and&nbsp;stats</h3><p data-i18n="t.i2p">A Telegram bot sends each finished video for a yes or no and posts the channel numbers&nbsp;daily.</p></div><div><span class="k" data-i18n="t.i3k">PDF</span><h3 data-i18n="t.i3h">Channel guide</h3><p data-i18n="t.i3p">Niche, channel setup, playlists, scheduled upload and a YouTube policy&nbsp;checklist.</p></div></div>
+   <div class="inside"><div><span class="k" data-i18n="t.i1k">CODE</span><h3 data-i18n="t.i1h">Video pipeline</h3><p data-i18n="t.i1p">A script with a second fact-checking pass, voice-over, edit and thumbnail. The music is synthesised, so there are no one else's tracks in the&nbsp;video.</p></div><div><span class="k" data-i18n="t.i2k">BOT</span><h3 data-i18n="t.i2h">Topics and approval</h3><p data-i18n="t.i2p">The bot suggests topics and shows whether people search for them on YouTube. Under each video: the sources to check and three buttons, yes, again,&nbsp;no.</p></div><div><span class="k" data-i18n="t.i3k">PDF</span><h3 data-i18n="t.i3h">Channel guide</h3><p data-i18n="t.i3p">Niche, channel setup, scheduled upload, YouTube rules and a checklist before&nbsp;publishing.</p></div></div>
   </div>
  </section>
  <section class="sec" id="more">
   <div class="label"><b data-i18n="t.k5">Before you&nbsp;buy</b></div>
-  <div><h2 data-i18n="t.h2e">What to know&nbsp;first</h2><p data-i18n="t.src">YouTube does not monetize a stream of identical template videos, so the pipeline is built around one recognisable format and a manual yes for every video. No one can promise income: monetization is decided by YouTube&nbsp;review.</p></div>
+  <div><h2 data-i18n="t.h2e">What to know&nbsp;first</h2><p data-i18n="t.src">The kit takes over production: you no longer write, voice, edit or describe by hand. The topic, the fact check and the decision to publish stay with you, and that matters: YouTube does not admit identical template videos to monetization. The kit promises no income: that is up to the topic, the viewers and YouTube's&nbsp;review.</p></div>
  </section>
  <section class="sec" id="for">
   <div class="label"><b data-i18n="t.k2">For whom</b></div>
-  <div><h2 data-i18n="t.h2b">Who needs&nbsp;it</h2><p data-i18n="t.for">For people who want to run a channel on a schedule without editing every video by hand. You need a Mac (Linux by hand), a Google account for the channel, free service keys and basic comfort with the&nbsp;terminal.</p></div>
+  <div><h2 data-i18n="t.h2b">Who needs&nbsp;it</h2><p data-i18n="t.for">For people who want to run a channel regularly without editing every video by hand. You need a Mac that stays on while the bot works, a Google account for the channel, free service keys and to be able to paste a command into the terminal. In Russia, Gemini needs a VPN on that&nbsp;Mac.</p></div>
  </section>
  <section class="sec" id="how">
   <div class="label"><b data-i18n="t.k3">How to get&nbsp;it</b></div>
-  <div><h2 data-i18n="t.h2c">How it&nbsp;works</h2><ol class="list"><li data-i18n="t.s1">Press the button and pay in Telegram through&nbsp;Tribute.</li><li data-i18n="t.s2">The kit arrives in Telegram right after&nbsp;payment.</li><li data-i18n="t.s3">Set up the channel with the guide and approve the first video in the&nbsp;bot.</li></ol><div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy2">Buy via&nbsp;Tribute</a></div></div>
+  <div><h2 data-i18n="t.h2c">How it&nbsp;works</h2><ol class="list"><li data-i18n="t.s1">Pay by card on the Tribute page. Or do it inside Telegram, by card or with&nbsp;Stars.</li><li data-i18n="t.s2">The guide and the link to the files arrive right after&nbsp;payment.</li><li data-i18n="t.s3">Set up the channel with the guide and approve the first video in the&nbsp;bot.</li></ol><div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy2">Pay by card</a><a class="cta-alt" href="#" data-i18n="t.alt">With Stars or inside&nbsp;Telegram</a></div></div>
  </section>
  <section class="sec" id="faq">
   <div class="label"><b data-i18n="t.k4">Questions</b></div>
-  <div><h2 data-i18n="t.h2d">FAQ</h2><div class="faq"><details><summary><span data-i18n="t.q1">Does monetization work from&nbsp;Russia?</span></summary><p data-i18n="t.a1">AdSense has not paid out to accounts in Russia since 2022. Check YouTube's terms for your country before&nbsp;buying.</p></details><details><summary><span data-i18n="t.q2">How many videos a&nbsp;day?</span></summary><p data-i18n="t.a2">The free YouTube API quota allows about six uploads a day once Google has reviewed your project. Until then you upload in Studio in a&nbsp;minute: the bot sends a ready title, description and&nbsp;tags.</p></details><details><summary><span data-i18n="t.q3">What if it does not work for&nbsp;me?</span></summary><p data-i18n="t.a3">Write to i@alvovsky.ru. If the pipeline does not work after following the guide, I will help you set it up or refund&nbsp;you.</p></details><details><summary><span data-i18n="t.q4">Is it a&nbsp;subscription?</span></summary><p data-i18n="t.a4">No. One payment, and the pipeline is&nbsp;yours.</p></details></div></div>
+  <div><h2 data-i18n="t.h2d">FAQ</h2><div class="faq"><details><summary><span data-i18n="t.q0">Do your own channels earn on YouTube&nbsp;yet?</span></summary><p data-i18n="t.a0">Not yet, they are still working towards the Partner Program threshold. So what I sell is not income but a working video production line, and you can test it on your own topic the first&nbsp;evening.</p></details><details><summary><span data-i18n="t.q1">Does monetization work from&nbsp;Russia?</span></summary><p data-i18n="t.a1">The pipeline itself works. But AdSense has not paid accounts in Russia since 2022: payouts need a country and a payment profile YouTube accepts. Check this before buying if you count on&nbsp;ads.</p></details><details><summary><span data-i18n="t.q2">How many videos a&nbsp;day?</span></summary><p data-i18n="t.a2">The free YouTube API quota allows about six uploads a day once Google has reviewed your project. Until then you upload in Studio in a&nbsp;minute: the bot sends a ready title, description and&nbsp;tags.</p></details><details><summary><span data-i18n="t.q3">What if it does not work for&nbsp;me?</span></summary><p data-i18n="t.a3">Write to i@alvovsky.ru. If the pipeline does not work after following the guide, I will help you set it up or refund&nbsp;you.</p></details><details><summary><span data-i18n="t.q4">Is it a&nbsp;subscription?</span></summary><p data-i18n="t.a4">No. One payment, and the pipeline is&nbsp;yours.</p></details></div></div>
  </section>
 
 </main>
@@ -114,44 +116,48 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
 <script>
 (function(){
 'use strict';
-var TRIBUTE_URL = "https://t.me/tribute/app?startapp=pOtE";
+var TRIBUTE_URL = "https://web.tribute.tg/p/OtE"; // карта/СБП в рублях
+var APP_URL = "https://t.me/tribute/app?startapp=pOtE"; // то же в Telegram, плюс звёзды
 var CONTACT = "mailto:i@alvovsky.ru";
 var d=document;
 var lang=(/^\/ru\//.test(location.pathname)||/[?&]lang=ru/.test(location.search))?'ru':'en';
 var RU={
+"t.alt": "Звёздами или внутри Telegram",
+"t.a0": "Пока нет, они набирают порог партнёрской программы. Поэтому я&nbsp;продаю не&nbsp;доход, а&nbsp;готовое производство роликов: его можно проверить в&nbsp;первый же&nbsp;вечер, на&nbsp;своей&nbsp;теме.",
+"t.q0": "Ваши каналы уже зарабатывают&nbsp;на&nbsp;YouTube?",
 "t.h1": "Конвейер YouTube-канала.",
-"t.sub": "От&nbsp;идеи до&nbsp;загрузки: сценарий, голос, музыка, монтаж, расписание. Каждый ролик вы утверждаете одной кнопкой&nbsp;в&nbsp;Telegram.",
-"t.lede": "Каждый ролик ждёт вашего «да»: без&nbsp;него на&nbsp;канал ничего не&nbsp;уходит.",
+"t.sub": "Пишете боту тему, через 2-4 минуты получаете готовый ролик: сценарий, голос, музыка, монтаж, обложка, название&nbsp;и&nbsp;описание.",
+"t.lede": "Каждый ролик ждёт вашего «да»: без него на&nbsp;канал ничего&nbsp;не&nbsp;уходит.",
 "t.note": "Один платёж,&nbsp;без&nbsp;подписки.",
-"t.buy": "Купить через&nbsp;Tribute",
+"t.buy": "Картой или СБП",
 "t.soon": "Скоро в&nbsp;продаже. Кнопка открывает письмо&nbsp;мне.",
 "t.k1": "Что&nbsp;внутри",
 "t.h2a": "Что&nbsp;вы получаете",
 "t.i1k": "КОД",
 "t.i1h": "Конвейер роликов",
-"t.i1p": "Сценарий с&nbsp;проверкой фактов, озвучка, музыка без&nbsp;авторских претензий, монтаж&nbsp;и&nbsp;обложки.",
+"t.i1p": "Сценарий со&nbsp;второй проверкой фактов, озвучка, монтаж и&nbsp;обложка. Музыку конвейер синтезирует сам, чужих треков в&nbsp;ролике&nbsp;нет.",
 "t.i2k": "БОТ",
-"t.i2h": "Утверждение и&nbsp;сводка",
-"t.i2p": "Бот в&nbsp;Telegram присылает готовый ролик на&nbsp;«да» или&nbsp;«нет» и&nbsp;раз в&nbsp;день пишет цифры&nbsp;канала.",
+"t.i2h": "Темы и&nbsp;утверждение",
+"t.i2p": "Бот предлагает темы и&nbsp;показывает, ищут ли&nbsp;их&nbsp;на&nbsp;YouTube. Под роликом источники, которые стоит проверить, и&nbsp;три кнопки: да, ещё раз,&nbsp;нет.",
 "t.i3k": "PDF",
 "t.i3h": "Гайд по&nbsp;каналу",
-"t.i3p": "Ниша, настройка канала, плейлисты, загрузка по&nbsp;расписанию и&nbsp;чек-лист правил&nbsp;YouTube.",
+"t.i3p": "Ниша, настройка канала, загрузка по&nbsp;расписанию, правила YouTube и&nbsp;чек-лист перед&nbsp;публикацией.",
 "t.k5": "Важно",
 "t.h2e": "Что&nbsp;стоит знать&nbsp;заранее",
-"t.src": "YouTube не&nbsp;монетизирует поток одинаковых шаблонных роликов, поэтому конвейер собран под один узнаваемый формат и&nbsp;ручное утверждение каждого ролика. Дохода никто не&nbsp;гарантирует: монетизацию решает проверка&nbsp;YouTube.",
+"t.src": "Пакет снимает производство: сценарий, озвучку, монтаж и&nbsp;описание вы&nbsp;больше не&nbsp;делаете руками. Тему, проверку фактов и&nbsp;решение «публиковать» он&nbsp;оставляет вам, и&nbsp;это важно: одинаковые шаблонные ролики YouTube к&nbsp;монетизации не&nbsp;допускает. Доход пакет не&nbsp;обещает, его решают тема, зрители и&nbsp;проверка&nbsp;YouTube.",
 "t.k2": "Кому",
 "t.h2b": "Кому нужно",
-"t.for": "Тем, кто хочет вести канал регулярно и&nbsp;не&nbsp;монтировать каждый ролик руками. Нужны Mac (Linux вручную), Google-аккаунт для&nbsp;канала, бесплатные ключи сервисов и&nbsp;базовое владение&nbsp;терминалом.",
+"t.for": "Тем, кто хочет вести канал регулярно и&nbsp;не&nbsp;монтировать каждый ролик руками. Нужны Mac, который включён, пока работает бот, Google-аккаунт для канала, бесплатные ключи сервисов и&nbsp;умение вставить команду в&nbsp;терминал. В&nbsp;России для Gemini нужен VPN на&nbsp;этом&nbsp;Mac.",
 "t.k3": "Как&nbsp;получить",
 "t.h2c": "Как&nbsp;это работает",
-"t.s1": "Нажимаете кнопку и&nbsp;платите в&nbsp;Telegram через&nbsp;Tribute.",
-"t.s2": "Комплект приходит в&nbsp;Telegram сразу после&nbsp;оплаты.",
+"t.s1": "Платите картой или СБП на&nbsp;странице Tribute. Или внутри Telegram: картой либо&nbsp;звёздами.",
+"t.s2": "Гайд и&nbsp;ссылка на&nbsp;файлы приходят сразу после&nbsp;оплаты.",
 "t.s3": "Настраиваете канал по&nbsp;гайду и&nbsp;утверждаете первый ролик&nbsp;в&nbsp;боте.",
-"t.buy2": "Купить через&nbsp;Tribute",
+"t.buy2": "Картой или СБП",
 "t.k4": "Вопросы",
 "t.h2d": "Частые вопросы",
 "t.q1": "Монетизация работает&nbsp;из&nbsp;России?",
-"t.a1": "AdSense не&nbsp;выплачивает деньги на&nbsp;аккаунты в&nbsp;России с&nbsp;2022 года. Проверьте условия YouTube для&nbsp;своей страны&nbsp;до&nbsp;покупки.",
+"t.a1": "Сам конвейер работает. Но&nbsp;AdSense с&nbsp;2022 года не&nbsp;платит аккаунтам в&nbsp;России: для выплат нужны страна и&nbsp;платёжный профиль, которые YouTube принимает. Проверьте это до&nbsp;покупки, если рассчитываете&nbsp;на&nbsp;рекламу.",
 "t.q2": "Сколько роликов&nbsp;в&nbsp;день?",
 "t.a2": "Бесплатная квота YouTube API позволяет около шести загрузок в&nbsp;сутки после проверки проекта в&nbsp;Google. До&nbsp;неё ролик загружается в&nbsp;Studio за&nbsp;минуту: бот присылает готовые название, описание и&nbsp;теги.",
 "t.q3": "А&nbsp;если не&nbsp;подойдёт?",
@@ -185,6 +191,7 @@ function wireCta(){
     else{a.setAttribute('href',mailBase);if(a.className.indexOf('buy')>-1)a.textContent=lang==='ru'?'Скоро в продаже':'On sale soon'}
   });
   [].forEach.call(d.querySelectorAll('.soon'),function(n){n.hidden=live});
+  [].forEach.call(d.querySelectorAll('.cta-alt'),function(a){a.hidden=!live;a.setAttribute('href',APP_URL);a.setAttribute('rel','noopener');a.setAttribute('target','_blank')});
 }
 
 [].forEach.call(d.querySelectorAll('.lang a'),function(a){a.hidden=a.dataset.l===lang});
