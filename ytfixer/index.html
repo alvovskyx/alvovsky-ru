@@ -46,7 +46,28 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
 .faq details[open] summary::after{content:"\2212"}
 .faq summary::-webkit-details-marker{display:none}
 .faq details p{margin:0 0 14px;color:var(--mute)}
-@media(max-width:860px){.inside{grid-template-columns:1fr;gap:18px}}
+.calc{max-width:860px}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4vw;margin:22px 0 18px}
+.ctl label{display:block;font-size:14.5px;color:var(--mute)}
+.ctl output{display:block;font-weight:300;font-size:26px;line-height:1.3;color:var(--ink)}
+.ctl input{width:100%;height:40px;margin:0;accent-color:var(--acc);cursor:pointer;touch-action:pan-y}
+:root[data-theme=light] .ctl input{accent-color:var(--ink)}
+#plot svg{display:block;width:100%;height:auto}
+#plot text{font:300 12px var(--mono);fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+#plot .now{fill:var(--ink)}
+#plot .ax{stroke:var(--line)}
+#plot .th{stroke:var(--ink);stroke-dasharray:4 5}
+#plot .cv{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round}
+#plot .dot{fill:var(--acc)}
+:root[data-theme=light] #plot .cv{stroke:var(--ink)}
+:root[data-theme=light] #plot .dot{fill:var(--ink)}
+.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 4vw;margin:18px 0}
+.goals>div{border-top:1px solid var(--ink);padding-top:12px}
+.goals .k{font:300 12px/1.5 var(--mono);color:var(--mute)}
+.goals b{display:block;font-weight:300;font-size:26px;line-height:1.3;margin:4px 0}
+.goals p{color:var(--mute);margin:0}
+.calc .fine{color:var(--mute);font-size:14.5px}
+@media(max-width:860px){.ctl,.goals{grid-template-columns:1fr}.ctl{gap:10px}.inside{grid-template-columns:1fr;gap:18px}}
 </style>
 <!-- metrika:start -->
 <!-- Yandex.Metrika counter -->
@@ -93,6 +114,23 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
  <section class="sec" id="more">
   <div class="label"><b data-i18n="t.k5">Before you&nbsp;buy</b></div>
   <div><h2 data-i18n="t.h2e">What to know&nbsp;first</h2><p data-i18n="t.src">The pipeline takes over production: script, voice-over, edit and description. The topic, the fact check and the decision to publish stay with you. That is what YouTube looks for: it admits channels with their own subject and something useful in every video to monetization, not a stream of identical&nbsp;templates.</p></div>
+ </section>
+ <section class="sec" id="path">
+  <div class="label"><b data-i18n="t.k6">Calculator</b></div>
+  <div class="calc"><h2 data-i18n="t.h2f">The path to&nbsp;monetization</h2>
+   <p data-i18n="t.c0">Set your pace. The chart adds up Shorts views over the last 90&nbsp;days, the way YouTube counts them for the Partner&nbsp;Program.</p>
+   <div class="ctl">
+    <div><label for="c-n" data-i18n="t.c1">Videos a&nbsp;day</label><output id="o-n" for="c-n"></output><input id="c-n" type="range" min="1" max="6" step="1" value="2"></div>
+    <div><label for="c-v" data-i18n="t.c2">Views per video at the&nbsp;start</label><output id="o-v" for="c-v"></output><input id="c-v" type="range" min="0" max="8" step="1" value="2"></div>
+    <div><label for="c-g" data-i18n="t.c3">Growth per video, monthly</label><output id="o-g" for="c-g"></output><input id="c-g" type="range" min="0" max="50" step="5" value="30"></div>
+   </div>
+   <div id="plot"></div>
+   <div class="goals">
+    <div><span class="k" data-i18n="t.g1k">3M VIEWS, 500 SUBSCRIBERS</span><b id="r-1"></b><p id="d-1"></p></div>
+    <div><span class="k" data-i18n="t.g2k">20M VIEWS, 1,000 SUBSCRIBERS</span><b id="r-2"></b><p id="d-2"></p></div>
+   </div>
+   <p class="fine" data-i18n="t.c4">This is arithmetic from your numbers, not a forecast. Growth is your assumption. Subscribers and the YouTube review are not included. The starting 1,300 is close to the median for the tenth Short on new channels: <a href="https://vidiq.com/research/youtube-first-10-videos-study/" target="_blank" rel="noopener">vidIQ, 367,000&nbsp;channels</a>. Thresholds are for channels applying from 1&nbsp;February&nbsp;2027: <a href="https://support.google.com/youtube/answer/12843009" target="_blank" rel="noopener">YouTube&nbsp;Help</a>.</p>
+  </div>
  </section>
  <section class="sec" id="for">
   <div class="label"><b data-i18n="t.k2">For whom</b></div>
@@ -145,6 +183,15 @@ var RU={
 "t.k5": "Важно",
 "t.h2e": "Что&nbsp;стоит знать&nbsp;заранее",
 "t.src": "Конвейер берёт на&nbsp;себя производство: сценарий, озвучку, монтаж и&nbsp;описание. За&nbsp;вами тема, проверка фактов и&nbsp;решение «публиковать». Именно этого ждёт YouTube: к&nbsp;монетизации он&nbsp;допускает каналы со&nbsp;своей темой и&nbsp;пользой в&nbsp;каждом ролике, а&nbsp;не&nbsp;поток одинаковых&nbsp;шаблонов.",
+"t.k6": "Калькулятор",
+"t.h2f": "Путь до&nbsp;монетизации",
+"t.c0": "Поставьте свой темп. График складывает просмотры Shorts за&nbsp;последние 90&nbsp;дней: так их считает YouTube для партнёрской&nbsp;программы.",
+"t.c1": "Роликов в&nbsp;день",
+"t.c2": "Просмотров на&nbsp;ролик на&nbsp;старте",
+"t.c3": "Рост на&nbsp;ролик, в&nbsp;месяц",
+"t.g1k": "3&nbsp;МЛН ПРОСМОТРОВ, 500&nbsp;ПОДПИСЧИКОВ",
+"t.g2k": "20&nbsp;МЛН ПРОСМОТРОВ, 1&nbsp;000&nbsp;ПОДПИСЧИКОВ",
+"t.c4": "Это арифметика по&nbsp;вашим числам, а&nbsp;не&nbsp;прогноз. Рост вы&nbsp;задаёте сами. Подписчики и&nbsp;проверка канала в&nbsp;расчёт не&nbsp;входят. Стартовые 1&nbsp;300 близки к&nbsp;медиане десятого ролика Shorts у&nbsp;новых каналов: <a href=\"https://vidiq.com/research/youtube-first-10-videos-study/\" target=\"_blank\" rel=\"noopener\">vidIQ, 367&nbsp;тыс. каналов</a>. Пороги для тех, кто подаёт заявку с&nbsp;1&nbsp;февраля 2027&nbsp;года: <a href=\"https://support.google.com/youtube/answer/12843009?hl=ru\" target=\"_blank\" rel=\"noopener\">справка&nbsp;YouTube</a>.",
 "t.k2": "Кому",
 "t.h2b": "Кому нужно",
 "t.for": "Тем, кто хочет вести канал регулярно и&nbsp;не&nbsp;монтировать каждый ролик руками. Нужны Mac, который включён, пока работает бот, Google-аккаунт для канала, бесплатные ключи сервисов и&nbsp;умение вставить команду в&nbsp;терминал. В&nbsp;России для Gemini нужен VPN на&nbsp;этом&nbsp;Mac.",
@@ -202,6 +249,53 @@ if(lang==='ru'){
   d.documentElement.lang='ru';d.title="YTFixer: конвейер YouTube-канала";
 }
 wireCta();
+
+// Калькулятор: месяц = 30 дней, просмотры ролика засчитаны в месяц выхода, окно = 3 последних месяца
+var VIEWS=[500,1000,1300,2000,3000,5000,10000,20000,50000], GOALS=[3e6,20e6], ru=lang==='ru';
+function windows(n,v,g){
+  var m=[],w=[];
+  for(var i=0;i<12;i++){m.push(n*30*v*Math.pow(1+g/100,i));w.push(m[i]+(m[i-1]||0)+(m[i-2]||0))}
+  return w;
+}
+function num(x){return x.toLocaleString(ru?'ru-RU':'en-US')}
+function short(x){
+  var m=x>=1e6,q=m?x/1e6:x/1e3,t=num(+q.toFixed(m&&q<10?1:0));
+  return ru?t+(m?'\u00a0млн':'\u00a0тыс.'):t+(m?'M':'K');
+}
+var el=function(i){return d.getElementById(i)};
+function draw(){
+  var n=+el('c-n').value,v=VIEWS[+el('c-v').value],g=+el('c-g').value,w=windows(n,v,g),peak=w[11];
+  el('o-n').textContent=n;el('o-v').textContent=num(v);el('o-g').textContent=g+(ru?'\u00a0%':'%');
+  el('c-v').setAttribute('aria-valuetext',num(v));el('c-g').setAttribute('aria-valuetext',g+'%');
+  var hit=GOALS.map(function(t){return w.findIndex(function(x){return x>=t})+1});
+  GOALS.forEach(function(t,i){
+    var need=num(Math.ceil(t/(90*n)/100)*100);
+    el('r-'+(i+1)).textContent=hit[i]?(ru?'Месяц ':'Month ')+hit[i]:(ru?'Позже 12 месяцев':'After month 12');
+    el('d-'+(i+1)).textContent=(ru?['Донаты, спонсорство и магазин.','Доля от рекламы.']:['Fan funding and Shopping.','A share of ad revenue.'])[i]+
+      (ru?' При таком темпе нужно в среднем '+need+' просмотров на\u00a0ролик.':' At this pace it takes '+need+' views per video on\u00a0average.');
+  });
+  var W=Math.max(280,el('plot').clientWidth),H=W<500?260:320,L=4,R=W-4,T=26,B=H-26;
+  var top=peak<=3.6e6?4e6:peak<=9e6?10e6:24e6;
+  var X=function(i){return L+14+(R-L-28)*i/11},Y=function(x){return B-(B-T)*x/top};
+  var o='<defs><clipPath id="cp"><rect x="0" y="'+T+'" width="'+W+'" height="'+(B-T+2)+'"/></clipPath></defs>';
+  o+='<line class="ax" x1="'+L+'" x2="'+R+'" y1="'+B+'" y2="'+B+'"/>';
+  for(var i=0;i<12;i++)o+='<text text-anchor="middle" x="'+X(i)+'" y="'+(H-8)+'">'+(i+1)+'</text>';
+  o+='<text x="'+L+'" y="12">'+(ru?'Просмотры за 90 дней, по месяцам':'Views over 90 days, by month')+'</text>';
+  GOALS.forEach(function(t){if(t<top)o+='<line class="th" x1="'+L+'" x2="'+R+'" y1="'+Y(t)+'" y2="'+Y(t)+'"/>'});
+  o+='<polyline class="cv" clip-path="url(#cp)" points="'+w.map(function(x,i){return X(i).toFixed(1)+','+Y(x).toFixed(1)}).join(' ')+'"/>';
+  GOALS.forEach(function(t){if(t<top)o+='<text x="'+L+'" y="'+(Y(t)-7)+'">'+short(t)+'</text>'});
+  // отметки: месяцы порогов, иначе последний месяц
+  var marks=hit.filter(function(h,i){return h&&hit.indexOf(h)===i});if(!marks.length)marks=[12];
+  marks.forEach(function(h){
+    var x=w[h-1],y=Y(Math.min(x,top)),end=h>6;
+    o+='<circle class="dot" r="5" cx="'+X(h-1)+'" cy="'+y+'"/><text class="now" text-anchor="'+(end?'end':'start')+'" x="'+(X(h-1)+(end?-11:11))+'" y="'+(y+(end?-9:16))+'">'+short(x)+'</text>';
+  });
+  var say=(ru?'Просмотры за 90 дней к месяцу 12: ':'Views over 90 days by month 12: ')+short(peak);
+  el('plot').innerHTML='<svg role="img" aria-label="'+say+'" viewBox="0 0 '+W+' '+H+'">'+o+'</svg>';
+}
+['c-n','c-v','c-g'].forEach(function(i){el(i).addEventListener('input',draw)});
+addEventListener('resize',draw);
+draw();
 })();
 </script>
 <script src="/assets/site.js?v=1" defer></script>
