@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Обмер канала: что на самом деле делает ваше соединение</title>
+<meta name="description" content="IP по обе стороны границы, утечки DNS и WebRTC, 30 сервисов, заморозка TCP после 16-20 КБ. Работает в вашем браузере, ничего не сохраняет.">
+<link rel="canonical" href="https://alvovsky.ru/ru/probe/">
+<link rel="alternate" hreflang="en" href="https://alvovsky.ru/probe/">
+<link rel="alternate" hreflang="ru" href="https://alvovsky.ru/ru/probe/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Обмер канала: что на самом деле делает ваше соединение">
+<meta property="og:description" content="IP по обе стороны границы, утечки DNS и WebRTC, 30 сервисов, заморозка TCP после 16-20 КБ. Работает в вашем браузере, ничего не сохраняет.">
+<meta property="og:url" content="https://alvovsky.ru/ru/probe/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://alvovsky.ru/og-image.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{if(localStorage.getItem('alv-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preload" href="/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/martian-mono-cyrillic.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<style>
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:24px}
+button.btn{font:600 16px/1 var(--sans);border:1px solid var(--acc);min-height:44px;cursor:pointer}
+button.btn.ghost{background:none;color:var(--ink);border-color:var(--mute)}
+button.btn.ghost:hover:not(:disabled){border-color:var(--ink)}
+button.btn:disabled{opacity:.4;cursor:default;filter:none}
+#prog{min-height:1.6em;color:var(--mute)}
+.phead .priv{font-size:14.5px}
+.tblock{margin-top:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink)}
+.tblock>div{padding:12px 14px 13px 0;min-width:0}
+.tblock>div+div{padding-left:14px;border-left:1px solid var(--line)}
+.tblock .k{display:block;font:300 12px/1.3 var(--mono);color:var(--mute);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.tblock .v{font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:1000px){.tblock{grid-template-columns:1fr 1fr}.tblock>div,.tblock>div+div{padding:12px 14px 13px 0;border-left:0;border-top:1px solid var(--line)}.tblock>div:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}.tblock>div:first-child,.tblock>div:nth-child(2){border-top:0}.tblock>div:last-child{grid-column:1/-1}}
+.verdict{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--ink);padding:16px 0 20px;min-height:110px}
+.verdict ul{margin:0;padding:0 0 0 18px;max-width:64ch}
+.verdict li{margin:4px 0}
+.verdict ul:empty+.stamp:empty{display:none}
+.stamp{position:absolute;right:clamp(8px,3%,28px);bottom:clamp(12px,14%,28px);font:400 12px/1.15 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);border:2px solid var(--acc);outline:1px solid var(--acc);outline-offset:3px;padding:8px 12px;background:var(--bg);transform:rotate(-6deg);max-width:46%;text-align:center}
+:root[data-theme=light] .stamp{color:#000;background:var(--acc);border-color:#000;outline-color:#000}
+.stamp:empty{display:none}
+.sec .method{color:var(--mute);max-width:58ch}
+.sec .concl{margin:18px 0 0;max-width:68ch;font-size:1.06em;font-weight:500}
+.concl:empty{display:none}
+.tw{margin-top:18px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font:400 12px/1.3 var(--mono);color:var(--mute);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+tbody tr:first-child td{border-top:0}
+tr.g td{font:400 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);background:var(--bg2);border-top:1px solid var(--line);padding:9px 12px 9px 8px}
+td.n{font-family:var(--mono);font-weight:300;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;min-width:9.5em;text-align:center;font:400 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border:1px solid var(--ink);white-space:nowrap}
+.tag.ok{border-color:var(--line);color:var(--mute)}
+.tag.bad{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.tag.warn{border-style:dashed}
+.tag.wait{border-color:var(--line);color:var(--ul)}
+.sm{display:block;font:300 12px/1.4 var(--mono);color:var(--mute);margin-top:3px}
+ul.src{margin:0;padding:0;list-style:none;max-width:72ch}
+ul.src li{padding:12px 0;border-top:1px solid var(--line)}
+ul.src li:first-child{border-top:0;padding-top:0}
+ul.src b{font-weight:600}
+.sec .row .mono{color:var(--mute)}
+@media(max-width:700px){
+ table,tbody,tr,td{display:block}colgroup,thead{display:none}
+ tbody tr{padding:12px 0 14px;border-top:1px solid var(--line)}
+ tbody tr:first-child{border-top:0}
+ tr.g{padding:0}tr.g td{border-top:1px solid var(--line)}
+ td{border:0;padding:2px 0}
+ td:first-child{font-weight:600}
+ td[data-l]::before{content:attr(data-l);display:block;font:300 12px/1.4 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+ .stamp{position:static;display:inline-block;margin-top:16px;max-width:100%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top" data-i18n="skip">К содержимому</a>
+<div class="wrap">
+ <nav class="top">
+  <a class="me" href="/ru/" data-i18n-href="h.home" data-i18n="h.me">Иван Альвовский</a>
+  <div class="links"><a href="/ru/#work" data-i18n-href="h.work" data-i18n="h.workt">Работы</a><a href="/ru/#tools" data-i18n-href="h.tools" data-i18n="h.toolst">Инструменты</a><a href="/ru/probe/" aria-current="page" data-i18n-href="h.self" data-i18n="h.selft">Обмер канала</a><a href="/ru/#contact" data-i18n-href="h.contact" data-i18n="h.contactt">Контакт</a></div>
+  <div class="end"><button id="theme" type="button" data-dark="Dark" data-light="Light">Light</button><span class="lang"><a href="/ru/probe/" data-l="ru">RU</a><a href="/probe/" data-l="en">EN</a></span></div>
+ </nav>
+
+<main id="top">
+ <header class="phead">
+  <p class="kick" data-i18n="kick">Бесплатный инструмент</p>
+  <h1 data-i18n="h1">Обмер канала.</h1>
+  <p data-i18n="sub">Что на самом деле делает ваше соединение. Замер из этого браузера.</p>
+  <p data-i18n="lede">Какой адрес видят российские и зарубежные сайты, куда уходят DNS-запросы, выдаёт ли WebRTC настоящий IP, какие сервисы отвечают и не замерзает ли соединение после 16 КБ. У каждого результата указаны методика и ограничения.</p>
+  <div class="row">
+   <button class="btn" id="run" type="button" data-i18n="b.run">Запустить проверку</button>
+   <button class="btn ghost" id="copy" type="button" disabled="" data-i18n="b.copy">Скопировать отчёт</button>
+   <span class="mono" id="prog" role="status" aria-live="polite"></span>
+  </div>
+  <p class="priv" data-i18n="priv">Всё работает в вашем браузере. Ничего не сохраняется, результаты мне не отправляются. Запросы уходят только к проверочным узлам из таблиц ниже; как любой сайт, они видят ваш IP.</p>
+  <div class="tblock" aria-label="Summary">
+   <div><span class="k" data-i18n="s.ru">Российские сайты видят</span><span class="v" id="s-ru">·</span></div>
+   <div><span class="k" data-i18n="s.int">Зарубежные сайты видят</span><span class="v" id="s-int">·</span></div>
+   <div><span class="k">DNS</span><span class="v" id="s-dns">·</span></div>
+   <div><span class="k">WebRTC</span><span class="v" id="s-rtc">·</span></div>
+   <div><span class="k">TCP 16-20</span><span class="v" id="s-tcp">·</span></div>
+  </div>
+  <div class="verdict"><ul id="findings"></ul><div class="stamp" id="stamp"></div></div>
+ </header>
+ <section class="sec" id="ip">
+  <div class="label"><b data-i18n="k1">Адреса</b></div>
+  <div>
+  <h2 data-i18n="h2.ip">Кто какой адрес видит</h2>
+  <p class="method" data-i18n="m.ip">Один проверочный узел в России (моя функция в Yandex Cloud, регион ru-central1: возвращает только ваш IP и не ведёт журнал) и пять за рубежом. Если российская и зарубежная стороны видят разные адреса, трафик разделён: так работает раздельное туннелирование. Сеть и страна по данным GeoJS, запасной источник ipinfo.io.</p>
+  <div class="tw"><table><colgroup><col style="width:20%"><col style="width:12%"><col style="width:22%"><col></colgroup>
+    <thead><tr><th data-i18n="c.checker">Узел</th><th data-i18n="c.side">Сторона</th><th>IP</th><th data-i18n="c.net">Сеть · страна</th></tr></thead>
+    <tbody id="t-ip"></tbody></table></div>
+  <p class="concl" id="v-ip"></p>
+  </div>
+ </section>
+
+ <section class="sec" id="dns">
+  <div class="label"><b data-i18n="k2">DNS</b></div>
+  <div>
+  <h2 data-i18n="h2.dns">Куда уходят DNS-запросы</h2>
+  <p class="method" data-i18n="m.dns">Браузер открывает три одноразовых случайных поддомена edns.ip-api.com. Его авторитативный сервер записывает, какой резолвер спросил имя, и возвращает ответ. Если резолвер в России, а зарубежный выход нет, провайдер или этот резолвер видит каждый домен, который вы открываете, с VPN или без. Ограничение: видно резолвер для этих тестовых имён; клиенты с правилами DNS по доменам могут разрешать другие имена иначе.</p>
+  <div class="tw"><table><colgroup><col style="width:14%"><col style="width:30%"><col></colgroup>
+    <thead><tr><th data-i18n="c.try">Запрос</th><th data-i18n="c.res">Резолвер</th><th data-i18n="c.net">Сеть · страна</th></tr></thead>
+    <tbody id="t-dns"></tbody></table></div>
+  <p class="concl" id="v-dns"></p>
+  </div>
+ </section>
+
+ <section class="sec" id="webrtc">
+  <div class="label"><b data-i18n="k3">WebRTC</b></div>
+  <div>
+  <h2 data-i18n="h2.rtc">Что выдаёт WebRTC</h2>
+  <p class="method" data-i18n="m.rtc">Страница открывает WebRTC-соединение без собеседника и спрашивает у публичных STUN-серверов (Google, Cloudflare) свой адрес по UDP, ровно так, как это может незаметно сделать любой сайт. Публичный адрес (srflx), отличный от выхода VPN, это утечка: сайт узнаёт ваш настоящий IP. Локальные адреса браузер обычно прячет за случайными именами .local.</p>
+  <div class="tw"><table><colgroup><col style="width:22%"><col style="width:34%"><col style="width:12%"><col></colgroup>
+    <thead><tr><th data-i18n="c.cand">Кандидат</th><th data-i18n="c.addr">Адрес</th><th data-i18n="c.proto">Протокол</th><th data-i18n="c.net">Сеть · страна</th></tr></thead>
+    <tbody id="t-rtc"></tbody></table></div>
+  <p class="concl" id="v-rtc"></p>
+  </div>
+ </section>
+
+ <section class="sec" id="services">
+  <div class="label"><b data-i18n="k4">Сервисы</b></div>
+  <div>
+  <h2 data-i18n="h2.svc">Какие сервисы отвечают</h2>
+  <p class="method" data-i18n="m.svc">К каждому сервису браузер открывает HTTPS на основной домен. Если сервис стоит за Cloudflare, его /cdn-cgi/trace показывает адрес и страну, которые видит именно этот сервис, поэтому маршрутизация по доменам становится видна. В остальных случаях браузер получает непрозрачный ответ: он отличает «отвечает», «отказ» (сброс, сбой TLS или DNS) и «нет ответа» (чёрная дыра или заморозка), но не видит страницу HTTP 403 с гео-блоком.</p>
+  <div class="tw"><table><colgroup><col style="width:26%"><col style="width:22%"><col></colgroup>
+    <thead><tr><th data-i18n="c.svc">Сервис</th><th data-i18n="c.st">Статус</th><th data-i18n="c.seen">Видит вас как</th></tr></thead>
+    <tbody id="t-svc"></tbody></table></div>
+  <p class="concl" id="v-svc"></p>
+  </div>
+ </section>
+
+ <section class="sec" id="tcp">
+  <div class="label"><b data-i18n="k5">TCP 16-20</b></div>
+  <div>
+  <h2 data-i18n="h2.tcp">Замерзает ли соединение после 16 КБ</h2>
+  <p class="method" data-i18n="m.tcp">Известное поведение фильтрации ТСПУ в российских сетях: соединения с частью зарубежных хостингов не блокируются сразу, а замирают, когда прошло около 16-20 КБ. Тест сначала проверяет, что узел отвечает, затем отправляет 64 КБ одним POST; если маленький запрос прошёл, а большой завис, заморозка обнаружена. Второй метод отправляет около 64 КБ серией длинных адресов. Методика и список узлов: hyperion-cs/dpi-checkers (Apache 2.0). Тест измеряет маршрут, которым реально ходит ваш браузер: при полном туннеле проверяется путь через VPN, а не провайдер.</p>
+  <div class="row"><button class="btn" id="run-tcp" type="button" data-i18n="b.tcp">Запустить тест TCP</button><span class="mono mute" data-i18n="tcp.note">36 узлов, отправка около 2,5 МБ, до 40 секунд</span></div>
+  <div class="tw"><table><colgroup><col style="width:20%"><col style="width:28%"><col style="width:22%"><col></colgroup>
+    <thead><tr><th data-i18n="c.node">Узел</th><th data-i18n="c.prov">Провайдер · хост</th><th data-i18n="c.alive">Отвечает</th><th data-i18n="c.frz">Заморозка</th></tr></thead>
+    <tbody id="t-tcp"></tbody></table></div>
+  <p class="concl" id="v-tcp"></p>
+  </div>
+ </section>
+
+ <section class="sec" id="about">
+  <div class="label"><b data-i18n="k6">Методика</b></div>
+  <div>
+  <h2 data-i18n="h2.ab">Методика, приватность, источники</h2>
+  <ul class="src">
+    <li data-i18n="a.priv"><b>Приватность.</b> Все проверки идут в вашем браузере. На странице нет аналитики, cookies и своего сервера, кроме российского узла. Результаты остаются на вашем экране, пока вы их не скопируете.</li>
+    <li data-i18n="a.ru"><b>Российский узел.</b> Функция Yandex Cloud из десяти строк: отвечает IP, с которого пришёл запрос. Журналирование для неё выключено.</li>
+    <li data-i18n="a.src"><b>Источники.</b> IP: Cloudflare trace, ipify, GeoJS, ipinfo.io. DNS: EDNS от ip-api.com. WebRTC: STUN Google и Cloudflare. TCP 16-20: методика и список узлов из <a href="https://github.com/hyperion-cs/dpi-checkers">hyperion-cs/dpi-checkers</a> по лицензии Apache 2.0, адаптировано.</li>
+    <li data-i18n="a.lim"><b>Что браузер измерить не может.</b> Traceroute и ICMP, QUIC и UDP на произвольные порты, точную причину обрыва, HTTP-коды ответов зарубежных сайтов. Для этого нужен локальный инструмент.</li>
+  </ul>
+  </div>
+ </section>
+</main>
+
+ <footer class="bot">
+  <span data-i18n="f.who">Иван Альвовский, 2026</span><span class="sp"></span>
+  <a href="/ru/analystfixer/" data-i18n-href="h.af">AnalystFixer</a><a href="/ru/tokenfixer/" data-i18n-href="h.tok">TokenFixer</a><a href="/privacyfixer/" hreflang="ru">PrivacyFixer</a><a href="https://www.linkedin.com/in/ialvovsky">LinkedIn</a><a href="mailto:i@alvovsky.ru">i@alvovsky.ru</a>
+ </footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var d=document;
+var lang=(/^\/ru\//.test(location.pathname)||/[?&]lang=ru/.test(location.search))?'ru':'en';
+var RU={
+ "h.home":"/ru/","h.me":"Иван Альвовский","h.work":"/ru/#work","h.workt":"Работы","h.tools":"/ru/#tools","h.toolst":"Инструменты","h.self":"/ru/probe/","h.selft":"Обмер канала","h.contact":"/ru/#contact","h.contactt":"Контакт","h.af":"/ru/analystfixer/","h.tok":"/ru/tokenfixer/","kick":"Бесплатный инструмент",
+ "h1":"Обмер канала.",
+ "sub":"Что на самом деле делает ваше соединение. Замер из этого браузера.",
+ "lede":"Какой адрес видят российские и зарубежные сайты, куда уходят DNS-запросы, выдаёт ли WebRTC настоящий IP, какие сервисы отвечают и не замерзает ли соединение после 16 КБ. У каждого результата указаны методика и ограничения.",
+ "b.run":"Запустить проверку","b.copy":"Скопировать отчёт","b.tcp":"Запустить тест TCP",
+ "priv":"Всё работает в вашем браузере. Ничего не сохраняется, результаты мне не отправляются. Запросы уходят только к проверочным узлам из таблиц ниже; как любой сайт, они видят ваш IP.",
+ "s.ru":"Российские сайты видят","s.int":"Зарубежные сайты видят",
+ "skip":"К содержимому","k1":"Адреса","h2.ip":"Кто какой адрес видит",
+ "m.ip":"Один проверочный узел в России (моя функция в Yandex Cloud, регион ru-central1: возвращает только ваш IP и не ведёт журнал) и пять за рубежом. Если российская и зарубежная стороны видят разные адреса, трафик разделён: так работает раздельное туннелирование. Сеть и страна по данным GeoJS, запасной источник ipinfo.io.",
+ "c.checker":"Узел","c.side":"Сторона","c.net":"Сеть · страна",
+ "k2":"DNS","h2.dns":"Куда уходят DNS-запросы",
+ "m.dns":"Браузер открывает три одноразовых случайных поддомена edns.ip-api.com. Его авторитативный сервер записывает, какой резолвер спросил имя, и возвращает ответ. Если резолвер в России, а зарубежный выход нет, провайдер или этот резолвер видит каждый домен, который вы открываете, с VPN или без. Ограничение: видно резолвер для этих тестовых имён; клиенты с правилами DNS по доменам могут разрешать другие имена иначе.",
+ "c.try":"Запрос","c.res":"Резолвер",
+ "k3":"WebRTC","h2.rtc":"Что выдаёт WebRTC",
+ "m.rtc":"Страница открывает WebRTC-соединение без собеседника и спрашивает у публичных STUN-серверов (Google, Cloudflare) свой адрес по UDP, ровно так, как это может незаметно сделать любой сайт. Публичный адрес (srflx), отличный от выхода VPN, это утечка: сайт узнаёт ваш настоящий IP. Локальные адреса браузер обычно прячет за случайными именами .local.",
+ "c.cand":"Кандидат","c.addr":"Адрес","c.proto":"Протокол",
+ "k4":"Сервисы","h2.svc":"Какие сервисы отвечают",
+ "m.svc":"К каждому сервису браузер открывает HTTPS на основной домен. Если сервис стоит за Cloudflare, его /cdn-cgi/trace показывает адрес и страну, которые видит именно этот сервис, поэтому маршрутизация по доменам становится видна. В остальных случаях браузер получает непрозрачный ответ: он отличает «отвечает», «отказ» (сброс, сбой TLS или DNS) и «нет ответа» (чёрная дыра или заморозка), но не видит страницу HTTP 403 с гео-блоком.",
+ "c.svc":"Сервис","c.st":"Статус","c.seen":"Видит вас как",
+ "k5":"TCP 16-20","h2.tcp":"Замерзает ли соединение после 16 КБ",
+ "m.tcp":"Известное поведение фильтрации ТСПУ в российских сетях: соединения с частью зарубежных хостингов не блокируются сразу, а замирают, когда прошло около 16-20 КБ. Тест сначала проверяет, что узел отвечает, затем отправляет 64 КБ одним POST; если маленький запрос прошёл, а большой завис, заморозка обнаружена. Второй метод отправляет около 64 КБ серией длинных адресов. Методика и список узлов: hyperion-cs/dpi-checkers (Apache 2.0). Тест измеряет маршрут, которым реально ходит ваш браузер: при полном туннеле проверяется путь через VPN, а не провайдер.",
+ "tcp.note":"36 узлов, отправка около 2,5 МБ, до 40 секунд",
+ "c.node":"Узел","c.prov":"Провайдер · хост","c.alive":"Отвечает","c.frz":"Заморозка",
+ "k6":"Методика","h2.ab":"Методика, приватность, источники",
+ "a.priv":"<b>Приватность.</b> Все проверки идут в вашем браузере. На странице нет аналитики, cookies и своего сервера, кроме российского узла. Результаты остаются на вашем экране, пока вы их не скопируете.",
+ "a.ru":"<b>Российский узел.</b> Функция Yandex Cloud из десяти строк: отвечает IP, с которого пришёл запрос. Журналирование для неё выключено.",
+ "a.src":"<b>Источники.</b> IP: Cloudflare trace, ipify, GeoJS, ipinfo.io. DNS: EDNS от ip-api.com. WebRTC: STUN Google и Cloudflare. TCP 16-20: методика и список узлов из <a href=\"https://github.com/hyperion-cs/dpi-checkers\">hyperion-cs/dpi-checkers</a> по лицензии Apache 2.0, адаптировано.",
+ "a.lim":"<b>Что браузер измерить не может.</b> Traceroute и ICMP, QUIC и UDP на произвольные порты, точную причину обрыва, HTTP-коды ответов зарубежных сайтов. Для этого нужен локальный инструмент.",
+ "f.who":"Иван Альвовский, 2026"
+};
+var L=function(en,ru){return lang==='ru'?ru:en};
+function applyLang(){
+  if(lang==='ru'){
+    [].forEach.call(d.querySelectorAll('[data-i18n]'),function(n){var k=n.getAttribute('data-i18n');if(RU[k]!=null)n.innerHTML=RU[k]});
+    [].forEach.call(d.querySelectorAll('[data-i18n-href]'),function(n){var k=n.getAttribute('data-i18n-href');if(RU[k])n.setAttribute('href',RU[k])});
+    d.documentElement.lang='ru';d.title='Обмер канала: что на самом деле делает ваше соединение';
+  }
+  [].forEach.call(d.querySelectorAll('.lang a'),function(a){a.hidden=a.dataset.l===lang});
+  var tb=d.getElementById('theme');if(lang==='ru'){tb.dataset.dark='Тёмная';tb.dataset.light='Светлая'}
+  // typography: short words bound forward, no single-word last line
+  var SHORT=/(^|[\s(«"])(в|и|с|к|о|у|а|я|на|по|до|из|не|за|от|об|во|со|ни|но|же|a|an|the|to|of|in|on|at|by|for|and|or|is|it)\s+/gi;
+  [].forEach.call(d.querySelectorAll('h1,h2,p,li'),function(el){
+    var w=d.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),t,list=[];while((t=w.nextNode()))list.push(t);
+    list.forEach(function(t){t.nodeValue=t.nodeValue.replace(SHORT,function(m,a,b){return a+b+' '}).replace(SHORT,function(m,a,b){return a+b+' '})});
+    for(var i=list.length-1;i>=0;i--){var v=list[i].nodeValue.replace(/\s+$/,''),j=v.lastIndexOf(' ');if(j>0){list[i].nodeValue=v.slice(0,j)+' '+v.slice(j+1);break}if(/\S/.test(v))break}
+  });
+}
+applyLang();
+
+var $=function(id){return d.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var now=function(){return performance.now()};
+var ECHO='https://functions.yandexcloud.net/d4edcherkrop309a65pm';
+var T=12000;
+var REG;try{REG=new Intl.DisplayNames([lang],{type:'region'})}catch(e){}
+var cn=function(cc){try{return cc?REG.of(cc):''}catch(e){return cc||''}};
+function tf(url,o,ms){var c=new AbortController(),id=setTimeout(function(){c.abort()},ms||T);
+  o=Object.assign({cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'},o||{});o.signal=c.signal;
+  return fetch(url,o).finally(function(){clearTimeout(id)})}
+var trace=function(t){var o={};t.trim().split('\n').forEach(function(l){var i=l.indexOf('=');if(i>0)o[l.slice(0,i)]=l.slice(i+1)});return o};
+var tag=function(cls,txt){return '<span class="tag '+cls+'">'+esc(txt)+'</span>'};
+var row=function(cells,labels){return '<tr>'+cells.map(function(c,i){return '<td'+(i&&labels&&labels[i]?' data-l="'+esc(labels[i])+'"':'')+'>'+c+'</td>'}).join('')+'</tr>'};
+var heads=function(id){return [].map.call(d.getElementById(id).closest('table').querySelectorAll('thead th'),function(th){return th.textContent})};
+
+// network + country per IP: geojs.io, fallback ipinfo.io (both CORS open, no key)
+var geo={};
+function info(ip){
+  if(!ip)return Promise.resolve({});
+  if(!geo[ip])geo[ip]=tf('https://get.geojs.io/v1/ip/geo/'+encodeURIComponent(ip)+'.json',{},8000).then(function(r){return r.json()})
+    .then(function(j){if(!j.country_code)throw 0;return{cc:j.country_code,asn:j.asn,org:j.organization_name||''}})
+    .catch(function(){return tf('https://ipinfo.io/'+encodeURIComponent(ip)+'/json',{},8000).then(function(r){return r.json()})
+      .then(function(j){var m=(j.org||'').match(/^AS(\d+)\s*(.*)$/);return{cc:j.country||'',asn:m?m[1]:'',org:m?m[2]:(j.org||'')}})})
+    .catch(function(){return{}});
+  return geo[ip];
+}
+var netTxt=function(g){return g&&(g.asn||g.cc)?(g.asn?esc('AS'+g.asn+' '+g.org):'')+(g.cc?'<span class="sm">'+esc(cn(g.cc))+'</span>':''):'<span class="mute">·</span>'};
+
+var S={}; // results for verdicts and report
+var REP=[];
+
+/* 01 IP */
+var IPC=[
+  {n:'Yandex Cloud',ru:1,u:ECHO,p:function(t){return JSON.parse(t).ip}},
+  {n:'Cloudflare 1.1.1.1',u:'https://1.1.1.1/cdn-cgi/trace',p:function(t){return trace(t).ip}},
+  {n:'ipify',u:'https://api.ipify.org?format=json',p:function(t){return JSON.parse(t).ip}},
+  {n:'GeoJS',u:'https://get.geojs.io/v1/ip.json',p:function(t){return JSON.parse(t).ip}},
+  {n:'ipinfo.io',u:'https://ipinfo.io/json',p:function(t){return JSON.parse(t).ip}},
+  {n:'ipify IPv6',v6:1,u:'https://api64.ipify.org?format=json',p:function(t){return JSON.parse(t).ip}}
+];
+async function runIP(){
+  var lb=heads('t-ip'),tb=$('t-ip');
+  tb.innerHTML=IPC.map(function(c,i){return row([esc(c.n),esc(c.ru?L('Russia','Россия'):L('Abroad','Зарубеж')),'<span id="ip'+i+'">'+tag('wait',L('waiting','ждём'))+'</span>','<span id="ipn'+i+'"></span>'],lb)}).join('');
+  var res=await Promise.all(IPC.map(async function(c,i){
+    var t0=now();
+    try{var ip=c.p(await (await tf(c.u)).text());var ms=Math.round(now()-t0);
+      $('ip'+i).innerHTML='<span class="n">'+esc(ip)+'</span><span class="sm">'+ms+' '+L('ms','мс')+'</span>';
+      var g=await info(ip);$('ipn'+i).innerHTML=netTxt(g);return{c:c,ip:ip,g:g}}
+    catch(e){$('ip'+i).innerHTML=tag('warn',e.name==='AbortError'?L('no answer','нет ответа'):L('refused','отказ'));return{c:c}}
+  }));
+  var ru=res[0],ints=res.filter(function(r){return !r.c.ru&&!r.c.v6&&r.ip}),v6=res[5];
+  var F=[];ints.forEach(function(r){if(F.indexOf(r.ip)<0)F.push(r.ip)});
+  var ig=ints[0]&&ints[0].g||{};
+  S.ru=ru.ip?{ip:ru.ip,cc:(ru.g||{}).cc}:null;S.int=F.length?{ips:F,cc:ig.cc}:null;
+  $('s-ru').innerHTML=ru.ip?esc(ru.ip)+'<span class="sm">'+esc(cn((ru.g||{}).cc))+'</span>':L('no answer','нет ответа');
+  $('s-int').innerHTML=F.length?esc(F[0])+'<span class="sm">'+esc(cn(ig.cc))+'</span>':L('no answer','нет ответа');
+  var v=[],bad=0;
+  if(!ru.ip)v.push(L('The Russian checker did not answer, so a split tunnel cannot be judged.','Российский узел не ответил, раздельное туннелирование оценить нельзя.'));
+  if(!F.length)v.push(L('No foreign checker answered: there is no route abroad right now.','Ни один зарубежный узел не ответил: маршрута за рубеж сейчас нет.'));
+  if(ru.ip&&F.length){
+    var rc=(ru.g||{}).cc,fc=ig.cc;
+    if(F.indexOf(ru.ip)>=0)v.push(rc==='RU'?L('No tunnel: Russian and foreign sites both see your Russian address.','Туннеля нет: и российские, и зарубежные сайты видят ваш российский адрес.')
+      :L('Full tunnel: Russian sites also see the foreign exit '+ru.ip+'. Banks and Gosuslugi may refuse such addresses.','Полный туннель: российские сайты тоже видят зарубежный выход '+ru.ip+'. Банки и Госуслуги могут отказывать таким адресам.'));
+    else if(rc==='RU'&&fc&&fc!=='RU')v.push(L('Split tunnel: Russian sites see your Russian address, foreign sites see the exit in '+cn(fc)+'.','Раздельное туннелирование: российские сайты видят ваш российский адрес, зарубежные видят выход в стране «'+cn(fc)+'».'));
+    else v.push(L('Russian and foreign sites see different addresses: '+ru.ip+' and '+F[0]+'.','Российские и зарубежные сайты видят разные адреса: '+ru.ip+' и '+F[0]+'.'));
+  }
+  if(F.length>1)v.push(L('Foreign checkers see '+F.length+' different addresses: several exits (load balancing or per-domain routing).','Зарубежные узлы видят '+F.length+' разных адреса: выходов несколько (балансировка или маршруты по доменам).'));
+  if(v6.ip&&v6.ip.indexOf(':')>0){var g6=v6.g||{};S.v6=v6.ip;
+    if(g6.cc&&ig.cc&&g6.cc!==ig.cc){bad=1;v.push(L('IPv6 goes another way: '+v6.ip+' ('+cn(g6.cc)+'). Sites reachable over IPv6 see this address, past the tunnel.','IPv6 идёт другим путём: '+v6.ip+' ('+cn(g6.cc)+'). Сайты, доступные по IPv6, видят этот адрес в обход туннеля.'))}
+    else v.push(L('IPv6 works and exits the same way as IPv4.','IPv6 работает и выходит тем же путём, что IPv4.'))}
+  else v.push(L('No IPv6 on this connection: nothing to leak there.','IPv6 на этом соединении нет: утекать по нему нечему.'));
+  $('v-ip').textContent=v.join(' ');S.ipBad=bad;
+  REP.push('IP: RU '+(ru.ip||'-')+' ('+((ru.g||{}).cc||'?')+'), INT '+(F.join(', ')||'-')+' ('+(ig.cc||'?')+')'+(S.v6?', IPv6 '+S.v6:''),'  '+v.join(' '));
+}
+
+/* 02 DNS */
+async function runDNS(){
+  var lb=heads('t-dns'),tb=$('t-dns'),out=[];
+  tb.innerHTML=[1,2,3].map(function(i){return row([String(i),'<span id="dn'+i+'">'+tag('wait',L('waiting','ждём'))+'</span>','<span id="dg'+i+'"></span>'],lb)}).join('');
+  for(var i=1;i<=3;i++){
+    try{var j=await (await tf('https://edns.ip-api.com/json',{},9000)).json(),r=j.dns||{};var g=await info(r.ip);
+      $('dn'+i).innerHTML='<span class="n">'+esc(r.ip)+'</span>';$('dg'+i).innerHTML=g.cc?netTxt(g):esc(r.geo);out.push({ip:r.ip,cc:g.cc,org:g.org||r.geo})}
+    catch(e){$('dn'+i).innerHTML=tag('warn',L('no answer','нет ответа'))}
+  }
+  var ic=S.int&&S.int.cc,ruRes=out.filter(function(r){return r.cc==='RU'}),v,s;
+  if(!out.length){v=L('The DNS test server did not answer; the check is not possible from here.','Тестовый DNS-сервер не ответил, проверка отсюда невозможна.');s=L('no data','нет данных')}
+  else if(ruRes.length&&ic&&ic!=='RU'){S.dnsBad=1;v=L('DNS leak: test names were resolved by a Russian resolver ('+ruRes[0].ip+', '+ruRes[0].org+') while your exit is abroad. That resolver and your ISP see which sites you open.','Утечка DNS: тестовые имена разрешил российский резолвер ('+ruRes[0].ip+', '+ruRes[0].org+'), хотя выход за рубежом. Этот резолвер и провайдер видят, какие сайты вы открываете.');s=tag('bad',L('leak','утечка'))}
+  else if(ruRes.length){v=L('Russian resolver, as expected without a tunnel.','Российский резолвер, как и положено без туннеля.');s=L('Russian','российский')}
+  else{var cs=out.map(function(r){return cn(r.cc)}).filter(Boolean).filter(function(x,i,a){return a.indexOf(x)===i}).join(', ');v=L('No DNS leak: resolvers are outside Russia','Утечки DNS нет: резолверы за пределами России')+(cs?' ('+cs+').':'.');s=L('no leak','утечки нет')}
+  $('v-dns').textContent=v;$('s-dns').innerHTML=s;
+  REP.push('DNS: '+(out.map(function(r){return r.ip+' '+(r.cc||'?')}).join(', ')||'-'),'  '+v);
+}
+
+/* 03 WebRTC */
+async function gather(){
+  if(!window.RTCPeerConnection)return null;
+  var pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]}),c=[];
+  pc.onicecandidate=function(e){var s=e.candidate&&e.candidate.candidate,m=s&&s.match(/ (udp|tcp) \d+ (\S+) \d+ typ (\w+)/i);if(m)c.push({proto:m[1].toLowerCase(),addr:m[2],type:m[3]})};
+  pc.createDataChannel('probe');
+  await pc.setLocalDescription(await pc.createOffer());
+  await new Promise(function(r){var id=setTimeout(r,7000);pc.onicegatheringstatechange=function(){if(pc.iceGatheringState==='complete'){clearTimeout(id);r()}}});
+  pc.close();
+  var seen={};return c.filter(function(x){var k=x.type+x.addr+x.proto;if(seen[k])return 0;return seen[k]=1});
+}
+var PRIV=/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|f[cd]|fe80)/i;
+async function runRTC(){
+  var lb=heads('t-rtc'),tb=$('t-rtc'),c;
+  tb.innerHTML=row([tag('wait',L('gathering','собираем')),'','',''],lb);
+  try{c=await gather()}catch(e){c=null}
+  var v,s,F=S.int?S.int.ips:[],ic=S.int&&S.int.cc,ruip=S.ru&&S.ru.ip;
+  if(c===null){tb.innerHTML=row([L('WebRTC off','WebRTC выключен'),'','',''],lb);v=L('WebRTC is disabled in this browser: nothing to leak.','WebRTC в этом браузере выключен: утекать нечему.');s=L('off','выключен')}
+  else{
+    var rows=[],leak=[],other=[],pub=[],local=0;
+    for(var i=0;i<c.length;i++){var x=c[i],g={},note='';
+      if(x.type==='host'){if(/\.local$/i.test(x.addr))note=L('hidden by the browser (mDNS)','скрыт браузером (mDNS)');else if(PRIV.test(x.addr)){local=1;note=L('local network address visible','виден адрес локальной сети')}}
+      else{g=await info(x.addr);pub.push(x.addr);
+        if((ruip&&x.addr===ruip&&F.indexOf(x.addr)<0)||(g.cc==='RU'&&ic&&ic!=='RU'))leak.push(x.addr+(g.cc?' ('+cn(g.cc)+')':''));
+        else if(F.indexOf(x.addr)<0)other.push(x.addr)}
+      rows.push(row([esc(x.type),'<span class="n">'+esc(x.addr)+'</span>',esc(x.proto),x.type==='host'?esc(note):netTxt(g)],lb))}
+    tb.innerHTML=rows.join('')||row([L('no candidates','кандидатов нет'),'','',''],lb);
+    if(leak.length){S.rtcBad=1;v=L('WebRTC leak: any site can learn '+leak.join(', ')+', which differs from your VPN exit.','Утечка WebRTC: любой сайт может узнать '+leak.join(', ')+', а это не ваш выход VPN.');s=tag('bad',L('leak','утечка'))}
+    else if(!pub.length){v=L('No public address through STUN: UDP to STUN servers does not pass. Nothing leaks, but voice and video calls in the browser may fail.','Публичного адреса через STUN нет: UDP до STUN-серверов не проходит. Ничего не утекает, но звонки в браузере могут не работать.');s=L('UDP closed','UDP закрыт')}
+    else if(other.length){v=L('STUN sees '+other.join(', ')+', not the same as other exits: UDP takes another route, but not a Russian one.','STUN видит '+other.join(', ')+', не как остальные выходы: UDP идёт другим маршрутом, но не российским.');s=L('other route','другой маршрут')}
+    else{v=L('No WebRTC leak: STUN sees the same address as foreign sites.','Утечки WebRTC нет: STUN видит тот же адрес, что и зарубежные сайты.');s=L('no leak','утечки нет')}
+    if(local)v+=' '+L('The browser also exposes your local network address.','Браузер также показывает адрес вашей локальной сети.');
+  }
+  $('v-rtc').textContent=v;$('s-rtc').innerHTML=s;
+  REP.push('WebRTC: '+(c?c.filter(function(x){return x.type!=='host'}).map(function(x){return x.type+' '+x.addr}).join(', ')||'-':'off'),'  '+v);
+}
+
+/* 04 Services: [name, host, has Cloudflare trace, AI with country rules, certificate from Russian Trusted CA] */
+var NOAI=['RU','BY','CN','HK','MO','IR','KP','SY','CU'];
+var SV=[
+ [['AI','ИИ'],[['Claude','claude.ai',1,1],['ChatGPT','chatgpt.com',1,1],['Gemini','gemini.google.com'],['Grok','grok.com',1],['Perplexity','www.perplexity.ai',1],['Copilot','copilot.microsoft.com',1],['Mistral','chat.mistral.ai',1]]],
+ [['Video, social, messengers','Видео, соцсети, мессенджеры'],[['YouTube','www.youtube.com'],[L('YouTube video servers','YouTube, видеосерверы'),'redirector.googlevideo.com'],['X','x.com',1],['LinkedIn','www.linkedin.com',1],['Discord','discord.com'],['Telegram Web','web.telegram.org'],['WhatsApp Web','web.whatsapp.com'],['Signal','signal.org',1]]],
+ [['Streaming and work','Стриминг и работа'],[['Spotify','open.spotify.com'],['Netflix','www.netflix.com'],['Twitch','www.twitch.tv'],['GitHub','github.com'],['Notion','www.notion.so',1],['Canva','www.canva.com',1],['Medium','medium.com',1],['Patreon','www.patreon.com',1]]],
+ [['Russian services','Российские сервисы'],[['Gosuslugi','www.gosuslugi.ru'],['Sber','online.sberbank.ru',0,0,1],['Yandex','ya.ru'],['VK','vk.com']]]
+];
+async function probeSvc(h,tr){
+  var t0=now();
+  if(tr){try{var t=trace(await (await tf('https://'+h+'/cdn-cgi/trace')).text());return{s:'ok',ms:now()-t0,ip:t.ip,cc:t.loc}}
+    catch(e){if(e.name==='AbortError')return{s:'to'}}}
+  t0=now();
+  try{await tf('https://'+h+'/',{method:'HEAD',mode:'no-cors',redirect:'follow'});return{s:'ok',ms:now()-t0}}
+  catch(e){return{s:e.name==='AbortError'?'to':'err',ms:now()-t0}}
+}
+async function runSvc(){
+  var lb=heads('t-svc'),tb=$('t-svc'),h='',list=[],k=0;
+  SV.forEach(function(g){h+='<tr class="g"><td colspan="3">'+esc(L(g[0][0],g[0][1]))+'</td></tr>';
+    g[1].forEach(function(x){list.push(x);h+=row([esc(x[0])+'<span class="sm">'+esc(x[1])+'</span>','<span id="sv'+k+'">'+tag('wait',L('waiting','ждём'))+'</span>','<span id="sw'+k+'"></span>'],lb);k++})});
+  tb.innerHTML=h;
+  var F=S.int?S.int.ips:[],ok=0,fail=[],geoNo=[],route=[],ruca=[];
+  for(var i=0;i<list.length;i+=8){
+    await Promise.all(list.slice(i,i+8).map(async function(x,j){var n=i+j,r=await probeSvc(x[1],x[2]);
+      $('sv'+n).innerHTML=r.s==='ok'?tag('ok',L('responds','отвечает'))+'<span class="sm">'+Math.round(r.ms)+' '+L('ms','мс')+'</span>':tag('bad',r.s==='to'?L('no answer','нет ответа'):L('refused','отказ'));
+      if(r.s==='ok')ok++;else if(r.s==='err'&&x[4])ruca.push(x[0]);else fail.push(x[0]);
+      var w='';
+      if(r.s==='err'&&x[4])w='<span class="sm">'+L('certificate of the Russian Trusted CA (Ministry of Digital Development); this browser does not trust it','сертификат Russian Trusted CA (Минцифры); этот браузер ему не доверяет')+'</span>';
+      if(r.ip){w='<span class="n">'+esc(r.ip)+'</span> · '+esc(cn(r.cc));
+        if(x[3]&&NOAI.indexOf(r.cc)>=0){w+=' '+tag('bad',L('region not served','регион не обслуживается'));geoNo.push(x[0])}
+        else if(F.length&&F.indexOf(r.ip)<0){w+='<span class="sm">'+L('another route than other foreign sites','другой маршрут, чем у остальных зарубежных')+'</span>';route.push(x[0])}}
+      else if(r.s==='ok')w='<span class="mute">'+L('the service does not expose it','сервис это не показывает')+'</span>';
+      $('sw'+n).innerHTML=w}));
+  }
+  var v=L(ok+' of '+list.length+' services respond.',ok+' из '+list.length+' сервисов отвечают.');
+  if(fail.length)v+=' '+L('Not reachable: ','Недоступны: ')+fail.join(', ')+'.';
+  if(ruca.length)v+=' '+L('Rejected by the browser because of a Russian Trusted CA certificate: ','Отклонены браузером из-за сертификата Russian Trusted CA: ')+ruca.join(', ')+'. '+L('That is a property of the browser, not of your line.','Это свойство браузера, а не вашего канала.');
+  if(geoNo.length)v+=' '+L('Region not served by: ','Регион не обслуживают: ')+geoNo.join(', ')+'.';
+  if(route.length)v+=' '+L('Through a different exit: ','Через другой выход: ')+route.join(', ')+'.';
+  $('v-svc').textContent=v;S.svcFail=fail.length;S.geoNo=geoNo.length;
+  REP.push('Services: '+v);
+}
+
+/* 05 TCP 16-20, adapted from hyperion-cs/dpi-checkers (Apache-2.0), ru/tcp-16-20/main.js + suite.v2.json @ bb38d7a */
+var SUITE=[["US.GH-HPRN","GitHub Pages","hyperion-cs.github.io"],["PL.AKM-01","Akamai","www.mobil.com.se"],["SE.AKM-01","Akamai","cdn.apple-mapkit.com"],["DE.AWS-01","AWS","amplifon.com"],["US.AWS-01","AWS","optout.aboutads.info"],["US.CDN77-01","CDN77","cdn.eso.org"],["CA.CF-01","Cloudflare","go.coveo.com"],["CA.CF-02","Cloudflare","justice.gov"],["US.CF-01","Cloudflare","img.wzstats.gg"],["US.CF-02","Cloudflare","esm.sh"],["FR.CNTB-01","Contabo","antoniotartaglia.it"],["FR.CNTB-02","Contabo","status.moow.info"],["DE.DO-01","DigitalOcean","ui-arts.com"],["UK.DO-01","DigitalOcean","app.thecuriositylibrary.com"],["UK.DO-02","DigitalOcean","admin.survey54.com"],["CA.FST-01","Fastly","ssl.p.jwpcdn.com"],["US.FST-01","Fastly","www.jetblue.com"],["US.FTBVM-01","FT/BuyVM","buyvm.net"],["US.FTBVM-02","FT/BuyVM","dmvideo.download"],["LU.GCORE-01","Gcore","gcore.com"],["US.GC-01","Google Cloud","api.usercentrics.eu"],["US.GC-02","Google Cloud","widgets.reputation.com"],["DE.HE-01","Hetzner","king.hr"],["DE.HE-02","Hetzner","mail.server.apaone.com"],["FI.HE-01","Hetzner","nioges.com"],["FI.HE-02","Hetzner","5fd8bdae.nip.io"],["FI.HE-03","Hetzner","net4u.de"],["US.MBCOM-01","Melbicom","elecane.com"],["NL.MS-01","Microsoft/Azure","store.takeda.com"],["ES.OR-01","Oracle","sh00065.hostgator.com"],["SG.OR-01","Oracle","ged.com.sg"],["FR.OVH-01","OVH","www.adwin.fr"],["FR.OVH-02","OVH","www.emca.be"],["NL.SW-01","Scaleway","www.velivole.fr"],["DE.VLTR-01","Vultr","askit-app.de"],["US.VLTR-01","Vultr","us.rudder.qntmnet.com"]];
+var THR=65536,URIX=7168,TT=15000;
+function rnd(n){var a=new Uint8Array(n);for(var o=0;o<n;o+=65536)crypto.getRandomValues(a.subarray(o,Math.min(o+65536,n)));return a}
+function rstr(n){var c='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',s='',b=rnd(n);for(var i=0;i<n;i++)s+=c[b[i]%62];return s}
+function nc(h,m,q,body,sig){return fetch('https://'+h+'/?t='+Math.random()+(q||''),{method:m,body:body,mode:'no-cors',credentials:'omit',cache:'no-store',referrer:'',redirect:'follow',keepalive:false,signal:sig})}
+async function push(alive,fn){var c=new AbortController(),id=setTimeout(function(){c.abort()},TT);
+  try{await fn(c.signal);return'no'}catch(e){return e.name==='AbortError'?(alive?'yes':'probably'):(alive?'possible':'unlikely')}finally{clearTimeout(id)}}
+async function tcp(h){
+  var alive=0,maybe=0,c=new AbortController(),id=setTimeout(function(){c.abort()},TT);
+  try{await nc(h,'HEAD','',undefined,c.signal);alive=1}catch(e){if(e.name!=='AbortError')maybe=1}finally{clearTimeout(id)}
+  if(!alive&&!maybe)return{a:'no'};
+  var m1=await push(alive,function(s){return nc(h,'POST','',rnd(THR),s)});
+  if(m1==='yes')return{a:'yes',f:'yes'};
+  var m2=await push(alive,async function(s){for(var i=0;i<THR/URIX;i++)await nc(h,'HEAD','&x='+rstr(URIX),undefined,s)});
+  return{a:alive?'yes':'unk',f:m2};
+}
+var FRZ={no:['ok',['not detected','не обнаружена']],yes:['bad',['detected','обнаружена']],probably:['warn',['probable','вероятна']],possible:['warn',['possible','возможна']],unlikely:['ok',['unlikely','маловероятна']]};
+async function runTCP(){
+  var b=$('run-tcp');b.disabled=true;
+  var lb=heads('t-tcp'),tb=$('t-tcp');
+  tb.innerHTML=SUITE.map(function(x,i){return row(['<span class="n">'+esc(x[0])+'</span>',esc(x[1])+'<span class="sm">'+esc(x[2])+'</span>','<span id="ta'+i+'">'+tag('wait',L('waiting','ждём'))+'</span>','<span id="tf'+i+'"></span>'],lb)}).join('');
+  var det=[],alive=0;
+  await Promise.all(SUITE.map(async function(x,i){var r=await tcp(x[2]);
+    $('ta'+i).innerHTML=r.a==='yes'?tag('ok',L('yes','да')):r.a==='unk'?tag('warn',L('unclear','неясно')):tag('bad',L('no answer','нет ответа'));
+    if(r.a==='no'){$('tf'+i).innerHTML=tag('wait',L('skipped','пропуск'));return}
+    alive++;var f=FRZ[r.f];$('tf'+i).innerHTML=tag(f[0],L(f[1][0],f[1][1]));if(r.f==='yes')det.push(x[1])}));
+  var u=det.filter(function(x,i){return det.indexOf(x)===i}),v,s;
+  if(det.length){S.tcpBad=1;v=L('Freeze detected on '+det.length+' of '+alive+' answering nodes ('+u.join(', ')+'): connections to these networks stall after about 16-20 KB. A typical sign of TSPU filtering on your route.','Заморозка на '+det.length+' из '+alive+' отвечающих узлов ('+u.join(', ')+'): соединения с этими сетями замирают после 16-20 КБ. Типичный признак фильтрации ТСПУ на вашем маршруте.');s=tag('bad',det.length+' / '+alive);
+    if(S.int&&S.int.cc&&S.int.cc!=='RU')v+=' '+L('Your browser reaches these nodes through a tunnel exiting in '+cn(S.int.cc)+', so this is the tunnel route, not your ISP: the stall may sit on the VPN server side.','Браузер ходит к этим узлам через туннель с выходом в стране «'+cn(S.int.cc)+'», поэтому замерен путь туннеля, а не провайдера: заморозка может быть на стороне VPN-сервера.');
+    if(det.length<=2)v+=' '+L('One or two nodes can be flaky: run again to confirm.','Один-два узла бывают нестабильны: запустите ещё раз для подтверждения.')}
+  else{v=L('No freeze on any of '+alive+' answering nodes.','Заморозки нет ни на одном из '+alive+' отвечающих узлов.');s=L('not detected','не обнаружена')}
+  $('v-tcp').textContent=v;$('s-tcp').innerHTML=s;S.tcpDone=1;
+  REP.push('TCP 16-20: '+v);b.disabled=false;verdict();
+}
+
+function verdict(){
+  var f=[],st;
+  [['v-ip'],['v-dns'],['v-rtc'],['v-svc'],['v-tcp']].forEach(function(k){var t=$(k[0]).textContent;if(t)f.push(t.split('. ')[0].replace(/\.$/,'')+'.')});
+  if(!S.tcpDone)f.push(L('TCP 16-20 not run yet: start it in section 05.','TCP 16-20 ещё не запускался: запуск в разделе 05.'));
+  if(S.dnsBad||S.rtcBad||S.ipBad)st=L('Leak found','Есть утечка');
+  else if(S.tcpBad||S.svcFail||S.geoNo)st=L('Restrictions on route','Ограничения на маршруте');
+  else st=S.tcpDone?L('Clean line','Канал чистый'):L('No leaks','Утечек нет');
+  $('findings').innerHTML=f.map(function(x){return '<li>'+esc(x)+'</li>'}).join('');$('stamp').textContent=st;
+}
+
+var busy=0;
+async function runAll(){
+  if(busy)return;busy=1;REP=[];S={tcpDone:S.tcpDone,tcpBad:S.tcpBad};
+  $('run').disabled=true;$('copy').disabled=true;
+  var p=$('prog');
+  p.textContent=L('measuring addresses','измеряем адреса');await runIP();
+  p.textContent=L('DNS and WebRTC','DNS и WebRTC');await Promise.all([runDNS(),runRTC()]);
+  p.textContent=L('services','сервисы');await runSvc();
+  p.textContent=new Date().toLocaleString(lang==='ru'?'ru-RU':'en-GB');
+  verdict();$('run').disabled=false;$('copy').disabled=false;busy=0;
+}
+$('s-tcp').textContent=L('not run yet','не запускался');
+$('run').onclick=runAll;
+$('run-tcp').onclick=runTCP;
+$('copy').onclick=function(){
+  var t=[L('Line survey','Обмер канала')+', alvovsky.ru/probe, '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC',$('stamp').textContent].concat(REP).join('\n');
+  navigator.clipboard.writeText(t).then(function(){$('copy').textContent=L('Copied','Скопировано')},function(){$('copy').textContent=L('Copy failed','Не скопировалось')});
+};
+$('prog').textContent=L('not started: the test nodes below will see your IP','не запущено: проверочные узлы из таблиц увидят ваш IP');
+})();
+</script>
+<script src="/assets/site.js?v=1" defer=""></script>
+
+
+</body></html>

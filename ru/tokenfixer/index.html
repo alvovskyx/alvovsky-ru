@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code дешевле: пакет экономии токенов</title>
+<meta name="description" content="PDF-гайд и архив с готовыми настройками, хуками и скиллами, чтобы тратить меньше токенов в Claude Code. 7 000 ₽, один платёж. Оплата картой или СБП.">
+<link rel="canonical" href="https://alvovsky.ru/ru/tokenfixer/">
+<link rel="alternate" hreflang="en" href="https://alvovsky.ru/tokenfixer/">
+<link rel="alternate" hreflang="ru" href="https://alvovsky.ru/ru/tokenfixer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Claude Code дешевле: пакет экономии токенов">
+<meta property="og:description" content="PDF-гайд и архив с готовыми настройками, хуками и скиллами, чтобы тратить меньше токенов в Claude Code. 7 000 ₽, один платёж. Оплата картой или СБП.">
+<meta property="og:url" content="https://alvovsky.ru/ru/tokenfixer/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://alvovsky.ru/og-image.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{if(localStorage.getItem('alv-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preload" href="/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/martian-mono-cyrillic.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<style>
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:26px}
+.price .amt{font-weight:300;font-size:clamp(34px,4vw,56px);letter-spacing:-.02em;line-height:1}
+.price .note{font:300 12px/1.5 var(--mono);color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+.cta-note{font:300 12px/1.5 var(--mono);color:var(--mute)}
+.cta-alt{font:300 12px/1.5 var(--mono);color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.inside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4vw}
+.inside>div{border-top:1px solid var(--ink);padding-top:12px}
+.inside .k{font:300 12px var(--mono);color:var(--acc)}
+:root[data-theme=light] .k{color:var(--ink)}
+.inside h3{font-size:17px;margin:6px 0}
+.inside p{color:var(--mute);margin:0}
+h2+ol.list.list,h2+.limits{margin-top:14px}
+ol.list{margin:0;padding:0;list-style:none;counter-reset:s;max-width:44em}
+ol.list li{padding:10px 0 10px 40px;border-top:1px solid var(--line);position:relative;counter-increment:s}
+ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:13px;font:300 11px var(--mono);color:var(--mute)}
+.faq{max-width:44em}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font:300 16px var(--mono);color:var(--mute)}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{margin:0 0 14px;color:var(--mute)}
+@media(max-width:860px){.inside{grid-template-columns:1fr;gap:18px}}
+</style>
+<!-- metrika:start -->
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115172465', 'ym');
+
+    ym(115172465, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115172465" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<!-- metrika:end -->
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">К содержимому</a>
+<div class="wrap">
+ <nav class="top">
+  <a class="me" href="/ru/" data-i18n-href="h.home" data-i18n="h.me">Иван Альвовский</a>
+  <div class="links"><a href="/ru/#work" data-i18n-href="h.work" data-i18n="h.workt">Работы</a><a href="/ru/#tools" data-i18n-href="h.tools" data-i18n="h.toolst">Инструменты</a><a href="/ru/tokenfixer/" aria-current="page" data-i18n-href="h.self">TokenFixer</a><a href="/ru/#contact" data-i18n-href="h.contact" data-i18n="h.contactt">Контакт</a></div>
+  <div class="end"><button id="theme" type="button" data-dark="Dark" data-light="Light">Light</button><span class="lang"><a href="/ru/tokenfixer/" data-l="ru">RU</a><a href="/tokenfixer/" data-l="en">EN</a></span></div>
+ </nav>
+<main id="main">
+
+ <header class="phead">
+  <p class="kick">TokenFixer</p>
+  <h1 data-i18n="t.h1">Claude Code дешевле.</h1>
+  <p data-i18n="t.sub">Мой ход в&nbsp;Claude Code стал дешевле на&nbsp;46% при том же&nbsp;тарифе. В&nbsp;пакете всё, чем это сделано: гайд, настройки, хуки, скиллы и&nbsp;скрипт&nbsp;замера.</p>
+  <p data-i18n="t.lede">Замер на&nbsp;ваших сессиях, правка, повторный замер. Видно, что изменилось именно&nbsp;у&nbsp;вас.</p>
+  <div class="price"><span class="amt">7&nbsp;000 ₽</span><span class="note" data-i18n="t.note">Один платёж, без подписки.</span></div>
+  <div class="row"><a class="btn cta buy" href="https://web.tribute.tg/p/PzL" data-i18n="t.buy">Картой или СБП</a><a class="cta-alt" href="#" data-i18n="t.alt">Криптой или звёздами Telegram</a><span class="cta-note soon" data-i18n="t.soon" hidden="">Скоро в продаже. Кнопка открывает письмо мне.</span></div>
+ </header>
+
+ <section class="sec" id="inside">
+  <div class="label"><b data-i18n="t.k1">Что внутри</b></div>
+  <div>
+   <h2 data-i18n="t.h2a">Что вы получаете</h2>
+   <div class="inside"><div><span class="k" data-i18n="t.i1k">PDF</span><h3 data-i18n="t.i1h">Гайд</h3><p data-i18n="t.i1p">14 страниц: что&nbsp;тратит токены, четыре рычага по&nbsp;порядку и&nbsp;список приёмов, на&nbsp;которые не&nbsp;стоит тратить&nbsp;время.</p></div><div><span class="k" data-i18n="t.i2k">ZIP</span><h3 data-i18n="t.i2h">Настройки и&nbsp;замер</h3><p data-i18n="t.i2p">Шаблон CLAUDE.md, фрагменты settings.json и&nbsp;скрипт, который считает расход по&nbsp;цене каждой модели. Без ключей&nbsp;и&nbsp;сети.</p></div><div><span class="k" data-i18n="t.i3k">ZIP</span><h3 data-i18n="t.i3h">Хуки и скиллы</h3><p data-i18n="t.i3p">Напоминание закончить длинную сессию с&nbsp;готовой заготовкой для следующей, размер контекста в&nbsp;строке статуса, поиск по&nbsp;файлам на&nbsp;дешёвой&nbsp;модели.</p></div></div>
+  </div>
+ </section>
+ <section class="sec" id="measured">
+  <div class="label"><b data-i18n="t.k6">Замер</b></div>
+  <div><h2 data-i18n="t.h2e">Что получилось у&nbsp;меня</h2><ol class="list"><li data-i18n="t.m1"><b>Один ход:</b> $0,120, стало&nbsp;$0,065</li><li data-i18n="t.m2"><b>Контекст хода:</b> 255k токенов, стало&nbsp;113k</li><li data-i18n="t.m3"><b>Старт новой сессии:</b> 104k токенов, стало&nbsp;58k</li></ol><p class="mute" style="margin-top:14px;max-width:44em" data-i18n="t.src">13&nbsp;407 ходов до&nbsp;и&nbsp;19&nbsp;936 после, с&nbsp;28 сентября по&nbsp;24 декабря 2026, переходная неделя исключена. Доллары = эквивалент API по&nbsp;одному тарифу, чтобы удешевление моделей не&nbsp;попало в&nbsp;результат. Замер на моей собственной работе. Вашу цифру до&nbsp;и&nbsp;после посчитает скрипт&nbsp;из&nbsp;пакета.</p></div>
+ </section>
+ <section class="sec" id="for">
+  <div class="label"><b data-i18n="t.k2">Кому</b></div>
+  <div><h2 data-i18n="t.h2b">Кому нужно</h2><p data-i18n="t.for">Тем, кто работает в&nbsp;Claude Code каждый день и&nbsp;упирается в&nbsp;лимит. Нужны установленный Claude Code, Python 3, macOS, Linux или WSL и&nbsp;умение вставить команду&nbsp;в&nbsp;терминал.</p></div>
+ </section>
+ <section class="sec" id="how">
+  <div class="label"><b data-i18n="t.k3">Как получить</b></div>
+  <div><h2 data-i18n="t.h2c">Как это работает</h2><ol class="list"><li data-i18n="t.s1">Платите картой или СБП на странице Tribute, либо криптой (USDT, TON, BTC) или звёздами в моём Telegram-боте.</li><li data-i18n="t.s2">Гайд и ссылка на файлы приходят сразу после оплаты.</li><li data-i18n="t.s3">Ставите за&nbsp;10 минут, запускаете замер и&nbsp;начинаете с&nbsp;рычага, который у&nbsp;вас даст больше&nbsp;всего.</li></ol><div class="row"><a class="btn cta buy" href="https://web.tribute.tg/p/PzL" data-i18n="t.buy2">Картой или СБП</a><a class="cta-alt" href="#" data-i18n="t.alt">Криптой или звёздами Telegram</a></div></div>
+ </section>
+ <section class="sec" id="faq">
+  <div class="label"><b data-i18n="t.k4">Вопросы</b></div>
+  <div><h2 data-i18n="t.h2d">Частые вопросы</h2><div class="faq"><details><summary><span data-i18n="t.q5">Как понять до&nbsp;покупки, что мне&nbsp;поможет?</span></summary><p data-i18n="t.a5">Откройте новую сессию и&nbsp;введите /context. Если занято больше 40k токенов, лишнее есть и&nbsp;срезать его можно. Если меньше и&nbsp;сессии у&nbsp;вас короткие, расход уже близок к&nbsp;экономному и&nbsp;выигрыш будет&nbsp;небольшим.</p></details><details><summary><span data-i18n="t.q3">А если не подойдёт?</span></summary><p data-i18n="t.a3">Напишите на i@alvovsky.ru. Если файлы не пришли или не открываются, я исправлю или верну деньги.</p></details><details><summary><span data-i18n="t.q4">Это подписка?</span></summary><p data-i18n="t.a4">Нет. Один платёж, файлы остаются у вас.</p></details></div></div>
+ </section>
+
+</main>
+ <footer class="bot">
+  <span data-i18n="f.who">Иван Альвовский, 2026</span><span class="sp"></span>
+  <a href="/ru/analystfixer/" data-i18n-href="h.af">AnalystFixer</a><a href="/ru/tokenfixer/" data-i18n-href="h.tok">TokenFixer</a><a href="/ru/jobfixer/" data-i18n-href="h.job">JobFixer</a><a href="/ru/mediafixer/" data-i18n-href="h.med">MediaFixer</a><a href="/ru/ytfixer/" data-i18n-href="h.yt">YTFixer</a><a href="/privacyfixer/">PrivacyFixer</a><a href="/ru/probe/" data-i18n-href="h.probe" data-i18n="h.probet">Тестирование соединения</a><a href="https://www.linkedin.com/in/ialvovsky">LinkedIn</a><a href="mailto:i@alvovsky.ru">i@alvovsky.ru</a>
+ </footer>
+</div>
+<script>
+(function(){
+'use strict';
+var TRIBUTE_URL = "https://web.tribute.tg/p/PzL"; // карта/СБП в рублях
+var BOT_URL = "https://t.me/alvovsky_bot?start=tokenfixer"; // крипта и звёзды
+var CONTACT = "mailto:i@alvovsky.ru";
+var d=document;
+var lang=(/^\/ru\//.test(location.pathname)||/[?&]lang=ru/.test(location.search))?'ru':'en';
+var RU={
+"t.a5": "Откройте новую сессию и&nbsp;введите /context. Если занято больше 40k токенов, лишнее есть и&nbsp;срезать его можно. Если меньше и&nbsp;сессии у&nbsp;вас короткие, расход уже близок к&nbsp;экономному и&nbsp;выигрыш будет&nbsp;небольшим.",
+"t.q5": "Как понять до&nbsp;покупки, что мне&nbsp;поможет?",
+"t.src": "13&nbsp;407 ходов до&nbsp;и&nbsp;19&nbsp;936 после, с&nbsp;28 сентября по&nbsp;24 декабря 2026, переходная неделя исключена. Доллары = эквивалент API по&nbsp;одному тарифу, чтобы удешевление моделей не&nbsp;попало в&nbsp;результат. Замер на моей собственной работе. Вашу цифру до&nbsp;и&nbsp;после посчитает скрипт&nbsp;из&nbsp;пакета.",
+"t.m3": "<b>Старт новой сессии:</b> 104k токенов, стало&nbsp;58k",
+"t.m2": "<b>Контекст хода:</b> 255k токенов, стало&nbsp;113k",
+"t.m1": "<b>Один ход:</b> $0,120, стало&nbsp;$0,065",
+"t.h2e": "Что получилось у&nbsp;меня",
+"t.k6": "Замер",
+"t.h1": "Claude Code дешевле.",
+"t.sub": "Мой ход в&nbsp;Claude Code стал дешевле на&nbsp;46% при том же&nbsp;тарифе. В&nbsp;пакете всё, чем это сделано: гайд, настройки, хуки, скиллы и&nbsp;скрипт&nbsp;замера.",
+"t.lede": "Замер на&nbsp;ваших сессиях, правка, повторный замер. Видно, что изменилось именно&nbsp;у&nbsp;вас.",
+"t.note": "Один платёж, без подписки.",
+"t.buy": "Картой или СБП",
+"t.alt": "Криптой или звёздами Telegram",
+"t.soon": "Скоро в продаже. Кнопка открывает письмо мне.",
+"t.k1": "Что внутри",
+"t.h2a": "Что вы получаете",
+"t.i1k": "PDF",
+"t.i1h": "Гайд",
+"t.i1p": "14 страниц: что&nbsp;тратит токены, четыре рычага по&nbsp;порядку и&nbsp;список приёмов, на&nbsp;которые не&nbsp;стоит тратить&nbsp;время.",
+"t.i2k": "ZIP",
+"t.i2h": "Настройки и&nbsp;замер",
+"t.i2p": "Шаблон CLAUDE.md, фрагменты settings.json и&nbsp;скрипт, который считает расход по&nbsp;цене каждой модели. Без ключей&nbsp;и&nbsp;сети.",
+"t.i3k": "ZIP",
+"t.i3h": "Хуки и скиллы",
+"t.i3p": "Напоминание закончить длинную сессию с&nbsp;готовой заготовкой для следующей, размер контекста в&nbsp;строке статуса, поиск по&nbsp;файлам на&nbsp;дешёвой&nbsp;модели.",
+"t.k2": "Кому",
+"t.h2b": "Кому нужно",
+"t.for": "Тем, кто работает в&nbsp;Claude Code каждый день и&nbsp;упирается в&nbsp;лимит. Нужны установленный Claude Code, Python 3, macOS, Linux или WSL и&nbsp;умение вставить команду&nbsp;в&nbsp;терминал.",
+"t.k3": "Как получить",
+"t.h2c": "Как это работает",
+"t.s1": "Платите картой или СБП на странице Tribute, либо криптой (USDT, TON, BTC) или звёздами в моём Telegram-боте.",
+"t.s2": "Гайд и ссылка на файлы приходят сразу после оплаты.",
+"t.s3": "Ставите за&nbsp;10 минут, запускаете замер и&nbsp;начинаете с&nbsp;рычага, который у&nbsp;вас даст больше&nbsp;всего.",
+"t.buy2": "Картой или СБП",
+"t.k4": "Вопросы",
+"t.h2d": "Частые вопросы",
+"t.q3": "А если не подойдёт?",
+"t.a3": "Напишите на i@alvovsky.ru. Если файлы не пришли или не открываются, я исправлю или верну деньги.",
+"t.q4": "Это подписка?",
+"t.a4": "Нет. Один платёж, файлы остаются у вас."
+};
+RU["h.home"]="/ru/";RU["h.me"]="Иван Альвовский";RU["skip"]="К содержимому";RU["h.work"]="/ru/#work";RU["h.workt"]="Работы";RU["h.tools"]="/ru/#tools";RU["h.toolst"]="Инструменты";RU["h.self"]="/ru/tokenfixer/";RU["h.contact"]="/ru/#contact";RU["h.contactt"]="Контакт";RU["h.probe"]="/ru/probe/";RU["h.probet"]="Тестирование соединения";RU["f.who"]="Иван Альвовский, 2026";RU["h.af"]="/ru/analystfixer/";RU["h.tok"]="/ru/tokenfixer/";RU["h.job"]="/ru/jobfixer/";RU["h.med"]="/ru/mediafixer/";RU["h.yt"]="/ru/ytfixer/";
+var mailBase=CONTACT+"?subject="+encodeURIComponent(lang==='ru'?"Пакет экономии токенов":"Token-saving pack");
+
+function wireCta(){
+  var live=!!TRIBUTE_URL;
+  [].forEach.call(d.querySelectorAll('.cta'),function(a){
+    if(live){a.setAttribute('href',TRIBUTE_URL);a.setAttribute('rel','noopener');a.setAttribute('target','_blank')}
+    else{a.setAttribute('href',mailBase);if(a.className.indexOf('buy')>-1)a.textContent=lang==='ru'?'Скоро в продаже':'On sale soon'}
+  });
+  [].forEach.call(d.querySelectorAll('.soon'),function(n){n.hidden=live});
+  [].forEach.call(d.querySelectorAll('.cta-alt'),function(a){a.hidden=!live;a.setAttribute('href',BOT_URL);a.setAttribute('rel','noopener');a.setAttribute('target','_blank')});
+}
+
+[].forEach.call(d.querySelectorAll('.lang a'),function(a){a.hidden=a.dataset.l===lang});
+var tb=d.getElementById('theme');if(lang==='ru'){tb.dataset.dark='Тёмная';tb.dataset.light='Светлая'}
+if(lang==='ru'){
+  [].forEach.call(d.querySelectorAll('[data-i18n]'),function(n){var k=n.getAttribute('data-i18n');if(RU[k]!=null)n.innerHTML=RU[k]});
+  [].forEach.call(d.querySelectorAll('[data-i18n-href]'),function(n){var k=n.getAttribute('data-i18n-href');if(RU[k])n.setAttribute('href',RU[k])});
+  d.documentElement.lang='ru';d.title="Claude Code дешевле: пакет экономии токенов";
+}
+wireCta();
+})();
+</script>
+<script src="/assets/site.js?v=1" defer=""></script>
+
+
+</body></html>

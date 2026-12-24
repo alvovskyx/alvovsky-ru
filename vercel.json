@@ -97,56 +97,6 @@
       "permanent": true
     }
   ],
-  "rewrites": [
-    {
-      "source": "/ru/probe",
-      "destination": "/probe/index.html"
-    },
-    {
-      "source": "/ru/probe/",
-      "destination": "/probe/index.html"
-    },
-    {
-      "source": "/ru/tokenfixer",
-      "destination": "/tokenfixer/index.html"
-    },
-    {
-      "source": "/ru/tokenfixer/",
-      "destination": "/tokenfixer/index.html"
-    },
-    {
-      "source": "/ru/jobfixer",
-      "destination": "/jobfixer/index.html"
-    },
-    {
-      "source": "/ru/jobfixer/",
-      "destination": "/jobfixer/index.html"
-    },
-    {
-      "source": "/ru/mediafixer",
-      "destination": "/mediafixer/index.html"
-    },
-    {
-      "source": "/ru/mediafixer/",
-      "destination": "/mediafixer/index.html"
-    },
-    {
-      "source": "/ru/ytfixer",
-      "destination": "/ytfixer/index.html"
-    },
-    {
-      "source": "/ru/ytfixer/",
-      "destination": "/ytfixer/index.html"
-    },
-    {
-      "source": "/ru/analystfixer",
-      "destination": "/analystfixer/index.html"
-    },
-    {
-      "source": "/ru/analystfixer/",
-      "destination": "/analystfixer/index.html"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",

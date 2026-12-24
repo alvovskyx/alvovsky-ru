@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YTFixer: конвейер YouTube-канала</title>
+<meta name="description" content="Конвейер YouTube-канала: сценарий, голос, музыка, монтаж и загрузка по расписанию. Каждый ролик вы одобряете в Telegram, без вашего «да» ничего не выходит. 7 000 ₽.">
+<link rel="canonical" href="https://alvovsky.ru/ru/ytfixer/">
+<link rel="alternate" hreflang="en" href="https://alvovsky.ru/ytfixer/">
+<link rel="alternate" hreflang="ru" href="https://alvovsky.ru/ru/ytfixer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YTFixer: конвейер YouTube-канала">
+<meta property="og:description" content="Конвейер YouTube-канала: сценарий, голос, музыка, монтаж и загрузка по расписанию. Каждый ролик вы одобряете в Telegram, без вашего «да» ничего не выходит. 7 000 ₽.">
+<meta property="og:url" content="https://alvovsky.ru/ru/ytfixer/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://alvovsky.ru/og-image.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{if(localStorage.getItem('alv-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preload" href="/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/martian-mono-cyrillic.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<style>
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:26px}
+.price .amt{font-weight:300;font-size:clamp(34px,4vw,56px);letter-spacing:-.02em;line-height:1}
+.price .note{font:300 12px/1.5 var(--mono);color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+.cta-alt{font:300 12px/1.5 var(--mono);color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.cta-note{font:300 12px/1.5 var(--mono);color:var(--mute)}
+.inside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4vw}
+.inside>div{border-top:1px solid var(--ink);padding-top:12px}
+.inside .k{font:300 12px var(--mono);color:var(--acc)}
+:root[data-theme=light] .k{color:var(--ink)}
+.inside h3{font-size:17px;margin:6px 0}
+.inside p{color:var(--mute);margin:0}
+h2+ol.list.list,h2+.limits{margin-top:14px}
+ol.list{margin:0;padding:0;list-style:none;counter-reset:s;max-width:44em}
+ol.list li{padding:10px 0 10px 40px;border-top:1px solid var(--line);position:relative;counter-increment:s}
+ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:13px;font:300 11px var(--mono);color:var(--mute)}
+.faq{max-width:44em}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font:300 16px var(--mono);color:var(--mute)}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{margin:0 0 14px;color:var(--mute)}
+.calc{max-width:860px}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4vw;margin:22px 0 18px}
+.ctl label{display:block;font-size:14.5px;color:var(--mute)}
+.ctl output{display:block;font-weight:300;font-size:26px;line-height:1.3;color:var(--ink)}
+.ctl input{width:100%;height:40px;margin:0;accent-color:var(--acc);cursor:pointer;touch-action:pan-y}
+:root[data-theme=light] .ctl input{accent-color:var(--ink)}
+#plot svg{display:block;width:100%;height:auto}
+#plot text{font:300 12px var(--mono);fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+#plot .now{fill:var(--ink)}
+#plot .ax{stroke:var(--line)}
+#plot .th{stroke:var(--ink);stroke-dasharray:4 5}
+#plot .cv{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round}
+#plot .dot{fill:var(--acc)}
+:root[data-theme=light] #plot .cv{stroke:var(--ink)}
+:root[data-theme=light] #plot .dot{fill:var(--ink)}
+.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 4vw;margin:18px 0}
+.goals>div{border-top:1px solid var(--ink);padding-top:12px}
+.goals .k{font:300 12px/1.5 var(--mono);color:var(--mute)}
+.goals b{display:block;font-weight:300;font-size:26px;line-height:1.3;margin:4px 0}
+.goals p{color:var(--mute);margin:0}
+.calc .fine{color:var(--mute);font-size:14.5px}
+@media(max-width:860px){.ctl,.goals{grid-template-columns:1fr}.ctl{gap:10px}.inside{grid-template-columns:1fr;gap:18px}}
+</style>
+<!-- metrika:start -->
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115172465', 'ym');
+
+    ym(115172465, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115172465" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<!-- metrika:end -->
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">К содержимому</a>
+<div class="wrap">
+ <nav class="top">
+  <a class="me" href="/ru/" data-i18n-href="h.home" data-i18n="h.me">Иван Альвовский</a>
+  <div class="links"><a href="/ru/#work" data-i18n-href="h.work" data-i18n="h.workt">Работы</a><a href="/ru/#tools" data-i18n-href="h.tools" data-i18n="h.toolst">Инструменты</a><a href="/ru/ytfixer/" aria-current="page" data-i18n-href="h.self">YTFixer</a><a href="/ru/#contact" data-i18n-href="h.contact" data-i18n="h.contactt">Контакт</a></div>
+  <div class="end"><button id="theme" type="button" data-dark="Dark" data-light="Light">Light</button><span class="lang"><a href="/ru/ytfixer/" data-l="ru">RU</a><a href="/ytfixer/" data-l="en">EN</a></span></div>
+ </nav>
+<main id="main">
+
+ <header class="phead">
+  <p class="kick">YTFixer</p>
+  <h1 data-i18n="t.h1">Конвейер YouTube-канала.</h1>
+  <p data-i18n="t.sub">Пишете боту тему, через 2-4 минуты получаете готовый ролик: сценарий, голос, музыка, монтаж, обложка, название&nbsp;и&nbsp;описание.</p>
+  <p data-i18n="t.lede">Каждый ролик ждёт вашего «да»: без него на&nbsp;канал ничего&nbsp;не&nbsp;уходит.</p>
+  <div class="price"><span class="amt">7&nbsp;000 ₽</span><span class="note" data-i18n="t.note">Один платёж,&nbsp;без&nbsp;подписки.</span></div>
+  <div class="row"><a class="btn cta buy" href="https://web.tribute.tg/p/OtE" data-i18n="t.buy">Картой или СБП</a><a class="cta-alt" href="#" data-i18n="t.alt">Звёздами или внутри Telegram</a><span class="cta-note soon" data-i18n="t.soon" hidden="">Скоро в&nbsp;продаже. Кнопка открывает письмо&nbsp;мне.</span></div>
+ </header>
+
+ <section class="sec" id="inside">
+  <div class="label"><b data-i18n="t.k1">Что&nbsp;внутри</b></div>
+  <div>
+   <h2 data-i18n="t.h2a">Что&nbsp;вы получаете</h2>
+   <div class="inside"><div><span class="k" data-i18n="t.i1k">КОД</span><h3 data-i18n="t.i1h">Конвейер роликов</h3><p data-i18n="t.i1p">Сценарий со&nbsp;второй проверкой фактов, озвучка, монтаж и&nbsp;обложка. Музыку конвейер синтезирует сам, чужих треков в&nbsp;ролике&nbsp;нет.</p></div><div><span class="k" data-i18n="t.i2k">БОТ</span><h3 data-i18n="t.i2h">Темы и&nbsp;утверждение</h3><p data-i18n="t.i2p">Бот предлагает темы и&nbsp;показывает, ищут ли&nbsp;их&nbsp;на&nbsp;YouTube. Под роликом источники, которые стоит проверить, и&nbsp;три кнопки: да, ещё раз,&nbsp;нет.</p></div><div><span class="k" data-i18n="t.i3k">PDF</span><h3 data-i18n="t.i3h">Гайд по&nbsp;каналу</h3><p data-i18n="t.i3p">Ниша, настройка канала, загрузка по&nbsp;расписанию, правила YouTube и&nbsp;чек-лист перед&nbsp;публикацией.</p></div></div>
+  </div>
+ </section>
+ <section class="sec" id="more">
+  <div class="label"><b data-i18n="t.k5">Важно</b></div>
+  <div><h2 data-i18n="t.h2e">Что&nbsp;стоит знать&nbsp;заранее</h2><p data-i18n="t.src">Конвейер берёт на&nbsp;себя производство: сценарий, озвучку, монтаж и&nbsp;описание. За&nbsp;вами тема, проверка фактов и&nbsp;решение «публиковать». Именно этого ждёт YouTube: к&nbsp;монетизации он&nbsp;допускает каналы со&nbsp;своей темой и&nbsp;пользой в&nbsp;каждом ролике, а&nbsp;не&nbsp;поток одинаковых&nbsp;шаблонов.</p></div>
+ </section>
+ <section class="sec" id="path">
+  <div class="label"><b data-i18n="t.k6">Калькулятор</b></div>
+  <div class="calc"><h2 data-i18n="t.h2f">Путь до&nbsp;монетизации</h2>
+   <p data-i18n="t.c0">Поставьте свой темп. График складывает просмотры Shorts за&nbsp;последние 90&nbsp;дней: так их считает YouTube для партнёрской&nbsp;программы.</p>
+   <div class="ctl">
+    <div><label for="c-n" data-i18n="t.c1">Роликов в&nbsp;день</label><output id="o-n" for="c-n"></output><input id="c-n" type="range" min="1" max="6" step="1" value="2"></div>
+    <div><label for="c-v" data-i18n="t.c2">Просмотров на&nbsp;ролик на&nbsp;старте</label><output id="o-v" for="c-v"></output><input id="c-v" type="range" min="0" max="8" step="1" value="2"></div>
+    <div><label for="c-g" data-i18n="t.c3">Рост на&nbsp;ролик, в&nbsp;месяц</label><output id="o-g" for="c-g"></output><input id="c-g" type="range" min="0" max="50" step="5" value="30"></div>
+   </div>
+   <div id="plot"></div>
+   <div class="goals">
+    <div><span class="k" data-i18n="t.g1k">3&nbsp;МЛН ПРОСМОТРОВ, 500&nbsp;ПОДПИСЧИКОВ</span><b id="r-1"></b><p id="d-1"></p></div>
+    <div><span class="k" data-i18n="t.g2k">20&nbsp;МЛН ПРОСМОТРОВ, 1&nbsp;000&nbsp;ПОДПИСЧИКОВ</span><b id="r-2"></b><p id="d-2"></p></div>
+   </div>
+   <p class="fine" data-i18n="t.c4">Это арифметика по&nbsp;вашим числам, а&nbsp;не&nbsp;прогноз. Рост вы&nbsp;задаёте сами. Подписчики и&nbsp;проверка канала в&nbsp;расчёт не&nbsp;входят. Стартовые 1&nbsp;300 близки к&nbsp;медиане десятого ролика Shorts у&nbsp;новых каналов: <a href="https://vidiq.com/research/youtube-first-10-videos-study/" target="_blank" rel="noopener">vidIQ, 367&nbsp;тыс. каналов</a>. Пороги для тех, кто подаёт заявку с&nbsp;1&nbsp;февраля 2027&nbsp;года: <a href="https://support.google.com/youtube/answer/12843009?hl=ru" target="_blank" rel="noopener">справка&nbsp;YouTube</a>.</p>
+  </div>
+ </section>
+ <section class="sec" id="for">
+  <div class="label"><b data-i18n="t.k2">Кому</b></div>
+  <div><h2 data-i18n="t.h2b">Кому нужно</h2><p data-i18n="t.for">Тем, кто хочет вести канал регулярно и&nbsp;не&nbsp;монтировать каждый ролик руками. Нужны Mac, который включён, пока работает бот, Google-аккаунт для канала, бесплатные ключи сервисов и&nbsp;умение вставить команду в&nbsp;терминал. В&nbsp;России для Gemini нужен VPN на&nbsp;этом&nbsp;Mac.</p></div>
+ </section>
+ <section class="sec" id="how">
+  <div class="label"><b data-i18n="t.k3">Как&nbsp;получить</b></div>
+  <div><h2 data-i18n="t.h2c">Как&nbsp;это работает</h2><ol class="list"><li data-i18n="t.s1">Платите картой или СБП на&nbsp;странице Tribute. Или внутри Telegram: картой либо&nbsp;звёздами.</li><li data-i18n="t.s2">Гайд и&nbsp;ссылка на&nbsp;файлы приходят сразу после&nbsp;оплаты.</li><li data-i18n="t.s3">Настраиваете канал по&nbsp;гайду и&nbsp;утверждаете первый ролик&nbsp;в&nbsp;боте.</li></ol><div class="row"><a class="btn cta buy" href="https://web.tribute.tg/p/OtE" data-i18n="t.buy2">Картой или СБП</a><a class="cta-alt" href="#" data-i18n="t.alt">Звёздами или внутри Telegram</a></div></div>
+ </section>
+ <section class="sec" id="faq">
+  <div class="label"><b data-i18n="t.k4">Вопросы</b></div>
+  <div><h2 data-i18n="t.h2d">Частые вопросы</h2><div class="faq"><details><summary><span data-i18n="t.q0">От&nbsp;чего зависит монетизация&nbsp;канала?</span></summary><p data-i18n="t.a0">В&nbsp;первую очередь от&nbsp;вас: от&nbsp;темы, регулярности и&nbsp;пользы роликов для&nbsp;зрителя. Конвейер снимает производство, чтобы ваше время уходило на&nbsp;это. Итоговое решение о&nbsp;монетизации принимает YouTube, а&nbsp;/stats в&nbsp;боте показывает, сколько осталось до&nbsp;порогов партнёрской&nbsp;программы.</p></details><details><summary><span data-i18n="t.q1">Монетизация работает&nbsp;из&nbsp;России?</span></summary><p data-i18n="t.a1">Конвейер, бот и&nbsp;статистика работают. Для выплат за&nbsp;рекламу нужны страна и&nbsp;платёжный профиль, которые принимает YouTube: аккаунтам в&nbsp;России AdSense не&nbsp;платит с&nbsp;2022 года. Если рассчитываете на&nbsp;рекламу, решите вопрос с&nbsp;профилем до&nbsp;покупки.</p></details><details><summary><span data-i18n="t.q2">Сколько роликов&nbsp;в&nbsp;день?</span></summary><p data-i18n="t.a2">Бесплатная квота YouTube API позволяет около шести загрузок в&nbsp;сутки после проверки проекта в&nbsp;Google. До&nbsp;неё ролик загружается в&nbsp;Studio за&nbsp;минуту: бот присылает готовые название, описание и&nbsp;теги.</p></details><details><summary><span data-i18n="t.q3">А&nbsp;если не&nbsp;подойдёт?</span></summary><p data-i18n="t.a3">Напишите на&nbsp;i@alvovsky.ru. Если конвейер не&nbsp;заработал по&nbsp;гайду, помогу настроить или&nbsp;верну&nbsp;деньги.</p></details><details><summary><span data-i18n="t.q4">Это подписка?</span></summary><p data-i18n="t.a4">Нет. Один платёж, конвейер остаётся&nbsp;у&nbsp;вас.</p></details></div></div>
+ </section>
+
+</main>
+ <footer class="bot">
+  <span data-i18n="f.who">Иван Альвовский, 2026</span><span class="sp"></span>
+  <a href="/ru/analystfixer/" data-i18n-href="h.af">AnalystFixer</a><a href="/ru/tokenfixer/" data-i18n-href="h.tok">TokenFixer</a><a href="/ru/jobfixer/" data-i18n-href="h.job">JobFixer</a><a href="/ru/mediafixer/" data-i18n-href="h.med">MediaFixer</a><a href="/ru/ytfixer/" data-i18n-href="h.yt">YTFixer</a><a href="/privacyfixer/">PrivacyFixer</a><a href="/ru/probe/" data-i18n-href="h.probe" data-i18n="h.probet">Тестирование соединения</a><a href="https://www.linkedin.com/in/ialvovsky">LinkedIn</a><a href="mailto:i@alvovsky.ru">i@alvovsky.ru</a>
+ </footer>
+</div>
+<script>
+(function(){
+'use strict';
+var TRIBUTE_URL = "https://web.tribute.tg/p/OtE"; // карта/СБП в рублях
+var APP_URL = "https://t.me/tribute/app?startapp=pOtE"; // то же в Telegram, плюс звёзды
+var CONTACT = "mailto:i@alvovsky.ru";
+var d=document;
+var lang=(/^\/ru\//.test(location.pathname)||/[?&]lang=ru/.test(location.search))?'ru':'en';
+var RU={
+"t.alt": "Звёздами или внутри Telegram",
+"t.a0": "В&nbsp;первую очередь от&nbsp;вас: от&nbsp;темы, регулярности и&nbsp;пользы роликов для&nbsp;зрителя. Конвейер снимает производство, чтобы ваше время уходило на&nbsp;это. Итоговое решение о&nbsp;монетизации принимает YouTube, а&nbsp;/stats в&nbsp;боте показывает, сколько осталось до&nbsp;порогов партнёрской&nbsp;программы.",
+"t.q0": "От&nbsp;чего зависит монетизация&nbsp;канала?",
+"t.h1": "Конвейер YouTube-канала.",
+"t.sub": "Пишете боту тему, через 2-4 минуты получаете готовый ролик: сценарий, голос, музыка, монтаж, обложка, название&nbsp;и&nbsp;описание.",
+"t.lede": "Каждый ролик ждёт вашего «да»: без него на&nbsp;канал ничего&nbsp;не&nbsp;уходит.",
+"t.note": "Один платёж,&nbsp;без&nbsp;подписки.",
+"t.buy": "Картой или СБП",
+"t.soon": "Скоро в&nbsp;продаже. Кнопка открывает письмо&nbsp;мне.",
+"t.k1": "Что&nbsp;внутри",
+"t.h2a": "Что&nbsp;вы получаете",
+"t.i1k": "КОД",
+"t.i1h": "Конвейер роликов",
+"t.i1p": "Сценарий со&nbsp;второй проверкой фактов, озвучка, монтаж и&nbsp;обложка. Музыку конвейер синтезирует сам, чужих треков в&nbsp;ролике&nbsp;нет.",
+"t.i2k": "БОТ",
+"t.i2h": "Темы и&nbsp;утверждение",
+"t.i2p": "Бот предлагает темы и&nbsp;показывает, ищут ли&nbsp;их&nbsp;на&nbsp;YouTube. Под роликом источники, которые стоит проверить, и&nbsp;три кнопки: да, ещё раз,&nbsp;нет.",
+"t.i3k": "PDF",
+"t.i3h": "Гайд по&nbsp;каналу",
+"t.i3p": "Ниша, настройка канала, загрузка по&nbsp;расписанию, правила YouTube и&nbsp;чек-лист перед&nbsp;публикацией.",
+"t.k5": "Важно",
+"t.h2e": "Что&nbsp;стоит знать&nbsp;заранее",
+"t.src": "Конвейер берёт на&nbsp;себя производство: сценарий, озвучку, монтаж и&nbsp;описание. За&nbsp;вами тема, проверка фактов и&nbsp;решение «публиковать». Именно этого ждёт YouTube: к&nbsp;монетизации он&nbsp;допускает каналы со&nbsp;своей темой и&nbsp;пользой в&nbsp;каждом ролике, а&nbsp;не&nbsp;поток одинаковых&nbsp;шаблонов.",
+"t.k6": "Калькулятор",
+"t.h2f": "Путь до&nbsp;монетизации",
+"t.c0": "Поставьте свой темп. График складывает просмотры Shorts за&nbsp;последние 90&nbsp;дней: так их считает YouTube для партнёрской&nbsp;программы.",
+"t.c1": "Роликов в&nbsp;день",
+"t.c2": "Просмотров на&nbsp;ролик на&nbsp;старте",
+"t.c3": "Рост на&nbsp;ролик, в&nbsp;месяц",
+"t.g1k": "3&nbsp;МЛН ПРОСМОТРОВ, 500&nbsp;ПОДПИСЧИКОВ",
+"t.g2k": "20&nbsp;МЛН ПРОСМОТРОВ, 1&nbsp;000&nbsp;ПОДПИСЧИКОВ",
+"t.c4": "Это арифметика по&nbsp;вашим числам, а&nbsp;не&nbsp;прогноз. Рост вы&nbsp;задаёте сами. Подписчики и&nbsp;проверка канала в&nbsp;расчёт не&nbsp;входят. Стартовые 1&nbsp;300 близки к&nbsp;медиане десятого ролика Shorts у&nbsp;новых каналов: <a href=\"https://vidiq.com/research/youtube-first-10-videos-study/\" target=\"_blank\" rel=\"noopener\">vidIQ, 367&nbsp;тыс. каналов</a>. Пороги для тех, кто подаёт заявку с&nbsp;1&nbsp;февраля 2027&nbsp;года: <a href=\"https://support.google.com/youtube/answer/12843009?hl=ru\" target=\"_blank\" rel=\"noopener\">справка&nbsp;YouTube</a>.",
+"t.k2": "Кому",
+"t.h2b": "Кому нужно",
+"t.for": "Тем, кто хочет вести канал регулярно и&nbsp;не&nbsp;монтировать каждый ролик руками. Нужны Mac, который включён, пока работает бот, Google-аккаунт для канала, бесплатные ключи сервисов и&nbsp;умение вставить команду в&nbsp;терминал. В&nbsp;России для Gemini нужен VPN на&nbsp;этом&nbsp;Mac.",
+"t.k3": "Как&nbsp;получить",
+"t.h2c": "Как&nbsp;это работает",
+"t.s1": "Платите картой или СБП на&nbsp;странице Tribute. Или внутри Telegram: картой либо&nbsp;звёздами.",
+"t.s2": "Гайд и&nbsp;ссылка на&nbsp;файлы приходят сразу после&nbsp;оплаты.",
+"t.s3": "Настраиваете канал по&nbsp;гайду и&nbsp;утверждаете первый ролик&nbsp;в&nbsp;боте.",
+"t.buy2": "Картой или СБП",
+"t.k4": "Вопросы",
+"t.h2d": "Частые вопросы",
+"t.q1": "Монетизация работает&nbsp;из&nbsp;России?",
+"t.a1": "Конвейер, бот и&nbsp;статистика работают. Для выплат за&nbsp;рекламу нужны страна и&nbsp;платёжный профиль, которые принимает YouTube: аккаунтам в&nbsp;России AdSense не&nbsp;платит с&nbsp;2022 года. Если рассчитываете на&nbsp;рекламу, решите вопрос с&nbsp;профилем до&nbsp;покупки.",
+"t.q2": "Сколько роликов&nbsp;в&nbsp;день?",
+"t.a2": "Бесплатная квота YouTube API позволяет около шести загрузок в&nbsp;сутки после проверки проекта в&nbsp;Google. До&nbsp;неё ролик загружается в&nbsp;Studio за&nbsp;минуту: бот присылает готовые название, описание и&nbsp;теги.",
+"t.q3": "А&nbsp;если не&nbsp;подойдёт?",
+"t.a3": "Напишите на&nbsp;i@alvovsky.ru. Если конвейер не&nbsp;заработал по&nbsp;гайду, помогу настроить или&nbsp;верну&nbsp;деньги.",
+"t.q4": "Это подписка?",
+"t.a4": "Нет. Один платёж, конвейер остаётся&nbsp;у&nbsp;вас.",
+"h.home": "/ru/",
+"h.me": "Иван Альвовский",
+"skip": "К содержимому",
+"h.work": "/ru/#work",
+"h.workt": "Работы",
+"h.tools": "/ru/#tools",
+"h.toolst": "Инструменты",
+"h.self": "/ru/ytfixer/",
+"h.contact": "/ru/#contact",
+"h.contactt": "Контакт",
+"h.probe": "/ru/probe/",
+"h.probet": "Тестирование соединения",
+"f.who": "Иван Альвовский, 2026",
+"h.af":"/ru/analystfixer/","h.tok": "/ru/tokenfixer/",
+"h.job": "/ru/jobfixer/",
+"h.med": "/ru/mediafixer/",
+"h.yt": "/ru/ytfixer/"
+};
+var mailBase=CONTACT+"?subject="+encodeURIComponent(lang==='ru'?"Конвейер YouTube-канала":"YouTube channel pipeline");
+
+function wireCta(){
+  var live=!!TRIBUTE_URL;
+  [].forEach.call(d.querySelectorAll('.cta'),function(a){
+    if(live){a.setAttribute('href',TRIBUTE_URL);a.setAttribute('rel','noopener');a.setAttribute('target','_blank')}
+    else{a.setAttribute('href',mailBase);if(a.className.indexOf('buy')>-1)a.textContent=lang==='ru'?'Скоро в продаже':'On sale soon'}
+  });
+  [].forEach.call(d.querySelectorAll('.soon'),function(n){n.hidden=live});
+  [].forEach.call(d.querySelectorAll('.cta-alt'),function(a){a.hidden=!live;a.setAttribute('href',APP_URL);a.setAttribute('rel','noopener');a.setAttribute('target','_blank')});
+}
+
+[].forEach.call(d.querySelectorAll('.lang a'),function(a){a.hidden=a.dataset.l===lang});
+var tb=d.getElementById('theme');if(lang==='ru'){tb.dataset.dark='Тёмная';tb.dataset.light='Светлая'}
+if(lang==='ru'){
+  [].forEach.call(d.querySelectorAll('[data-i18n]'),function(n){var k=n.getAttribute('data-i18n');if(RU[k]!=null)n.innerHTML=RU[k]});
+  [].forEach.call(d.querySelectorAll('[data-i18n-href]'),function(n){var k=n.getAttribute('data-i18n-href');if(RU[k])n.setAttribute('href',RU[k])});
+  d.documentElement.lang='ru';d.title="YTFixer: конвейер YouTube-канала";
+}
+wireCta();
+
+// Калькулятор: месяц = 30 дней, просмотры ролика засчитаны в месяц выхода, окно = 3 последних месяца
+var VIEWS=[500,1000,1300,2000,3000,5000,10000,20000,50000], GOALS=[3e6,20e6], ru=lang==='ru';
+function windows(n,v,g){
+  var m=[],w=[];
+  for(var i=0;i<12;i++){m.push(n*30*v*Math.pow(1+g/100,i));w.push(m[i]+(m[i-1]||0)+(m[i-2]||0))}
+  return w;
+}
+function num(x){return x.toLocaleString(ru?'ru-RU':'en-US')}
+function short(x){
+  var m=x>=1e6,q=m?x/1e6:x/1e3,t=num(+q.toFixed(m&&q<10?1:0));
+  return ru?t+(m?'\u00a0млн':'\u00a0тыс.'):t+(m?'M':'K');
+}
+var el=function(i){return d.getElementById(i)};
+function draw(){
+  var n=+el('c-n').value,v=VIEWS[+el('c-v').value],g=+el('c-g').value,w=windows(n,v,g),peak=w[11];
+  el('o-n').textContent=n;el('o-v').textContent=num(v);el('o-g').textContent=g+(ru?'\u00a0%':'%');
+  el('c-v').setAttribute('aria-valuetext',num(v));el('c-g').setAttribute('aria-valuetext',g+'%');
+  var hit=GOALS.map(function(t){return w.findIndex(function(x){return x>=t})+1});
+  GOALS.forEach(function(t,i){
+    var need=num(Math.ceil(t/(90*n)/100)*100);
+    el('r-'+(i+1)).textContent=hit[i]?(ru?'Месяц ':'Month ')+hit[i]:(ru?'Позже 12 месяцев':'After month 12');
+    el('d-'+(i+1)).textContent=(ru?['Донаты, спонсорство и магазин.','Доля от рекламы.']:['Fan funding and Shopping.','A share of ad revenue.'])[i]+
+      (ru?' При таком темпе нужно в среднем '+need+' просмотров на\u00a0ролик.':' At this pace it takes '+need+' views per video on\u00a0average.');
+  });
+  var W=Math.max(280,el('plot').clientWidth),H=W<500?260:320,L=4,R=W-4,T=26,B=H-26;
+  var top=peak<=3.6e6?4e6:peak<=9e6?10e6:24e6;
+  var X=function(i){return L+14+(R-L-28)*i/11},Y=function(x){return B-(B-T)*x/top};
+  var o='<defs><clipPath id="cp"><rect x="0" y="'+T+'" width="'+W+'" height="'+(B-T+2)+'"/></clipPath></defs>';
+  o+='<line class="ax" x1="'+L+'" x2="'+R+'" y1="'+B+'" y2="'+B+'"/>';
+  for(var i=0;i<12;i++)o+='<text text-anchor="middle" x="'+X(i)+'" y="'+(H-8)+'">'+(i+1)+'</text>';
+  o+='<text x="'+L+'" y="12">'+(ru?'Просмотры за 90 дней, по месяцам':'Views over 90 days, by month')+'</text>';
+  GOALS.forEach(function(t){if(t<top)o+='<line class="th" x1="'+L+'" x2="'+R+'" y1="'+Y(t)+'" y2="'+Y(t)+'"/>'});
+  o+='<polyline class="cv" clip-path="url(#cp)" points="'+w.map(function(x,i){return X(i).toFixed(1)+','+Y(x).toFixed(1)}).join(' ')+'"/>';
+  GOALS.forEach(function(t){if(t<top)o+='<text x="'+L+'" y="'+(Y(t)-7)+'">'+short(t)+'</text>'});
+  // отметки: месяцы порогов, иначе последний месяц
+  var marks=hit.filter(function(h,i){return h&&hit.indexOf(h)===i});if(!marks.length)marks=[12];
+  marks.forEach(function(h){
+    var x=w[h-1],y=Y(Math.min(x,top)),end=h>6;
+    o+='<circle class="dot" r="5" cx="'+X(h-1)+'" cy="'+y+'"/><text class="now" text-anchor="'+(end?'end':'start')+'" x="'+(X(h-1)+(end?-11:11))+'" y="'+(y+(end?-9:16))+'">'+short(x)+'</text>';
+  });
+  var say=(ru?'Просмотры за 90 дней к месяцу 12: ':'Views over 90 days by month 12: ')+short(peak);
+  el('plot').innerHTML='<svg role="img" aria-label="'+say+'" viewBox="0 0 '+W+' '+H+'">'+o+'</svg>';
+}
+['c-n','c-v','c-g'].forEach(function(i){el(i).addEventListener('input',draw)});
+addEventListener('resize',draw);
+draw();
+})();
+</script>
+<script src="/assets/site.js?v=1" defer=""></script>
+
+
+</body></html>
