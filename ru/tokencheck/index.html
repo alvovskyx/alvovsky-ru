@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Куда уходят токены Claude Code: разбор ваших логов</title>
+<meta name="description" content="Выберите папку с логами Claude Code и увидите, сколько стоит ваш ход, во что обходятся паузы и длинные сессии и что исправить первым. Файлы не покидают компьютер.">
+<link rel="canonical" href="https://alvovsky.ru/ru/tokencheck/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Куда уходят токены Claude Code">
+<meta property="og:description" content="Разбор ваших логов прямо в браузере: цена хода, паузы, длинные сессии и что исправить первым.">
+<meta property="og:url" content="https://alvovsky.ru/ru/tokencheck/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://alvovsky.ru/og-image.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{if(localStorage.getItem('alv-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<style>
+.drop{border:1px dashed var(--mute);padding:26px;margin-top:22px;max-width:760px}
+.drop.on{border-color:var(--acc);background:var(--bg2)}
+.drop p{margin:12px 0 0;color:var(--mute);font-size:14.5px}
+.drop code,.how code{font-family:var(--mono);font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.row button,.pick{font:600 16px/1.2 var(--sans);padding:14px 20px;border:0;background:var(--acc);color:#000;cursor:pointer;display:inline-block}
+.row button.alt{background:none;color:var(--ink);border:1px solid var(--line);font-weight:400}
+.pick:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+#prog{min-height:1.5em}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 3vw;margin:22px 0;max-width:960px}
+.nums>div,.calcres>div{border-top:1px solid var(--ink);padding-top:10px}
+.nums b{display:block;font-weight:300;font-size:32px;line-height:1.2}
+.nums span{color:var(--mute);font-size:14px}
+.leak{max-width:760px;margin:18px 0;padding:0;list-style:none}
+.leak li{padding:14px 0;border-top:1px solid var(--line)}
+.leak .t{display:flex;justify-content:space-between;gap:16px;font-weight:600}
+.leak .bar{height:10px;background:var(--bg2);margin:8px 0}
+.leak .bar i{display:block;height:100%;background:var(--mute)}
+.leak li:first-child .bar i{background:var(--acc)}
+.leak p{margin:0;color:var(--mute);font-size:15px}
+.wk{overflow-x:auto;max-width:960px}
+.wk table{border-collapse:collapse;font:300 12px/1.5 var(--mono);width:100%;min-width:520px}
+.wk th,.wk td{text-align:right;padding:7px 10px 7px 0;border-top:1px solid var(--line);white-space:nowrap}
+.wk th:first-child,.wk td:first-child{text-align:left}
+.wk th{color:var(--mute);font-weight:300}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 4vw;margin:18px 0;max-width:960px}
+.ctl label{display:block;font-size:14.5px;color:var(--mute)}
+.ctl output{display:block;font-weight:300;font-size:26px;line-height:1.3}
+.ctl input{width:100%;height:40px;margin:0;accent-color:var(--acc);touch-action:pan-y}
+:root[data-theme=light] .ctl input{accent-color:var(--ink)}
+.verdict{font-weight:300;font-size:clamp(22px,2.4vw,32px);line-height:1.25;max-width:24em;margin:10px 0}
+.fine{color:var(--mute);font-size:14.5px}
+.sample{font:300 12px/1.5 var(--mono);color:var(--mute)}
+@media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.ctl{grid-template-columns:1fr}.drop{padding:18px}}
+.how summary{cursor:pointer;padding:8px 0}
+</style>
+<!-- metrika:start --><!-- webvisor off here: the page shows numbers from the visitor's own logs -->
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115172465', 'ym');
+
+    ym(115172465, 'init', {ssr:true, webvisor:false, clickmap:false, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115172465" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<!-- metrika:end -->
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<div class="wrap">
+ <nav class="top">
+  <a class="me" href="/ru/">Иван Альвовский</a>
+  <div class="links"><a href="/ru/#work">Работы</a><a href="/ru/#tools">Инструменты</a><a href="/ru/tokenfixer/">TokenFixer</a><a href="/ru/tokencheck/" aria-current="page">Разбор логов</a></div>
+  <div class="end"><button id="theme" type="button" data-dark="Dark" data-light="Light">Light</button></div>
+ </nav>
+<main id="main">
+ <header class="phead">
+  <p class="kick">Бесплатно, без регистрации</p>
+  <h1>Куда уходят ваши токены Claude&nbsp;Code</h1>
+  <p>Выберите папку с логами. Страница посчитает цену вашего хода, сколько съели паузы и длинные сессии, и скажет, что исправить первым.</p>
+  <div class="drop" id="drop">
+   <div class="row">
+    <label class="pick">Выбрать папку<input type="file" id="dir" webkitdirectory multiple></label>
+    <button class="alt" id="demo" type="button">Показать на логах автора</button>
+   </div>
+   <p>Нужна папка <code>~/.claude/projects</code>. На Mac в окне выбора нажмите <code>Cmd+Shift+G</code> и вставьте этот путь, на Windows вставьте <code>%USERPROFILE%\.claude\projects</code> в адресную строку.</p>
+   <p>Браузер спросит про «загрузку файлов», это его обычная формулировка. Файлы читает скрипт на этой странице, ни они, ни результат никуда не отправляются. Можно открыть страницу, отключить интернет и проверить. Счётчик Яндекс Метрики видит только сам визит и нажатия на разбор, запись экрана здесь выключена.</p>
+   <p id="prog" role="status" aria-live="polite"></p>
+  </div>
+ </header>
+
+ <section class="sec" id="res" hidden>
+  <div class="label"><b>Ваш разбор</b><span id="period"></span></div>
+  <div>
+   <h2 id="head" tabindex="-1"></h2>
+   <p class="sample" id="who" hidden>Это пример: логи автора до правок, 21 сентября - 8 ноября 2026. В таблице внизу видно, что стало после 9 ноября.</p>
+   <div class="nums" id="nums"></div>
+   <h2>Что исправить, по убыванию цены</h2>
+   <ul class="leak" id="leak"></ul>
+   <p class="fine">Проценты показывают верхнюю границу для каждой причины отдельно. Они пересекаются, складывать их нельзя. Единица счёта: цены Anthropic API относительно токена входа. Формулу лимита подписки Anthropic не раскрывает.</p>
+   <div class="row"><button class="alt" id="copy" type="button">Скопировать мои цифры</button><span id="copied" class="fine" role="status"></span></div>
+   <div id="wkbox"><h2 style="margin-top:34px">По неделям</h2><div class="wk" tabindex="0"><table id="wk"></table></div></div>
+  </div>
+ </section>
+
+ <section class="sec" id="calc">
+  <div class="label"><b>Калькулятор</b></div>
+  <div>
+   <h2>Почистить сессию или продолжать?</h2>
+   <p>Логи не нужны. Размер контекста показывает команда <code class="mono">/context</code>.</p>
+   <div class="ctl">
+    <div><label for="c1">Контекст сейчас</label><output id="o1" for="c1"></output><input type="range" id="c1" min="40" max="600" step="10" value="150"></div>
+    <div><label for="c2">Старт чистой сессии</label><output id="o2" for="c2"></output><input type="range" id="c2" min="20" max="140" step="5" value="60"></div>
+    <div><label for="c3">Ходов до конца задачи</label><output id="o3" for="c3"></output><input type="range" id="c3" min="1" max="150" step="1" value="30"></div>
+   </div>
+   <p class="verdict" id="v" role="status"></p>
+   <p class="fine" id="vf"></p>
+   <p class="fine">Ход здесь это один ответ модели, а не ваше сообщение: на одну просьбу их бывает десять и больше. Цена чтения кэша взята для Opus и Sonnet 5.5 и 5.6.</p>
+  </div>
+ </section>
+
+ <section class="sec how" id="next">
+  <div class="label"><b>Дальше</b></div>
+  <div>
+   <h2>Чем это чинить</h2>
+   <ul>
+    <li><a href="files/handoff.py" download>handoff.py</a>: хук, который на 100k контекста просит модель записать хендофф</li>
+    <li><a href="files/statusline.py" download>statusline.py</a>: размер контекста и расход недели в строке статуса</li>
+    <li><a href="files/tokens_week.py" download>tokens_week.py</a> и <a href="files/xray.py" download>xray.py</a>: тот же замер в терминале, без браузера</li>
+   </ul>
+   <details class="how" style="margin:14px 0"><summary>Как подключить хук и строку статуса</summary>
+    <p>Положите <code>handoff.py</code> в <code>~/.claude/hooks/</code>, <code>statusline.py</code> в <code>~/.claude/</code> и добавьте в <code>~/.claude/settings.json</code>, не стирая того, что там уже есть:</p>
+    <pre class="mono" style="overflow-x:auto;color:var(--ink)">"hooks": {"UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python3 ~/.claude/hooks/handoff.py"}]}]},
+"statusLine": {"type": "command", "command": "python3 ~/.claude/statusline.py"}</pre></details>
+   <p>Не хочется собирать самому: в <a href="/ru/tokenfixer/">TokenFixer</a> эти и другие приёмы лежат готовыми файлами с гайдом.</p>
+  </div>
+ </section>
+</main>
+<footer class="bot">
+  <span>Иван Альвовский, 2026</span><span class="sp"></span>
+  <a href="/ru/analystfixer/">AnalystFixer</a><a href="/ru/tokenfixer/">TokenFixer</a><a href="/ru/jobfixer/">JobFixer</a><a href="/ru/mediafixer/">MediaFixer</a><a href="/ru/ytfixer/">YTFixer</a><a href="/privacyfixer/">PrivacyFixer</a><a href="/ru/probe/">Тестирование соединения</a><a href="https://www.linkedin.com/in/ialvovsky">LinkedIn</a><a href="mailto:i@alvovsky.ru">i@alvovsky.ru</a>
+ </footer>
+</div>
+<script src="/assets/site.js?v=3"></script>
+<script src="/assets/tokencheck.js?v=1"></script>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)},DEMO={"r": {"from": "2026-09-21", "sessions": 173, "turns": 14605, "start": 105521, "ctx": 259324.7024, "turn": 29244.6388, "main": 427117949.95, "sub": 28711697.3, "read": 0.4445, "write": 0.4028, "out": 0.1527, "pauses": 92, "pauseMiss": 91, "leakPause": 0.1054, "leakLong": 0.1974, "leakStart": 0.0982, "longShare": 0.8159}, "w": [{"start": 105521, "ctx": 222350, "turn": 26099, "turns": 2586, "sub": 3995013, "main": 67492822, "week": "2026-09-21"}, {"start": 102098, "ctx": 243269, "turn": 26075, "turns": 2443, "sub": 6624104, "main": 63700119, "week": "2026-09-28"}, {"start": 103393, "ctx": 304908, "turn": 29260, "turns": 2531, "sub": 3725105, "main": 74057607, "week": "2026-10-05"}, {"start": 110146, "ctx": 247676, "turn": 26366, "turns": 2230, "sub": 11818363, "main": 58796305, "week": "2026-10-12"}, {"start": 109942, "ctx": 293983, "turn": 32435, "turns": 2320, "sub": 528002, "main": 75249602, "week": "2026-10-19"}, {"start": 105982, "ctx": 199335, "turn": 26431, "turns": 604, "sub": 0, "main": 15964441, "week": "2026-10-26"}, {"start": 108804, "ctx": 259998, "turn": 37999, "turns": 1891, "sub": 2021110, "main": 71857054, "week": "2026-11-02"}, {"start": 54449, "ctx": 154201, "turn": 18984, "turns": 6281, "sub": 20332499, "main": 119236610, "week": "2026-11-09"}, {"start": 57562, "ctx": 106203, "turn": 14244, "turns": 3877, "sub": 4558995, "main": 55225662, "week": "2026-11-16"}, {"start": 53126, "ctx": 114535, "turn": 18365, "turns": 3537, "sub": 8376889, "main": 64957234, "week": "2026-11-23"}, {"start": 55835, "ctx": 104791, "turn": 14786, "turns": 1821, "sub": 3892983, "main": 26925506, "week": "2026-11-30"}, {"start": 62008, "ctx": 127516, "turn": 16669, "turns": 2486, "sub": 4263384, "main": 41440242, "week": "2026-12-07"}, {"start": 61120, "ctx": 114048, "turn": 14073, "turns": 5575, "sub": 671281, "main": 78456305, "week": "2026-12-14"}, {"start": 62205, "ctx": 129921, "turn": 20064, "turns": 1581, "sub": 1249891, "main": 31721653, "week": "2026-12-21"}]};
+ var k=function(x){return x>=1e6?(x/1e6).toFixed(1).replace('.',',')+'M':Math.round(x/1e3)+'k'},pc=function(x){return Math.round(100*x)+'%'};
+ var goal=function(n){try{ym(115172465,'reachGoal',n)}catch(e){}};
+ var last='';
+ function plural(n,a,b,c){var d=n%10,h=n%100;return n+' '+(d===1&&h!==11?a:d>1&&d<5&&(h<12||h>14)?b:c)}
+ function show(r,weeks,demo){
+  var L=[
+   {v:r.leakPause,t:'Паузы больше часа',d:r.pauseMiss?'После '+r.pauseMiss+' из '+r.pauses+' таких пауз контекст записан заново по полной цене. Уходите надолго: запишите хендофф и сделайте /clear.':'Промахов после долгих пауз не нашлось.'},
+   {v:r.leakLong,t:'Контекст сверх 150k',d:pc(r.longShare)+' ходов прошли с контекстом больше 150k. Одна сессия = одна задача, на 100k пишите хендофф.'},
+   {v:r.leakStart,t:'Тяжёлый старт',d:'Новая сессия весит '+k(r.start)+' до первой задачи. '+(r.start>50000?'Счёт идёт от 50k: откройте /context и выключите лишние плагины и MCP.':'Для вас это не проблема.')}
+  ].sort(function(a,b){return b.v-a.v});
+  $('head').textContent=L[0].v<.03?'Явных утечек нет: ни одна из трёх причин не даёт больше 3% расхода.':'Начните с пункта «'+L[0].t+'»: до '+pc(L[0].v)+' расхода.';
+  $('nums').innerHTML=[[k(r.turn),'цена хода в эквиваленте'],[k(r.ctx),'средний контекст хода'],[k(r.start),'старт сессии, медиана'],[pc(r.out),'доля ответов модели']].map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+  $('leak').innerHTML=L.map(function(x){return '<li><div class="t"><span>'+x.t+'</span><span>до '+pc(x.v)+'</span></div><div class="bar"><i style="width:'+Math.min(100,Math.max(1,100*x.v))+'%"></i></div><p>'+x.d+'</p></li>'}).join('');
+  $('period').textContent='с '+r.from.split('-').reverse().join('.')+', '+plural(r.turns,'ход','хода','ходов');
+  $('who').hidden=!demo;$('wkbox').hidden=!weeks.length;
+  $('wk').innerHTML='<tr><th>Неделя с</th><th>Ходов</th><th>Старт</th><th>Контекст</th><th>Цена хода</th><th>Всего</th></tr>'+weeks.map(function(w){return '<tr><td>'+w.week.slice(8)+'.'+w.week.slice(5,7)+'</td><td>'+w.turns+'</td><td>'+k(w.start)+'</td><td>'+k(w.ctx)+'</td><td>'+k(w.turn)+'</td><td>'+k(w.main+w.sub)+'</td></tr>'}).join('');
+  last='Claude Code, мой разбор: ход '+k(r.turn)+', контекст '+k(r.ctx)+', старт '+k(r.start)+', промахов после пауз '+r.pauseMiss+' из '+r.pauses+'. Дороже всего: '+L[0].t.toLowerCase()+', до '+pc(L[0].v)+'. alvovsky.ru/ru/tokencheck/';
+  $('res').hidden=false;$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('head').focus({preventScroll:true});
+ }
+ async function read(file,fn){
+  var rd=file.stream().pipeThrough(new TextDecoderStream()).getReader(),rest=[];
+  for(;;){var x=await rd.read();if(x.done)break;var p=x.value.split('\n');if(p.length>1){rest.push(p[0]);fn(rest.join(''));for(var i=1;i<p.length-1;i++)fn(p[i]);rest=[p[p.length-1]]}else rest.push(p[0])}
+  fn(rest.join(''));
+ }
+ var busy=false;
+ async function run(list){
+  if(busy)return;
+  var f=list.filter(function(x){return /\.jsonl$/.test(x.file.name)}).sort(function(a,b){return a.path<b.path?-1:1});
+  if(!f.length){$('prog').textContent='В этой папке нет логов Claude Code (.jsonl). Проверьте путь: ~/.claude/projects.';return}
+  busy=true;var A=new TokenCheck.Analyzer(),bad=0;
+  try{
+   for(var i=0;i<f.length;i++){try{await read(f[i].file,A.file(f[i].path))}catch(e){bad++}if(i%10===0){$('prog').textContent='Читаю файл '+(i+1)+' из '+f.length+'...';await new Promise(function(r){setTimeout(r)})}}
+   var end=new Date(),from=new Date(end-30*864e5).toISOString().slice(0,10),r=A.report(from)||A.report();
+   if(!r){$('prog').textContent='Файлы прочитаны, но ответов модели с расходом в них нет.';return}
+   $('prog').textContent='Готово: '+plural(f.length,'файл','файла','файлов')+(bad?', не прочитано '+bad:'')+'. Разбор за последние 30 дней ниже.';
+   show(r,A.weeks(),false);goal('tokencheck_done');
+  }finally{busy=false}
+ }
+ $('dir').addEventListener('change',function(){run([].map.call(this.files,function(x){return{file:x,path:x.webkitRelativePath||x.name}}));this.value=''});
+ async function walk(en,path,out){
+  if(en.isFile){out.push({file:await new Promise(function(a,b){en.file(a,b)}),path:path+en.name});return}
+  var rd=en.createReader();for(;;){var b=await new Promise(function(a,c){rd.readEntries(a,c)});if(!b.length)break;for(var i=0;i<b.length;i++)await walk(b[i],path+en.name+'/',out)}
+ }
+ var D=$('drop');
+ ['dragover','dragleave','drop'].forEach(function(t){D.addEventListener(t,function(e){e.preventDefault();D.classList.toggle('on',t==='dragover')})});
+ D.addEventListener('drop',async function(e){var en=[].map.call(e.dataTransfer.items,function(i){return i.webkitGetAsEntry()}).filter(Boolean),out=[];try{for(var i=0;i<en.length;i++)await walk(en[i],'',out);run(out)}catch(x){$('prog').textContent='Не удалось прочитать папку. Попробуйте кнопку «Выбрать папку».'}});
+ $('demo').addEventListener('click',function(){show(DEMO.r,DEMO.w,true);goal('tokencheck_demo')});
+ $('copy').addEventListener('click',function(){navigator.clipboard.writeText(last).then(function(){$('copied').textContent='Скопировано'},function(){$('copied').textContent=last})});
+ function calc(){
+  var c=+$('c1').value,s=+$('c2').value,n=+$('c3').value,r=TokenCheck.clearOrStay(c*1e3,s*1e3,n,.05);
+  $('o1').textContent=c+'k';$('o2').textContent=s+'k';$('o3').textContent=n;
+  if(c<=s){$('v').textContent='Чистить нечего: контекст не больше стартового.';$('vf').textContent='';return}
+  $('v').textContent=r.net>0?'Чистить: сэкономите около '+k(r.net)+'.':'Продолжать: чистка обойдётся дороже на '+k(-r.net)+'.';
+  $('vf').textContent='Новая сессия стоит разово около '+k(r.warm)+' и экономит '+(r.per/1e3).toFixed(1).replace('.',',')+'k на каждом ходе. Окупится за '+plural(r.even,'ход','хода','ходов')+'. Запись хендоффа и повторное чтение файлов сюда не входят.';
+ }
+ ['c1','c2','c3'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+})();
+</script>
+</body></html>
