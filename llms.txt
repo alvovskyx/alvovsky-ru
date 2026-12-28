@@ -21,6 +21,7 @@ Russian: Иван Альвовский: стратегия, инвестиции
 - [YTFixer: YouTube channel pipeline](https://alvovsky.ru/ytfixer/): script, voice, music, render, scheduled upload, approval in Telegram ([RU](https://alvovsky.ru/ru/ytfixer/))
 - [Line survey](https://alvovsky.ru/probe/): browser diagnostics of your connection: visible IP, DNS and WebRTC leaks, reachability of 30 services ([RU](https://alvovsky.ru/ru/probe/))
 - [PrivacyFixer](https://alvovsky.ru/privacyfixer/): 152-FZ personal data requests: who holds your data, request drafting, deadline tracking. Pilot, Russian only
+- [How wrong are forecasts about money](https://alvovsky.ru/ru/forecast-errors/): report in Russian, autumn forecasts of Russian inflation, USD and GDP against outcomes, 2001-2025
 - [LinkedIn](https://www.linkedin.com/in/ialvovsky)
 - [ORCID](https://orcid.org/0000-0001-9391-3404)
 - [Google Scholar](https://scholar.google.com/citations?user=ArrKQoQAAAAJ)
