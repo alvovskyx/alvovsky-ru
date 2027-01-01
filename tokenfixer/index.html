@@ -80,7 +80,7 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
   <p data-i18n="t.sub">One turn of my Claude Code now costs 46% less at the same rates. The pack holds everything that did it: the guide, settings, hooks, skills and the measuring&nbsp;script.</p>
   <p data-i18n="t.lede">Measure your own sessions, change one thing, measure again. You see what changed for&nbsp;you.</p>
   <div class="price"><span class="amt">7&nbsp;000 ₽</span><span class="note" data-i18n="t.note">One payment, no subscription.</span></div>
-  <div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy">Pay by card</a><a class="cta-alt" href="#" data-i18n="t.alt">Crypto or Telegram Stars</a><span class="cta-note soon" data-i18n="t.soon">On sale soon. The button opens an email to me.</span></div>
+  <div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy">Pay by card</a><a class="cta-alt" href="#" data-i18n="t.alt">Telegram Stars</a><span class="cta-note soon" data-i18n="t.soon">On sale soon. The button opens an email to me.</span></div>
  </header>
 
  <section class="sec" id="inside">
@@ -100,7 +100,7 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
  </section>
  <section class="sec" id="how">
   <div class="label"><b data-i18n="t.k3">How to get it</b></div>
-  <div><h2 data-i18n="t.h2c">How it works</h2><ol class="list"><li data-i18n="t.s1">Pay by card on the Tribute page, or with crypto (USDT, TON, BTC) or Telegram Stars in my Telegram bot.</li><li data-i18n="t.s2">The guide and the link to the files arrive right after payment.</li><li data-i18n="t.s3">Install in 10 minutes, run the measurement and start with the lever that gives you the&nbsp;most.</li></ol><div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy2">Pay by card</a><a class="cta-alt" href="#" data-i18n="t.alt">Crypto or Telegram Stars</a></div></div>
+  <div><h2 data-i18n="t.h2c">How it works</h2><ol class="list"><li data-i18n="t.s1">Pay by card on the Tribute page, or with Telegram Stars in my Telegram bot.</li><li data-i18n="t.s2">The guide and the link to the files arrive right after payment.</li><li data-i18n="t.s3">Install in 10 minutes, run the measurement and start with the lever that gives you the&nbsp;most.</li></ol><div class="row"><a class="btn cta buy" href="#" data-i18n="t.buy2">Pay by card</a><a class="cta-alt" href="#" data-i18n="t.alt">Telegram Stars</a></div></div>
  </section>
  <section class="sec" id="faq">
   <div class="label"><b data-i18n="t.k4">Questions</b></div>
@@ -117,7 +117,7 @@ ol.list li::before{content:counter(s,decimal-leading-zero);position:absolute;lef
 (function(){
 'use strict';
 var TRIBUTE_URL = "https://web.tribute.tg/p/PzL"; // карта/СБП в рублях
-var BOT_URL = "https://t.me/alvovsky_bot?start=tokenfixer"; // крипта и звёзды
+var BOT_URL = "https://t.me/alvovsky_bot?start=tokenfixer"; // звёзды
 var CONTACT = "mailto:i@alvovsky.ru";
 var d=document;
 var lang=(/^\/ru\//.test(location.pathname)||/[?&]lang=ru/.test(location.search))?'ru':'en';
@@ -135,7 +135,7 @@ var RU={
 "t.lede": "Замер на&nbsp;ваших сессиях, правка, повторный замер. Видно, что изменилось именно&nbsp;у&nbsp;вас.",
 "t.note": "Один платёж, без подписки.",
 "t.buy": "Картой или СБП",
-"t.alt": "Криптой или звёздами Telegram",
+"t.alt": "Звёздами Telegram",
 "t.soon": "Скоро в продаже. Кнопка открывает письмо мне.",
 "t.k1": "Что внутри",
 "t.h2a": "Что вы получаете",
@@ -153,7 +153,7 @@ var RU={
 "t.for": "Тем, кто работает в&nbsp;Claude Code каждый день и&nbsp;упирается в&nbsp;лимит. Нужны установленный Claude Code, Python 3, macOS, Linux или WSL и&nbsp;умение вставить команду&nbsp;в&nbsp;терминал.",
 "t.k3": "Как получить",
 "t.h2c": "Как это работает",
-"t.s1": "Платите картой или СБП на странице Tribute, либо криптой (USDT, TON, BTC) или звёздами в моём Telegram-боте.",
+"t.s1": "Платите картой или СБП на странице Tribute, либо звёздами в моём Telegram-боте.",
 "t.s2": "Гайд и ссылка на файлы приходят сразу после оплаты.",
 "t.s3": "Ставите за&nbsp;10 минут, запускаете замер и&nbsp;начинаете с&nbsp;рычага, который у&nbsp;вас даст больше&nbsp;всего.",
 "t.buy2": "Картой или СБП",
