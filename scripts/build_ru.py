@@ -6,6 +6,7 @@ Usage: python3 scripts/build_ru.py [--check]   (rerun after editing any source p
 --check: exit 1 if a generated page is out of date.
 """
 import pathlib, re, sys
+from seo import seo
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -55,6 +56,7 @@ with sync_playwright() as p:
         res = page.evaluate(BAKE, [slug, desc])
         if metrika:
             res["html"] = res["html"].replace("<!-- metrika -->", metrika[0])
+        res["html"] = seo(res["html"], slug)
         out = ROOT / "ru" / slug / "index.html"
         if not out.exists() or out.read_text() != res["html"]:
             stale.append(slug)
