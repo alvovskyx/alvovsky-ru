@@ -21,7 +21,7 @@ for p in sorted([*ROOT.glob("**/index.html"), *(ROOT / "src").glob("*.html")]):
     ru = re.search(r'<html[^>]*lang="ru"', html) is not None
     def link(attrs, en, rus): return f'<a {attrs}>{rus}</a>' if ru else f'<a {attrs} data-ru="{rus}">{en}</a>'
     counter = name not in NO_COUNTER
-    html = put(html, "metrika", counter and f'<script defer src="/assets/consent.js?v=1"{" data-nowv" if name in NO_RECORDING else ""}></script>', "</head>")
+    html = put(html, "metrika", counter and f'<script defer src="/assets/consent.js?v=2"{" data-nowv" if name in NO_RECORDING else ""}></script>', "</head>")
     html = put(html, "legal", link('href="/privacy/"', "Privacy", "Обработка данных") + (link('href="/consent/" data-consent', "Cookies", "Cookie") if counter else ""), "</footer>" if "</footer>" in html else "</section></main>")
     p.write_text(html)
     print("ok", p.relative_to(ROOT), "counter" if counter else "no counter", "footer" if "legal:start" in html else "NO FOOTER")

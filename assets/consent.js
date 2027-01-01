@@ -21,32 +21,33 @@
  }
  function choose(v){
   put(v);var b=box;box=null;
-  if(b){b.classList.add('bye');setTimeout(function(){b.remove()},260)}
-  if(v==='yes')start();else{forget();if(w.ym)location.reload()}
+  if(b){b.classList.remove('in');setTimeout(function(){b.remove()},900)}
+  if(v==='yes')start();else{forget();if(w.ym)setTimeout(function(){location.reload()},700)}
  }
- var T={ru:['Угостите сайт печеньем?','Cookie Яндекс Метрики подсказывают, какие страницы полезны, а какие пора переписать. Имя и почту мы не спрашиваем.','Согласен','Отказаться','На что соглашаюсь','Согласие на cookie'],
-  en:['Got a cookie for this site?','Yandex Metrica cookies show which pages help and which need a rewrite. We never ask for your name or email.','Sounds good','No, thanks','What I agree to','Cookie consent']};
- var CSS='.ck{position:fixed;z-index:60;left:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:min(408px,calc(100vw - 32px));padding:22px 22px 14px;border:1px solid var(--line,#ffffff2e);border-radius:22px;background:var(--bg2,#16191c);color:var(--ink,#f4f6f7);font:400 15px/1.5 var(--sans,system-ui,sans-serif);box-shadow:0 24px 70px -12px #000a;animation:ck-in .55s cubic-bezier(.2,.9,.25,1.08) both}'
-  +'.ck *{box-sizing:border-box}.ck .t{display:flex;gap:16px;align-items:center}.ck svg{flex:none;width:60px;height:60px;transform-origin:50% 60%;animation:ck-rock 1.1s .5s ease-out both}'
-  +'.ck h2{margin:0;font:600 20px/1.25 var(--head,var(--sans,system-ui,sans-serif));letter-spacing:-.01em;text-wrap:balance;color:inherit}.ck p{margin:12px 0 18px;color:inherit;opacity:.86;text-wrap:pretty}'
-  +'.ck .b{display:flex;gap:10px}.ck button{min-height:50px;border-radius:14px;font:600 16px/1 var(--sans,system-ui,sans-serif);cursor:pointer;transition:transform .15s,filter .15s,background .15s}'
-  +'.ck .y{flex:1.5;border:0;background:var(--shift,var(--acc,#ffd400));color:#15120a}.ck .n{flex:1;border:1px solid var(--ul,#777);background:none;color:inherit;font-weight:500;font-size:15px}'
-  +'.ck button:active{transform:scale(.98)}.ck button:focus-visible,.ck a:focus-visible{outline:2px solid var(--ink,#fff);outline-offset:3px}@media(hover:hover){.ck .y:hover{filter:brightness(1.08);transform:translateY(-1px)}.ck .n:hover{background:#8882}}'
-  +'.ck a{display:flex;align-items:center;justify-content:center;width:max-content;margin:4px auto 0;min-height:44px;color:inherit;opacity:.75;font-size:13px;text-decoration:underline;text-underline-offset:.2em}.ck a:hover{opacity:1}'
-  +'.ck.bye{opacity:0;transform:translateY(16px);transition:.25s}@keyframes ck-in{from{opacity:0;transform:translateY(36px)}}@keyframes ck-rock{0%{transform:rotate(-16deg)}35%{transform:rotate(11deg)}65%{transform:rotate(-5deg)}100%{transform:none}}'
-  +'@media(max-width:600px){.ck{left:12px;width:auto;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:18px 18px 8px}.ck svg{width:52px;height:52px}.ck p{margin:10px 0 14px}}@media(prefers-reduced-motion:reduce){.ck,.ck svg{animation:none}}@media print{.ck{display:none}}';
- var SVG='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#e0a458" d="M33 4a28 28 0 1 0 27 32 9 9 0 0 1-11-8 9 9 0 0 1-9-10 9 9 0 0 1-7-14z"/><path fill="#f0bf78" d="M31 9a23 23 0 0 0-21 20c4-9 12-15 23-15a12 12 0 0 1-2-5z"/><g fill="#5b3420"><circle cx="22" cy="25" r="4"/><circle cx="35" cy="33" r="4.5"/><circle cx="20" cy="42" r="4.5"/><circle cx="38" cy="49" r="4"/><circle cx="49" cy="42" r="2.6"/><circle cx="29" cy="17" r="2.2"/></g><g fill="#e0a458"><circle cx="50" cy="13" r="2.6"/><circle cx="57" cy="21" r="1.7"/></g></svg>';
+ var T={ru:['Cookie Яндекс Метрики показывают, что на сайте полезно, а\u00a0что пора переписать.','Подробнее','Согласен','Отказаться','Согласие на cookie'],
+  en:['Yandex Metrica cookies show what is useful here and what needs a\u00a0rewrite.','Details','Agree','Decline','Cookie consent']};
+ // Не карточка, а строка в языке сайта: линия света прочерчивается, слова проступают; при выборе всё гаснет в обратном порядке.
+ var CSS='.ck{--l:var(--arc,var(--acc,#ffd400));position:fixed;z-index:60;inset:auto 0 0;display:flex;align-items:center;gap:10px 28px;padding:14px max(2vw,16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(2vw,16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg,#0c0f12) 86%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);color:var(--ink,#f4f6f7);font:400 15px/1.45 var(--sans,system-ui,sans-serif);opacity:0;transform:translateY(100%);transition:transform .8s .12s cubic-bezier(.28,.11,.32,1),opacity .5s .2s}'
+  +'.ck.at{padding-inline:var(--g,20px)}.ck.in{opacity:1;transform:none;transition-delay:0s}'
+  +'.ck::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,var(--l),color-mix(in srgb,var(--l) 25%,transparent) 55%,transparent);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.28,.11,.32,1)}.ck.in::before{transform:none;transition:transform 1.5s .35s cubic-bezier(.28,.11,.32,1)}'
+  +'.ck>*{opacity:0;filter:blur(6px);transform:translateY(8px);transition:opacity .3s,filter .3s,transform .3s}.ck.in>*{opacity:1;filter:none;transform:none;transition:opacity .7s,filter .7s,transform .7s cubic-bezier(.28,.11,.32,1)}.ck.in>p{transition-delay:.45s}.ck.in>div{transition-delay:.65s}'
+  +'.ck p{flex:1;margin:0;max-width:none;text-wrap:pretty}.ck a{color:inherit;text-decoration:underline 1px var(--ul,#777);text-underline-offset:.25em;white-space:nowrap}.ck a:hover{text-decoration-color:currentColor}.ck div{display:flex;align-items:center;gap:22px;flex:none}'
+  +'.ck button{min-height:44px;margin:0;border:0;font:500 15px/1 var(--sans,system-ui,sans-serif);cursor:pointer}.ck button:focus-visible{outline:2px solid var(--l);outline-offset:3px}'
+  +'.ck .y{position:relative;padding:0 26px;border-radius:999px;background:var(--acc,#ffd400);color:var(--on-acc,#000);font-weight:600;box-shadow:0 0 22px -4px color-mix(in srgb,var(--l) 65%,transparent);transition:box-shadow .35s,filter .35s}.ck.at .y{border-radius:2px;background:#e5e4e2}.ck.in .y{animation:ck-glow 3.2s 1.5s ease-in-out 3}'
+  +'.ck .n{padding:0 4px;background:none;color:var(--mute,#8c8c8c);font-weight:400;font-size:14px;transition:color .25s}.ck.at .n{opacity:.72}@media(hover:hover){.ck .y:hover{filter:brightness(1.06);box-shadow:0 0 34px 0 color-mix(in srgb,var(--l) 75%,transparent)}.ck .n:hover{color:var(--ink,#fff);opacity:1}}'
+  +'@keyframes ck-glow{50%{box-shadow:0 0 36px 2px color-mix(in srgb,var(--l) 80%,transparent)}}'
+  +'@media(max-width:700px){.ck{flex-direction:column;align-items:stretch;padding-top:16px;font-size:14px}.ck div{justify-content:space-between}.ck .y{flex:1;order:0}.ck .n{padding:0 12px}}@media(prefers-reduced-motion:reduce){.ck,.ck>*,.ck::before{transition:opacity .2s!important;transform:none!important;filter:none!important}.ck.in .y{animation:none}}@media print{.ck{display:none}}';
  function show(focus){
   if(box)return;
   var t=T[d.documentElement.lang==='ru'?'ru':'en'];
   if(!d.getElementById('ck-css')){var s=d.createElement('style');s.id='ck-css';s.textContent=CSS;d.head.appendChild(s)}
-  box=d.createElement('section');box.className='ck';box.setAttribute('aria-label',t[5]);
-  box.innerHTML='<div class="t">'+SVG+'<h2>'+t[0]+'</h2></div><p>'+t[1]+'</p><div class="b"><button type="button" class="y">'+t[2]+'</button><button type="button" class="n">'+t[3]+'</button></div><a href="https://alvovsky.ru/consent/">'+t[4]+'</a>';
+  box=d.createElement('section');box.className='ck'+(getComputedStyle(d.documentElement).getPropertyValue('--arc')?' at':'');box.setAttribute('aria-label',t[4]);
+  box.innerHTML='<p>'+t[0]+' <a href="https://alvovsky.ru/consent/">'+t[1]+'</a></p><div><button type="button" class="y">'+t[2]+'</button><button type="button" class="n">'+t[3]+'</button></div>';
   box.querySelector('.y').onclick=function(){choose('yes')};box.querySelector('.n').onclick=function(){choose('no')};
-  d.body.appendChild(box);if(focus)box.querySelector('.y').focus();
+  d.body.appendChild(box);box.offsetWidth;box.classList.add('in');if(focus)box.querySelector('.y').focus({preventScroll:true});
  }
  d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-consent]');if(a){e.preventDefault();show(true)}});
  var v=get();
  if(v==='yes')start();
- else if(!v&&!/^\/(privacy|consent)\//.test(location.pathname))setTimeout(function(){if(!get())show()},900);
+ else if(!v&&!/^\/(privacy|consent)\//.test(location.pathname))setTimeout(function(){if(!get())show()},1400);
 })();

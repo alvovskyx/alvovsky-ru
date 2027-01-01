@@ -23,7 +23,7 @@ PAGES = {
  ("Зачем", "<p>Статистика посещений и улучшение страниц.</p>"),
  ("Что с ними делают", f"<p>Сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, передача Яндексу, обезличивание, блокирование, удаление и уничтожение, с помощью Яндекс Метрики. По поручению оператора данные обрабатывает {YA}.</p>"),
  ("Срок и отзыв", f"<p>Согласие действует год или до отзыва. Отозвать: <a href=\"/consent/\" data-consent>открыть выбор</a> и нажать «Отказаться», либо написать на {MAIL}. Отказ не ограничивает доступ к сайтам.</p><p>Подробнее: <a href=\"/privacy/\">политика обработки персональных данных</a>.</p>"),
- ("In English", "<p lang=\"en\">By choosing “Sounds good” you allow Ivan Alvovsky to process data about your visits (cookies, IP address, device, pages, clicks, session recording) with Yandex Metrica, to measure and improve the pages, for one year or until you withdraw. Refusing does not limit access.</p>")]),
+ ("In English", "<p lang=\"en\">By choosing “Agree” you allow Ivan Alvovsky to process data about your visits (cookies, IP address, device, pages, clicks, session recording) with Yandex Metrica, to measure and improve the pages, for one year or until you withdraw. Refusing does not limit access.</p>")]),
 }
 for slug, (h1, desc, parts) in PAGES.items():
     body = "".join(f'<section class="sec"><div class="label"><b>{h}</b></div><div>{t}</div></section>\n' for h, t in parts)
