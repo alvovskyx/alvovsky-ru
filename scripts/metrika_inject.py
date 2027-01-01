@@ -1,27 +1,27 @@
-"""Insert (or replace) the Yandex Metrika snippet before </head> on every public page.
+"""Put the cookie consent script before </head> and the legal links into the footer of every public page.
 
-Usage: python3 scripts/metrika_inject.py snippet.html
-Idempotent: the block between the markers is replaced on rerun.
+Usage: python3 scripts/metrika_inject.py, then build_ru.py. Idempotent: blocks between markers are replaced.
+Yandex Metrica itself is loaded by assets/consent.js, only after the visitor agrees.
 """
-import pathlib, re, sys
+import pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-START, END = "<!-- metrika:start -->", "<!-- metrika:end -->"
-SKIP = {"probe"}
+NO_COUNTER = {"probe"}            # promises to store nothing
+NO_RECORDING = {"tokencheck"}     # shows numbers from the visitor's own logs
 
-snippet = pathlib.Path(sys.argv[1]).read_text().strip()
-block = f"{START}\n{snippet}\n{END}\n"
-pages = [p for p in ROOT.glob("**/index.html") if p.parent.name not in SKIP and "node_modules" not in p.parts]
-pages += list((ROOT / "src").glob("*.html"))  # sources of generated pages
+def put(html, name, body, before):
+    a, b = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    html = re.sub(re.escape(a) + r".*?" + re.escape(b) + r"\n?", "", html, flags=re.S)
+    return html.replace(before, f"{a}{body}{b}\n{before}", 1) if body else html
 
-for p in pages:
-    html = p.read_text()
-    block = f"{START}\n{snippet}\n{END}\n"
-    if p.parent.name == "tokencheck":  # shows numbers from the visitor's own logs: no session recording
-        block = block.replace("webvisor:true, clickmap:true", "webvisor:false, clickmap:false")
-    if START in html:
-        html = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", block, html, flags=re.S)
-    else:
-        html = html.replace("</head>", block + "</head>", 1)
+for p in sorted([*ROOT.glob("**/index.html"), *(ROOT / "src").glob("*.html")]):
+    if "node_modules" in p.parts: continue
+    html, name = p.read_text(), p.parent.name
+    if p.parent.parent.name == "ru" and (ROOT / name / "index.html").exists(): continue  # baked by build_ru.py
+    ru = re.search(r'<html[^>]*lang="ru"', html) is not None
+    def link(attrs, en, rus): return f'<a {attrs}>{rus}</a>' if ru else f'<a {attrs} data-ru="{rus}">{en}</a>'
+    counter = name not in NO_COUNTER
+    html = put(html, "metrika", counter and f'<script defer src="/assets/consent.js?v=1"{" data-nowv" if name in NO_RECORDING else ""}></script>', "</head>")
+    html = put(html, "legal", link('href="/privacy/"', "Privacy", "Обработка данных") + (link('href="/consent/" data-consent', "Cookies", "Cookie") if counter else ""), "</footer>" if "</footer>" in html else "</section></main>")
     p.write_text(html)
-    print("ok", p.relative_to(ROOT), html.count(START))
+    print("ok", p.relative_to(ROOT), "counter" if counter else "no counter", "footer" if "legal:start" in html else "NO FOOTER")

@@ -27,6 +27,7 @@ BAKE = r"""([slug, desc]) => {
   const url = 'https://alvovsky.ru/ru/' + slug + '/', missing = [];
   d.querySelectorAll('[data-i18n]').forEach(n => { const k = n.dataset.i18n; RU[k] != null ? n.innerHTML = RU[k] : missing.push(k); });
   d.querySelectorAll('[data-i18n-href]').forEach(n => { const k = n.getAttribute('data-i18n-href'); RU[k] ? n.setAttribute('href', RU[k]) : missing.push(k); });
+  d.querySelectorAll('[data-ru]').forEach(n => { n.textContent = n.dataset.ru; n.removeAttribute('data-ru'); });
   const pay = (src.match(/var TRIBUTE_URL\s*=\s*"([^"]+)"/) || [])[1];
   if (pay) { d.querySelectorAll('.cta').forEach(a => a.setAttribute('href', pay)); d.querySelectorAll('.soon').forEach(n => n.hidden = true); }
   d.documentElement.lang = 'ru'; d.title = title;
